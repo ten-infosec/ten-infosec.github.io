@@ -708,21 +708,82 @@ function speak(text) {
   u.lang = want; if (v) u.voice = v; else if (LANG !== 'ko' && LANG !== 'en') ttsMsg(tr('이 언어 음성이 기기에 없어 기본 음성으로 읽습니다.', 'No voice for this language on this device; using the default voice.'));
   u.rate = 1; speechSynthesis.speak(u);
 }
-/* Korean read-aloud uses recorded narration (retina/voice/ko/sceneN.mp3); other languages and failures fall back to speech synthesis */
-let ttsAudio = null;
-function stopVoice() { try { speechSynthesis.cancel(); } catch (e) {} if (ttsAudio) { ttsAudio.pause(); ttsAudio = null; } }
-function speakStep(i) {
-  if (!tts.on) return; stopVoice();
-  if (LANG === 'ko') {
-    const a = new Audio(`retina/voice/ko/scene${i + 1}.mp3`); ttsAudio = a;
-    const fb = () => { if (ttsAudio === a) { ttsAudio = null; speak(capText(i)); } };
-    a.onerror = fb; a.play().catch(fb); return;
-  }
-  speak(capText(i));
+/* Read-aloud reads the whole page in order: intro, the 8 story scenes, every section below, the footer.
+   Korean plays recorded narration (retina/voice/ko/<segment>.mp3, the author's voice); other languages,
+   or a missing file, fall back to the browser's speech synthesis of the same on-screen text. */
+let ttsAudio = null, ttsTok = 0, ttsIdx = 0, ttsAuto = 0, ttsTimer = 0, voiceText = {};
+// the text each recording was made from: if what is on screen now differs (another tab picked, another case open), speech synthesis reads the screen instead
+fetch('retina/voice/ko/manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(j => { voiceText = j || {}; }).catch(() => {});
+function stopVoice() { ++ttsTok; clearTimeout(ttsTimer); try { speechSynthesis.cancel(); } catch (e) {} if (ttsAudio) { ttsAudio.pause(); ttsAudio = null; } }
+function capText(i) { const c = document.querySelectorAll('.cap')[i]; return c ? segTextOf(c) : ''; }
+// visible text of an element in the current language: drop the other language, labels, controls and graphics
+function segTextOf(el) {
+  const c = el.cloneNode(true), hide = LANG === 'ko' ? '.en' : '.ko';
+  c.querySelectorAll(`${hide},.k,.no,svg,canvas,button,select,input,script,style,[aria-hidden="true"],.skip`).forEach(n => n.remove());
+  // tables are read row by row with their column headings ("row: heading value, heading value")
+  c.querySelectorAll('table').forEach(tb => {
+    const rows = [...tb.querySelectorAll('tr')].map(r => [...r.children].map(x => x.textContent.replace(/\s+/g, ' ').trim()));
+    if (!rows.length) return;
+    const head = rows[0], cm = !!tb.closest('#cm,.cmini'), out = [];
+    rows.slice(1).forEach(r => {
+      const lab = r[0], cells = r.slice(1).map((v, j) => [head[j + 1] || '', v]).filter(([, v]) => v && v !== '–');
+      if (cm) out.push(LANG === 'ko' ? `정답 ${lab}등급: ` + cells.filter(([, v]) => v !== '0').map(([h, v]) => `${h}등급으로 ${v}장`).join(', ')
+                                    : `True ${lab}: ` + cells.filter(([, v]) => v !== '0').map(([h, v]) => `${v} as ${h}`).join(', '));
+      else out.push((lab ? lab + ': ' : '') + cells.map(([h, v]) => h ? `${h} ${v}` : v).join(', '));
+    });
+    const pEl = document.createElement('p'); pEl.textContent = out.join('. ') + '.'; tb.replaceWith(pEl);
+  });
+  const box = document.createElement('div'); box.style.cssText = 'position:absolute;left:-99999px;top:0;width:900px';
+  box.appendChild(c); document.body.appendChild(box);
+  const t = box.innerText; box.remove();
+  return t.split('\n').map(x => x.trim()).filter(Boolean).map(x => /[.!?。…:)]$/.test(x) ? x : x + '.').join(' ').replace(/\s+/g, ' ').trim();
 }
-function capText(i) { const c = document.querySelectorAll('.cap')[i]; const box = c && c.querySelector(LANG === 'ko' ? '.ko' : '.en'); return box ? box.innerText.replace(/\s+/g, ' ') : ''; }
-$('ttsBtn').onclick = () => { if (!tts.ok && LANG !== 'ko') { ttsMsg(tr('이 브라우저는 읽어주기를 지원하지 않아요.', 'This browser cannot read aloud.')); return; } tts.on = !tts.on; $('ttsBtn').setAttribute('aria-pressed', tts.on); if (tts.on) speakStep(Math.max(0, curStep)); else stopVoice(); };
-langHooks.push(() => { if (tts.on) speakStep(Math.max(0, curStep)); });
+const SEGS = (() => {
+  const sc = $('scrolly'), capEls = [...document.querySelectorAll('.cap')], n = capEls.length;
+  const list = [{ id: 'intro', el: document.querySelector('header.intro'), y: () => 0 }];
+  capEls.forEach((c, i) => list.push({ id: 'scene' + (i + 1), el: c, scene: i, y: () => sc.offsetTop + (sc.offsetHeight - innerHeight) * ((i + 0.55) / n) }));
+  document.querySelectorAll('main#details section.sec').forEach((s, i) => list.push({ id: 'sec' + (i + 1), el: s, y: () => s.getBoundingClientRect().top + scrollY - 12 }));
+  const f = document.querySelector('footer.foot'); if (f) list.push({ id: 'footer', el: f, y: () => f.getBoundingClientRect().top + scrollY - 12 });
+  return list;
+})();
+window.rtNarrationScript = () => SEGS.map(g => ({ id: g.id, text: segTextOf(g.el) }));
+function sayText(text, done) {
+  const my = ttsTok;
+  if (!tts.ok || !text) { ttsTimer = setTimeout(() => { if (my === ttsTok) done(); }, 400); return; }
+  const want = VOICE_LANG[LANG] || 'en-US', base = want.slice(0, 2);
+  const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.replace('_', '-').slice(0, 2) === base);
+  if (!v && LANG !== 'ko' && LANG !== 'en') ttsMsg(tr('이 언어 음성이 기기에 없어 기본 음성으로 읽습니다.', 'No voice for this language on this device; using the default voice.'));
+  // long utterances get cut off in some browsers: speak sentence by sentence
+  const parts = text.split(/(?<=[.!?。])\s+/).filter(Boolean);
+  parts.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.lang = want; if (v) u.voice = v; u.rate = 1;
+    if (i === parts.length - 1) { u.onend = u.onerror = () => { if (my === ttsTok) done(); }; } speechSynthesis.speak(u); });
+}
+function playSeg(i) {
+  if (!tts.on) return;
+  if (i >= SEGS.length) { tts.on = false; $('ttsBtn').setAttribute('aria-pressed', false); return; }
+  stopVoice(); ttsIdx = i; const my = ttsTok, g = SEGS[i];
+  ttsAuto = performance.now() + 1600;
+  scrollTo({ top: g.y(), behavior: reduce ? 'auto' : 'smooth' });
+  ttsTimer = setTimeout(() => {
+    if (my !== ttsTok) return;
+    const next = () => { ttsTimer = setTimeout(() => { if (my === ttsTok) playSeg(i + 1); }, 600); };
+    const text = segTextOf(g.el);
+    if (LANG === 'ko' && (!voiceText[g.id] || voiceText[g.id] === text)) {
+      const a = new Audio(`retina/voice/ko/${g.id}.mp3`); ttsAudio = a;
+      const fb = () => { if (ttsAudio === a && my === ttsTok) { ttsAudio = null; sayText(text, next); } };
+      a.onended = () => { if (my === ttsTok) { ttsAudio = null; next(); } }; a.onerror = fb; a.play().catch(fb);
+    } else sayText(text, next);
+  }, g.scene != null ? 1200 : 700);
+}
+// where the reader is now: the last segment whose start is above the middle of the screen
+const hereSeg = () => { const mid = scrollY + innerHeight * 0.5; let k = 0; SEGS.forEach((g, i) => { if (g.y() <= mid) k = i; }); return k; };
+// the reader scrolled by hand: stop talking, then pick up where they settle
+let ttsUserT = 0;
+const ttsUserMoved = () => { if (!tts.on || performance.now() < ttsAuto) return; stopVoice(); clearTimeout(ttsUserT); ttsUserT = setTimeout(() => { if (tts.on) playSeg(hereSeg()); }, 1200); };
+['wheel', 'touchmove'].forEach(ev => addEventListener(ev, ttsUserMoved, { passive: true }));
+addEventListener('keydown', e => { if (['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', ' ', 'Home', 'End'].includes(e.key) && !e.target.closest('input,select,textarea')) ttsUserMoved(); });
+$('ttsBtn').onclick = () => { if (!tts.ok && LANG !== 'ko') { ttsMsg(tr('이 브라우저는 읽어주기를 지원하지 않아요.', 'This browser cannot read aloud.')); return; } tts.on = !tts.on; $('ttsBtn').setAttribute('aria-pressed', tts.on); if (tts.on) playSeg(hereSeg()); else stopVoice(); };
+langHooks.push(() => { if (tts.on) playSeg(ttsIdx); });
 
 /* ===================== scroll captions + HUD ===================== */
 const caps = [...document.querySelectorAll('.cap')], N = caps.length;
@@ -735,7 +796,7 @@ function onScroll() {
   const step = Math.min(N - 1, Math.floor(prog * N));
   caps.forEach((c, i) => { const a = i / N, b = (i + 1) / N, f = sm(a, a + 0.03, prog) * (1 - sm(b - 0.03, b, prog)) * (i === N - 1 ? 1 : 1); const o = i === N - 1 ? sm(a, a + 0.03, prog) : f;
     c.style.opacity = o; c.style.transform = `translateY(calc(-50% + ${(1 - o) * 18}px))`; c.style.pointerEvents = o > 0.5 ? 'auto' : 'none'; });
-  if (step !== curStep) { curStep = step; [...$('ticks').children].forEach((t, i) => t.classList.toggle('on', i <= step)); $('stageName').textContent = NAMES()[step]; chime(step); if (tts.on) speakStep(step); }
+  if (step !== curStep) { curStep = step; [...$('ticks').children].forEach((t, i) => t.classList.toggle('on', i <= step)); $('stageName').textContent = NAMES()[step]; chime(step); }
 }
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
 langHooks.push(() => { $('stageName').textContent = NAMES()[Math.max(0, curStep)]; });
