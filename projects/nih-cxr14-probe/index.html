@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>흉부 X-ray 14개 소견 동시 판독 · 기준선 · 엄태은 프로젝트</title>
+<meta name="description" content="사진 한 장에서 14개 소견을 한꺼번에 예측할 때, 같은 환자가 섞이면 점수가 얼마나 부풀려질까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px 0 0}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">의료 영상 · 다중 질환 · NIH ChestX-ray14 일부 15,936장 (CPU 축소판)</a></div></header>
+<div class="wrap hero">
+<p class="kick">의료 영상 · 다중 질환 · NIH ChestX-ray14 일부 15,936장 (CPU 축소판)</p>
+<h1>흉부 X-ray 14개 소견 동시 판독 · 기준선</h1>
+<p class="q">사진 한 장에서 <b>14개 소견을 한꺼번에</b> 예측하는 모델의 기준선을 CPU로 먼저 만들고, <b>같은 환자가 학습·검증에 섞이면 점수가 얼마나 부풀려지는지</b> 쟀습니다.</p>
+<div class="nums"><div><b>0.66</b><span>14개 소견 평균 AUROC (공식 시험 5,120장)</span></div><div><b>+0.029</b><span>같은 환자가 섞일 때 부풀려진 점수 (5겹 모두)</span></div><div><b>0.50</b><span>폐렴 AUROC: 동전 던지기 수준</span></div><div><b>0.31</b><span>흉수를 90% 잡으려면 남는 특이도</span></div></div>
+<div class="btns"><a class="dark" href="extract.py">분석 코드 (특징 추출)</a><a class="" href="analyze.py">분석 코드 (평가)</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>흉부 X-ray 한 장에는 폐렴, 흉수, 심장 비대 같은 소견이 여러 개 함께 있을 수 있습니다. 14개 소견을 한 번에 찾는 모델의 출발점을 만들었는데, GPU 없이 작게 돌린 탓에 평균 점수는 0.66으로 낮았습니다. 그보다 중요한 발견은 같은 환자의 다른 날 사진이 연습 문제와 시험 문제에 섞이면 점수가 저절로 0.03쯤 올라간다는 것이었습니다. 이 데이터는 한 사람이 여러 번 찍은 사진이 많아서, 환자 단위로 나누지 않으면 실력이 부풀려 보입니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 응급실·병동에서 밤새 쌓인 흉부 X-ray 중 <b>이상 소견이 있을 가능성이 높은 사진을 판독 목록 위로 올린다</b> (판독 우선순위).</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">왜 14개를 한 번에</h3><p>실제 판독은 "폐렴이냐 아니냐"가 아니라 사진 한 장에서 여러 소견을 동시에 봅니다. 국내에서 허가된 흉부 X-ray AI도 이상 부위 여러 종류를 함께 검출하는 형태입니다.</p></div>
+<div class="card"><h3 style="margin-top:0">이번 실험의 범위</h3><p>GPU 노트북(Colab)으로 전체 11만 장을 학습하기 전에, <b>CPU로 1만 6천 장만 써서 평가 방식과 기준선</b>을 먼저 세웠습니다. 모델은 사진 특징을 그대로 쓰는 가장 단순한 방식(선형 탐침)입니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>NIH ChestX-ray14 (Wang et al., 2017), Hugging Face <code>timm/nih-chest-xray-14</code>, 공식 학습/시험 나눔</td></tr><tr><td>이번에 쓴 양</td><td>학습 쪽 10,816장 (환자 3,281명) · 공식 시험 5,120장 (환자 301명), 두 쪽에 겹치는 환자 0명</td></tr><tr><td>정답</td><td>판독문에서 자동으로 뽑은 14개 소견 (사람이 사진을 보고 다시 매긴 것이 아님)</td></tr><tr><td>입력</td><td>224×224 흑백 → ImageNet DenseNet121(학습 안 함) 특징 1,024개</td></tr><tr><td>환자 정보</td><td>나이, 성별, 촬영 자세(PA 서서 / AP 누워서)</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>정답이 판독문에서 자동 추출</b>된 것이라 소견마다 틀린 정답이 섞여 있다고 알려져 있습니다. 특히 폐렴·침윤·경화는 서로 경계가 흐립니다.</li><li><b>학습 쪽과 시험 쪽의 유병률이 크게 다릅니다.</b> 심비대는 학습 1.8% vs 시험 8.3%, 흉수는 7.4% vs 15.1%. 공식 시험 세트에 추적 촬영이 많은 중증 환자가 몰려 있는 것으로 보입니다.</li><li>이번엔 전체 11만 장 중 약 14%만 썼고, 공식 시험 세트도 앞쪽 일부(301명)만 썼습니다.</li><li>미국 한 병원(NIH 임상센터)의 데이터입니다. 한국 병원 장비·환자에게 그대로 통한다는 보장이 없습니다.</li></ul>
+<dl class="terms"><dt>선형 탐침</dt><dd>사진 특징은 그대로 두고, 그 위에 소견마다 로지스틱 회귀 하나만 학습하는 가장 단순한 기준선.</dd><dt>PA / AP</dt><dd>PA는 서서 뒤에서 앞으로 찍은 표준 자세, AP는 누워서 찍은 자세. AP는 보통 거동이 어려운 중환자입니다.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">CPU 2코어에서 돌릴 수 있게, 사진 특징은 한 번만 뽑아 두고 그 위에 소견별 로지스틱 회귀를 학습했습니다.</p>
+<ol class="flow"><li><b>사진 → 특징</b><span>DenseNet121 (ImageNet) 1,024개, 약 25분</span></li><li><b>소견별 분류기</b><span>로지스틱 회귀 14개, 클래스 가중치</span></li><li><b>H1: 나누는 방식</b><span>학습 쪽 안에서 사진 단위 vs 환자 단위 5겹</span></li><li><b>공식 시험 채점</b><span>소견별 AUROC</span></li><li><b>조건별로 쪼개기</b><span>성별 · 나이 · 촬영 자세 · 보정 곡선 · 임계값</span></li></ol>
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>H1. 같은 환자가 섞이면 점수가 부풀려지나?</td><td>실험 전 Colab 노트북에 적은 질문</td><td>사진 단위 0.701 vs 환자 단위 0.671, 5겹 모두 사진 단위가 높음</td><td><span class="v ok">채택</span></td></tr><tr><td>H2. 폐렴이 가장 어려운 소견인가?</td><td>소견별 AUROC 최하위</td><td>폐렴 0.501로 최하위</td><td><span class="v ok">지지</span></td></tr><tr><td>H3. 심비대가 가장 쉬운 소견인가?</td><td>소견별 AUROC 최상위</td><td>2위 (0.751). 1위 탈장(0.822)은 시험 30장뿐</td><td><span class="v hold">보류</span></td></tr></tbody></table></div>
+<figure class="chart"><figcaption>H1: 같은 환자가 섞일 때 · 5겹 평균 AUROC</figcaption><div class="bars"><div class="br "><span class="bl">환자 단위로 나눔</span><span class="bt"><i style="width:47.6%"></i></span><span class="bv">0.671</span></div><div class="br hi"><span class="bl">사진 단위로 나눔 (같은 환자 섞임)</span><span class="bt"><i style="width:67.0%"></i></span><span class="bv">0.701</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.600</span><span>0.637</span><span>0.675</span><span>0.713</span><span>0.750</span></span><span class="bv"></span></div></div><p class="cnote">겹별 차이 +0.031, +0.023, +0.024, +0.023, +0.044. 재입원 예측에서는 차이가 0.0004였는데 여기선 70배 넘게 컸습니다. 이 데이터는 한 사람이 여러 번 찍은 사진이 많기 때문입니다.</p></figure><figure class="chart"><figcaption>공식 시험 5,120장 · 소견별 AUROC</figcaption><div class="bars"><div class="br "><span class="bl">탈장</span><span class="bt"><i style="width:93.0%"></i></span><span class="bv">0.822</span></div><div class="br "><span class="bl">심비대</span><span class="bt"><i style="width:75.2%"></i></span><span class="bv">0.751</span></div><div class="br "><span class="bl">폐기종</span><span class="bt"><i style="width:74.5%"></i></span><span class="bv">0.748</span></div><div class="br "><span class="bl">폐부종</span><span class="bt"><i style="width:63.9%"></i></span><span class="bv">0.706</span></div><div class="br "><span class="bl">흉수</span><span class="bt"><i style="width:60.9%"></i></span><span class="bv">0.694</span></div><div class="br "><span class="bl">기흉</span><span class="bt"><i style="width:60.6%"></i></span><span class="bv">0.692</span></div><div class="br "><span class="bl">섬유화</span><span class="bt"><i style="width:56.0%"></i></span><span class="bv">0.674</span></div><div class="br "><span class="bl">무기폐</span><span class="bt"><i style="width:44.0%"></i></span><span class="bv">0.626</span></div><div class="br "><span class="bl">종괴</span><span class="bt"><i style="width:43.1%"></i></span><span class="bv">0.622</span></div><div class="br "><span class="bl">결절</span><span class="bt"><i style="width:41.5%"></i></span><span class="bv">0.616</span></div><div class="br "><span class="bl">흉막 비후</span><span class="bt"><i style="width:39.4%"></i></span><span class="bv">0.608</span></div><div class="br "><span class="bl">침윤</span><span class="bt"><i style="width:37.3%"></i></span><span class="bv">0.599</span></div><div class="br "><span class="bl">경화</span><span class="bt"><i style="width:33.7%"></i></span><span class="bv">0.585</span></div><div class="br hi"><span class="bl">폐렴</span><span class="bt"><i style="width:12.8%"></i></span><span class="bv">0.501</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.450</span><span>0.550</span><span>0.650</span><span>0.750</span><span>0.850</span></span><span class="bv"></span></div></div><p class="cnote">폐렴은 0.50, 동전 던지기 수준입니다. 폐렴·경화·침윤은 사진에서 비슷하게 보이고 정답도 서로 섞여 있어 가장 약했습니다.</p></figure><figure class="chart"><figcaption>조건별 평균 AUROC (subgroup)</figcaption><div class="bars"><div class="br "><span class="bl">남성 (2,566)</span><span class="bt"><i style="width:68.9%"></i></span><span class="bv">0.667</span></div><div class="br hi"><span class="bl">여성 (2,554)</span><span class="bt"><i style="width:55.3%"></i></span><span class="bv">0.644</span></div><div class="br hi"><span class="bl">40세 미만 (1,793)</span><span class="bt"><i style="width:44.8%"></i></span><span class="bv">0.626</span></div><div class="br "><span class="bl">40~59세 (2,497)</span><span class="bt"><i style="width:65.7%"></i></span><span class="bv">0.662</span></div><div class="br "><span class="bl">60세 이상 (830)</span><span class="bt"><i style="width:54.5%"></i></span><span class="bv">0.643</span></div><div class="br "><span class="bl">서서 찍음 PA (2,102)</span><span class="bt"><i style="width:52.0%"></i></span><span class="bv">0.638</span></div><div class="br "><span class="bl">누워서 찍음 AP (3,018)</span><span class="bt"><i style="width:50.0%"></i></span><span class="bv">0.635</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.550</span><span>0.593</span><span>0.635</span><span>0.677</span><span>0.720</span></span><span class="bv"></span></div></div><p class="cnote">여성(−0.023)과 40세 미만에서 낮았습니다. 전체 평균만 보면 이 차이가 숨습니다.</p></figure><figure class="img"><img src="fig_calibration.png" alt="흉수 보정 곡선. 모델이 &quot;90% 확률&quot;이라고 한 사진도 실제 흉수는 30%뿐입니다. 클래스 가중치로 학습해 확률이 부풀려졌습니다." loading="lazy"><figcaption>흉수 보정 곡선. 모델이 "90% 확률"이라고 한 사진도 실제 흉수는 30%뿐입니다. 클래스 가중치로 학습해 확률이 부풀려졌습니다.</figcaption></figure><div class="card"><b>임계값을 정해 보면</b><p>흉수를 <b>90% 잡도록</b> 기준을 낮추면 특이도는 0.31, 양성 예측도는 0.19입니다. 경보 5개 중 4개가 헛경보라, 이 기준선으로는 판독 우선순위 도구로도 쓸 수 없습니다. GPU로 미세조정한 모델이 넘어야 할 기준입니다.</p></div>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>심비대 0.75 · 폐기종 0.75 · 폐부종 0.71처럼 사진에서 넓게 보이는 소견</li><li>남성, 40~59세</li><li>환자 단위로 정직하게 나눈 평가 (점수는 낮아도 믿을 수 있음)</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>폐렴 0.50</b> · 경화 0.59 · 침윤 0.60</li><li>여성, 40세 미만</li><li>확률값 자체 (보정 안 됨)</li><li>사진 단위로 나눈 평가 (0.03 부풀려짐)</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">흉부 X-ray AI는 국내에 이미 허가 제품이 있는 분야라, 실제 기준이 이 기준선보다 훨씬 높습니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>PACS 판독 목록의 순서</h4><p>판독 대기 목록에서 이상 가능성이 높은 사진을 위로 올리는 방식이 가장 자연스럽습니다. 그러려면 "몇 개를 올렸을 때 실제 이상이 몇 개인가"로 평가해야 합니다.</p></div><div class="card"><span class="lab">인허가</span><h4>흉부 X-ray 이상 검출 보조</h4><p>흉부 X-ray에서 이상 부위를 검출하는 진단 보조 소프트웨어는 국내에서 2등급으로 허가된 사례가 있습니다. 병원·장비가 바뀌어도 성능이 유지되는지 외부 검증이 필요합니다.</p></div><div class="card"><span class="lab">누가 돈을 내나</span><h4>AI 분석료는 1개만</h4><p>AI 진단 보조는 허가 뒤 비급여로 먼저 들어갈 수 있지만, 한 환자에게 여러 AI를 써도 주된 분석료 1개만 인정하는 규정이 논의되고 있습니다. 14개 소견을 한 번에 보는 구조가 그래서 유리합니다.</p></div><div class="card"><span class="lab">책임</span><h4>여성·젊은 환자에서 낮은 성능</h4><p>조건별로 성능이 다르면, 어떤 환자에게 덜 정확한지 사용 설명서와 화면에 밝혀야 합니다. 평균 하나만 보고하면 이 차이가 숨습니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>Colab GPU 노트북으로 전체 11만 장, 224px 미세조정 (준비 완료)</li><li>판독문 자동 추출 정답의 잡음을 줄이는 방법(사람이 다시 매긴 시험 세트) 확인</li><li>보정(온도 스케일링) 후 보정 곡선 다시 그리기</li><li>성별·나이별 차이가 미세조정 후에도 남는지 확인</li></ol>
+<h3>참고</h3><ul class="refs"><li>Wang X et al. "ChestX-ray8: Hospital-scale Chest X-ray Database and Benchmarks." CVPR 2017.</li><li>Rajpurkar P et al. "CheXNet." 2017.</li><li>식약처가 허가한 국내 AI 의료기기는 대부분 2등급이고, 안저 사진으로 당뇨망막병증 등을 분석하는 진단 보조 소프트웨어는 3등급으로 허가된 사례가 있습니다. <a href="https://medigatenews.com/news/2431153014" target="_blank" rel="noopener">메디게이트뉴스, 2022</a></li><li>2025년부터 AI 진단 보조 기술은 식약처 허가 뒤 "선진입 의료기술"로 비급여 시장에 먼저 들어갈 수 있게 됐습니다(임시 등재 4년). <a href="https://dailymedi.com/news/news_view.php?wr_id=921663" target="_blank" rel="noopener">데일리메디</a></li><li>심평원이 AI 의료기술의 급여 기준을 연구 중이며, 한 환자에게 AI를 여러 개 써도 주된 분석료 1개만 인정하는 규정이 논의되고 있습니다. <a href="https://medicaltimes.com/Main/News/NewsView.html?ID=1169685" target="_blank" rel="noopener">메디칼타임즈</a></li></ul>
+</div></section>
+
+<footer><div class="wrap">데이터: NIH Clinical Center ChestX-ray14 (Hugging Face timm/nih-chest-xray-14). CPU 축소판 기준선입니다.<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>
