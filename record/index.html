@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>내레이션 녹음 · 시연영상</title>
+<title>내레이션 녹음</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -45,6 +45,15 @@ audio{height:34px;max-width:100%}
 .bar .cnt{font-size:14px;margin-right:auto}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
 .err{color:var(--red);font-size:14px}
+.txt p{margin:0 0 .7em}.txt p:last-child{margin-bottom:0}
+.txt .more{color:var(--muted);font-weight:700;margin-right:4px}
+.hint{margin:-4px 0 14px;padding:10px 12px;border-radius:8px;background:#EFEFEB;font-size:13.5px;line-height:1.6;color:#555550}
+.est{font-size:12.5px;color:var(--muted)}
+.parts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.part{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.part b{font-family:"IBM Plex Mono",monospace;font-weight:500;min-width:52px}
+.btn.sm{padding:6px 12px;font-size:13px}
+.setnote{display:none}.setnote.on{display:block}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media (max-width:560px){.txt{font-size:17px}.scene:not(.cur) .txt{font-size:15px}}
 </style>
@@ -52,13 +61,15 @@ audio{height:34px;max-width:100%}
 <body>
 <div class="wrap">
 <header>
-<h1>시연영상 내레이션 녹음</h1>
-<div class="tabs" role="group" aria-label="영상 선택">
+<h1>내레이션 녹음</h1>
+<div class="tabs" role="group" aria-label="녹음할 대본">
 <button class="tab" data-set="C" aria-pressed="true">소아 흉부 X-ray</button>
 <button class="tab" data-set="R" aria-pressed="false">당뇨망막병증</button>
+<button class="tab" data-set="B" aria-pressed="false">소아 흉부 페이지 전체</button>
 </div>
 </header>
-<p class="note">장면마다 <b>녹음</b>을 누르고 대본을 읽은 뒤 <b>정지</b>를 누르세요. 다시 듣고 마음에 안 들면 다시 녹음하면 됩니다. 녹음은 이 기기의 브라우저 안에만 저장되고 어디로도 보내지지 않습니다. 다 끝나면 아래 <b>전체 내려받기</b>로 파일을 받아 채팅에 첨부해 주세요.<br>키보드: <b>스페이스</b> 녹음/정지, <b>↓ ↑</b> 장면 이동</p>
+<p class="note">구간마다 <b>녹음</b>을 누르고 대본을 읽은 뒤 <b>정지</b>를 누르세요. 다시 듣고 마음에 안 들면 다시 녹음하면 됩니다. 녹음은 이 기기의 브라우저 안에만 저장되고 어디로도 보내지지 않습니다. 다 끝나면 아래 <b>전체 내려받기</b>로 파일을 받아 채팅에 첨부해 주세요.<br>키보드: <b>스페이스</b> 녹음/정지, <b>↓ ↑</b> 구간 이동</p>
+<p class="note setnote" data-for="B">이 탭은 <b>소아 흉부 X-ray 페이지의 「읽어주기」</b>에 쓸 대본이에요. 페이지 전체 글을 16구간으로 나눴고, 읽는 시간만 20분 안팎이에요. 구간이 길면 중간에 끊어도 됩니다. <b>＋ 이어서 녹음</b>을 누르면 같은 구간에 조각이 하나 더 붙고, 제가 나중에 이어 붙여요. 읽다가 틀리면 멈추지 말고 한 박자 쉰 뒤 그 문장 처음부터 다시 읽어 주세요. 잘라 내는 건 제가 합니다. 회색 칸의 <b>[읽는 법]</b>은 소리 내어 읽지 않아요.</p>
 <div class="mic" id="mic">
 <span id="micMsg">처음 녹음을 누르면 마이크 사용을 묻습니다. "허용"을 눌러 주세요.</span>
 <div class="meter" aria-hidden="true"><i id="lvl"></i></div>
@@ -67,7 +78,7 @@ audio{height:34px;max-width:100%}
 </div>
 <div class="bar"><div class="in">
 <span class="cnt" id="cnt"></span>
-<button class="btn" id="clearBtn">이 영상 녹음 지우기</button>
+<button class="btn" id="clearBtn">이 탭 녹음 지우기</button>
 <button class="btn dark" id="zipBtn">전체 내려받기 (ZIP)</button>
 </div></div>
 
@@ -97,13 +108,113 @@ const SCRIPTS = {
     ['R07', '모델은 어디를 보았나', '그라드캠은 모델이 판단할 때 중요하게 본 곳을 열지도로 보여 줍니다. 빨간색일수록 크게 반응한 곳입니다. 이 3단계 사진에서 열지도는 가운데의 출혈과 삼출물에 모였고, 모델은 정답을 맞혔습니다. 엉뚱한 테두리가 아니라 실제 병변을 단서로 썼다는 뜻입니다.'],
     ['R08', '점수는 0.836, 하지만 애매하면 "2"', '검증 733장에서 QWK 0.836. 정상, 96퍼센트와 중등도, 90퍼센트는 잘 맞혔지만, 경도·중증·증식성은 대부분 가운데 등급인 2로 몰렸습니다. 증식성을 정상으로 본 2장은 가장 위험한 실수로 따로 기록했습니다. 아래에서 자세히 봅니다.'],
     ['R09', '마무리', '스크롤 아래에는 실험 기록이 이어집니다. 분류를 회귀로 바꾸자 4단계를 정상으로 보는 가장 위험한 오판이 0건이 됐고, 인도 병원 사진에서 떨어졌던 점수는 두 병원 데이터를 같이 학습해 0.66에서 0.72로 올렸습니다. 최종 점수는 QWK 0.901입니다.']
-  ]
+  ],
+  B: [
+    [
+    "b1_01_intro",
+    "첫 화면",
+    "소아 흉부 엑스레이, 레즈넷 에이틴, 그래드캠.\nAI는 폐렴을 어떻게 보나, 그리고 어떻게 속았나.\n데이콘 과제에서 점수가 생각보다 잘 나와서 오히려 의심이 들었습니다. 모델이 엑스레이의 어디를 보고 있었는지 직접 따라가 본 기록입니다.\n실험 기록. 커머니 공개 데이터로 레즈넷 에이틴을 직접 다시 학습해서 뽑은 그래드캠입니다. 진단에는 쓸 수 없습니다.",
+    "ResNet18 = 레즈넷 에이틴, Grad-CAM = 그래드캠, DACON = 데이콘, Kermany = 커머니"
+    ],
+    [
+    "b1_02_scene1",
+    "장면 1 · X-ray는 몸의 그림자다",
+    "엑스레이는 몸의 그림자다.\n갈비뼈, 기관지, 심장은 몸속에 겹겹이 놓여 있는데, 엑스선을 앞에서 비추면 전부 한 장의 흑백 그림자로 눌려 찍힙니다.\n모델이 받는 건 이 그림자 한 장이 전부입니다. 여기서 정상인지 폐렴인지 골라야 하죠.\n더 알아보기. 뼈처럼 밀도가 높은 곳은 엑스선을 많이 막아서 하얗게, 공기가 찬 폐는 잘 통과시켜서 검게 나옵니다. 앞뒤 구조가 한 장에 겹치니 깊이 정보는 사라지고 밝기 차이만 남습니다. 여기 3D 모델은 분위기를 내려고 가져온 성인 해부 모델, 바디파츠 쓰리디이고, 뒤에 나오는 엑스레이는 한 살에서 다섯 살 아이들 사진입니다.",
+    ""
+    ],
+    [
+    "b1_03_scene2",
+    "장면 2 · 빛줄기가 지나가면 폐가 흐려진다",
+    "빛줄기가 지나가면 폐가 흐려진다.\n정상인 아이의 사진이 폐렴인 아이의 사진으로 넘어갑니다. 두 장은 서로 다른 아이입니다.\n폐에 염증이 차면 엑스선이 덜 빠져나가서, 검게 보여야 할 폐 일부가 흐린 구름처럼 뿌옇게 찍힙니다. 이런 부분을 경화라고 부릅니다.\n경화는 폐포, 그러니까 공기주머니에 공기 대신 염증성 액체가 차서 엑스레이에서 하얗게 보이는 상태입니다.\n더 알아보기. 데이터셋은 폐렴을 세균성과 바이러스성으로 나눠 두었는데, 저는 둘을 합쳐 \"폐렴\" 하나로 학습시켰습니다. 보통 세균성은 한쪽 폐엽에 뭉친 경화로, 바이러스성은 양쪽에 퍼진 뿌연 음영으로 보입니다.",
+    ""
+    ],
+    [
+    "b1_04_scene3",
+    "장면 3 · 사진은 층을 지나며 작아진다",
+    "사진은 층을 지나며 작아진다.\n레즈넷 에이틴은 사진을 이백이십사, 백십이, 오십육, 이십팔, 십사, 일곱 칸으로 계속 줄여 가며 특징을 뽑습니다.\n레즈넷 에이틴은 층이 열여덟 개인 합성곱 신경망입니다. 일반 사진 수백만 장, 이미지넷으로 미리 학습된 가중치에서 시작해 엑스레이로 다시 학습했습니다.\n마지막에 남은 칠 곱하기 칠 칸이 \"폐렴\" 판단을 각각 얼마나 밀어 올렸는지 계산한 게 그래드캠입니다. 기둥이 높은 칸일수록 판단에 많이 기여했습니다.\n그래드캠은 모델의 판단 근거를 지도로 그리는 방법입니다. 마지막 층의 특징 지도에, 그 특징이 판단을 얼마나 바꾸는지, 즉 기울기를 곱해 더합니다.\n더 알아보기. 마지막 층은 칠 곱하기 칠 칸마다 특징 값 오백십이 개를 냅니다. \"폐렴\" 점수를 각 특징 지도로 미분한 기울기를 칸 전체에서 평균 내면 그 특징의 중요도가 나오고, 중요도와 특징 값을 곱해 더한 뒤 음수는 영으로 잘랐습니다. 마지막엔 가장 큰 값이 일이 되도록 맞췄습니다.\n가운데 층 그림은 진짜 특징 지도가 아니고, 크기가 줄어드는 과정을 보여 주려고 만든 연출입니다.",
+    "화면의 수식(CAM = ReLU…)은 읽지 않아도 됩니다."
+    ],
+    [
+    "b1_05_scene4",
+    "장면 4 · 근거가 폐 위에 솟는다",
+    "근거가 폐 위에 솟는다.\n검은 여백 없이 학습시킨 모델, 클린 모델은 이 사진을 폐렴 구십구 점 구 퍼센트 이상으로 봤습니다.\n칠 곱하기 칠 지도를 사진에 겹치면 아래쪽 폐 위로 붉은 산이 솟습니다. 칸이 칠 곱하기 칠뿐이라 병변의 정확한 자리라기보다는 \"이쯤\"을 가리킨다고 보는 게 맞습니다.\n더 알아보기. 솔직히 말하면 이 사진은 골라낸 것입니다. 클린 모델이 폐렴을 맞혔고, 구십오 퍼센트 이상 확신했고, 원본이 크고, 근거가 가장 강한 칸이 가장자리가 아니라 안쪽에 있는 후보 스물일곱 장 중 하나입니다. 잘 된 예라는 뜻이고, 다른 사진은 아래 탐색기에서 볼 수 있습니다.",
+    ""
+    ],
+    [
+    "b1_06_scene5",
+    "장면 5 · 학습 사진에는 검은 띠가 있었다",
+    "학습 사진에는 검은 띠가 있었다.\n사진을 정사각형으로 맞추려고 위아래에 검은 띠를 붙였습니다. 레터박스라고 부르는 방식인데, 비율을 유지한 채 크기를 맞추고 남는 공간을 검은색으로 채우는 겁니다. 와이드 영화의 위아래 검은 띠를 떠올리면 됩니다.\n그런데 나중에 보니 폐렴 사진이 가로로 더 길어서, 띠도 거의 두 배 두꺼웠습니다.\n학습 사진의 평균 여백 비율입니다. 띠 두께만 봐도 답을 어느 정도 맞힐 수 있었다는 얘기입니다.\n더 알아보기. 병과 아무 상관 없는 특징, 여기서는 띠 두께가 우연히 정답과 같이 움직이면, 모델은 어려운 폐 무늬 대신 쉬운 쪽을 배워 버립니다. 이걸 지름길 학습이라고 합니다. 모델이 진짜 원인 대신 데이터에 우연히 섞인 쉬운 단서로 정답을 맞히는 현상입니다. 평균 가로세로 비율은 정상 일 점 이삼, 폐렴 일 점 오일이었습니다.",
+    ""
+    ],
+    [
+    "b1_07_scene6",
+    "장면 6 · 띠에 기대던 모델은 엉뚱한 곳을 본다",
+    "띠에 기대던 모델은 엉뚱한 곳을 본다.\n띠를 붙여 학습시킨 모델, 패디드 모델은 이 정상 아이를 폐렴 칠십 퍼센트로 봤습니다. 근거도 폐가 아니라 오른쪽 모서리, 촬영 장비가 찍어 넣은 글자 근처에 솟았습니다.\n같은 사진에 검은 띠만 붙였더니 패디드 모델의 폐렴 확률이 구십구 점 구 퍼센트 이상까지 올라갔습니다. 근거는 오른쪽 아래 가장자리, 아래쪽 띠와 맞닿은 자리로 몰렸습니다.\n더 알아보기. 모델이 띠 두께뿐 아니라 모서리 글자 같은, 폐와 상관없는 단서에도 예민해졌다는 뜻입니다. 띠 하나로 확률이 백 퍼센트 가까이 올라가는 걸 보고, 띠 자체가 폐렴 신호로 학습됐다고 확신하게 됐습니다.",
+    "화면 버튼 문구 \"같은 사진에 학습 때처럼 검은 띠를 붙여 보세요\"는 읽지 않아도 됩니다."
+    ],
+    [
+    "b1_08_scene7",
+    "장면 7 · 정확도는 올랐는데, 더 위험해졌다",
+    "정확도는 올랐는데, 더 위험해졌다.\n같은 패디드 모델로 시험 사진에서 띠만 빼고 다시 채점했더니 정확도는 영 점 팔육이에서 영 점 구이오로 올랐습니다. 정확도는 전체 육백이십사 장 중 맞힌 비율입니다. 정상과 폐렴을 구분하지 않고 셉니다.\n그런데 놓친 폐렴은 세 명에서 스물네 명으로 늘었습니다. 놓친 폐렴, 에프엔은 실제로는 폐렴인데 정상이라고 판단한 경우입니다. 치료가 늦어질 수 있어 의료에서 가장 위험한 실수입니다. 의료에서는 이쪽이 훨씬 무서운 실수입니다.\n판정 기준은 영 점 오입니다. 폐렴 확률이 기준 이상이면 \"폐렴\"으로 셉니다. 기준을 움직이면 그래프를 다시 계산합니다.\n더 알아보기. 같은 조건으로 세 번 더 학습해 보니 방향은 매번 같았지만 크기는 달랐습니다. 놓친 폐렴은 평균 영 점 삼 명에서 사 점 삼 명이었고, 스물네 명은 첫 실행에서 나온 숫자입니다.",
+    ""
+    ],
+    [
+    "b1_09_scene8",
+    "장면 8 · 정확도보다 근거를 본다",
+    "정확도보다 근거를 본다.\n데이콘 과제에서 처음 눈치챈 \"검은 띠 지름길\"을 공개 원본 데이터로 처음부터 다시 확인해 봤습니다.\n점수가 높다고 판단이 맞는 건 아니라는 걸 이번에 숫자로 확인했습니다. 의료 AI라면 무엇을 보고 맞혔는지까지 봐야 한다고 생각합니다.\n아래부터는 다른 사진들, 실험 방법, 그리고 이 실험의 한계입니다.",
+    ""
+    ],
+    [
+    "b1_10_cf",
+    "반사실 실험",
+    "반사실 실험. 정상 이백삼십사 명 전원에게 띠를 붙여 보면.\n다른 조건은 그대로 두고 검은 띠만 붙였다 뗐다 하면서, 같은 사진의 폐렴 확률이 얼마나 움직이는지 재 봤습니다. 점 하나가 아이 한 명이고, 위에 있을수록 띠 때문에 확률이 많이 오른 경우입니다.\n결과를 숫자로 보면, 띠를 붙이자 폐렴 확률이 평균 영 점 이오 올랐습니다. 확률이 오른 아이는 팔십이 퍼센트였고, 정상에서 폐렴으로 판정이 뒤바뀐 아이는 육십이 명이었습니다. 시험 세트의 정상 사진은 모두 이백삼십사 명입니다.\n읽는 법. 가로축은 원본 사진의 가로세로 비율 때문에 생기는 띠 두께, 그러니까 여백 비율입니다. 클린 모델은 띠를 한 번도 본 적 없는 대조군으로 넣었습니다. 붉은 점은 띠를 붙이자마자 \"정상\"에서 \"폐렴\"으로 판정이 바뀐 아이입니다.\n판정이 바뀐 육십이 명은 어떤 사진이었나. 띠 없이는 패디드 모델이 정상으로 맞힌 이백십일 명 가운데, 띠를 붙이자 폐렴으로 바뀐 육십이 명을 나머지와 비교했습니다. 막대는 구간마다 판정이 바뀐 비율입니다.\n첫째, 사진의 가로세로 비율. 가로가 길수록 잘 뒤집혔습니다. 비율 일 점 이일 미만은 육 퍼센트, 일 점 이일에서 일 점 삼사는 십오 퍼센트, 일 점 삼사에서 일 점 오는 사십일 퍼센트, 일 점 오 이상은 오십오 퍼센트가 뒤집혔습니다.\n둘째, 원본 해상도. 작은 사진일수록 잘 뒤집혔습니다. 일 점 칠 메가픽셀 미만은 육십일 퍼센트, 일 점 칠에서 이 점 오는 이십구 퍼센트, 이 점 오에서 삼 점 사는 십육 퍼센트, 삼 점 사 이상은 구 퍼센트였습니다.\n셋째, 띠 없는 클린 모델의 폐렴 확률. 원래 애매했던 사진일수록 잘 뒤집혔습니다. 영 점 오 미만은 육 퍼센트, 영 점 오에서 영 점 구는 삼십육 퍼센트, 영 점 구 이상은 칠십칠 퍼센트였습니다.\n해석. 판정이 바뀐 사진들은 공통점이 뚜렷했습니다. 가로세로 비율이 일 점 오 이상인 사진은 오십오 퍼센트가 뒤집혔는데, 폐렴 학습 사진의 평균 비율이 일 점 오일이었으니 모양부터 폐렴 사진을 닮은 정상 사진들입니다. 원본이 일 점 칠 메가픽셀 미만으로 작은 사진도 육십일 퍼센트가 뒤집혔습니다. 띠가 없는 클린 모델도 이 사진들을 이미 폐렴 쪽으로 보는 경우가 많아서, 원래 애매한 사진에 띠가 붙으면서 마지막으로 판정을 넘긴 것으로 보입니다. 커머니 데이터에는 나이나 성별 정보가 없어 사진 자체의 특성만 비교했고, 함께 나타나는 경향일 뿐 원인이라고 단정할 수는 없습니다.",
+    ""
+    ],
+    [
+    "b1_11_fix",
+    "고치기",
+    "고치기. 지름길을 끊으면 고쳐질까.\n띠를 끊어 내면 고쳐질지 궁금해서, 같은 모델을 여섯 가지 방식으로 시드 세 개씩 다시 학습시켰습니다. 랜드밴드는 정상·폐렴과 상관없이 띠 두께를 무작위로 붙여 띠와 정답의 연결을 끊고, 그레이필은 띠를 검은색 대신 사진 평균 밝기로 채웁니다. 렁마스크는 폐 분할 마스크 바깥을 회색으로 지우고, 렁크롭은 폐를 감싸는 사각형만 잘라서 씁니다. 막대는 평균, 가는 선은 표준편차입니다.\n표를 말로 옮기면, 시험 사진에 띠가 없을 때와 있을 때의 정확도와 놓친 폐렴 수는 이렇습니다.\n클린 모델은 띠 없을 때 정확도 영 점 팔이삼, 놓친 폐렴 일 점 삼 명. 띠 있을 때 영 점 팔오구, 칠십사 점 칠 명.\n패디드 모델은 띠 없을 때 영 점 구이구, 사 점 삼 명. 띠 있을 때 영 점 팔공칠, 영 점 삼 명.\n랜드밴드는 띠 없을 때 영 점 팔삼사, 일 명. 띠 있을 때 영 점 팔오, 이 명.\n그레이필은 띠 없을 때 영 점 구삼육, 십일 점 삼 명. 띠 있을 때 영 점 구이사, 구 점 칠 명.\n렁마스크는 띠 없을 때 영 점 팔삼삼, 오 점 삼 명. 띠 있을 때 영 점 칠오이, 백오십 점 삼 명.\n렁크롭은 띠 없을 때 영 점 팔팔육, 이 명. 띠 있을 때 영 점 구일팔, 육 점 삼 명.\n띠에 흔들린 정도. 띠가 있을 때와 없을 때 놓친 폐렴 차이가 패디드는 사 명, 랜드밴드는 일 명이었습니다. 이 차이가 작을수록 띠에 덜 흔들린 것입니다.\n폐만 잘라내기, 렁크롭. 띠가 있든 없든 놓친 폐렴이 이 명, 육 점 삼 명으로 적었고, 정확도도 영 점 팔팔육, 영 점 구일팔로 크게 흔들리지 않았습니다. 다만 근거가 폐 안에 있는 비율 오십육 퍼센트가 폐 면적 오십칠 퍼센트와 비슷해서, 근거가 폐로 모였다고까지는 말하기 어렵습니다.\n폐 바깥 지우기, 렁마스크. 새 지름길. 띠 붙인 사진에서 놓친 폐렴이 백오십 점 삼 명으로 크게 늘었습니다. 띠 때문에 폐가 작게 찍히니, 이번엔 폐 영역의 크기를 새 단서로 삼은 것 같습니다. 지름길 하나를 막았더니 다른 지름길이 생긴 셈입니다.\n정리. 띠에 덜 흔들리게 만들 수는 있었지만, \"고쳤다\"고 말할 정도는 아니었습니다. 랜드밴드는 띠가 있든 없든 판단이 비슷해진 대신 정상을 폐렴으로 보는 경우가 많았고, 그레이필은 정확도는 가장 높았는데 놓친 폐렴이 늘었습니다. 띠를 본 적 없는 클린 모델에 띠를 붙였을 때 놓친 폐렴이 크게 흔들린 것도 의외였습니다. 학습 때 못 본 테두리는 그 자체로 위험하다는 걸 알게 됐습니다.",
+    "randband = 랜드밴드, grayfill = 그레이필, lungmask = 렁마스크, lungcrop = 렁크롭"
+    ],
+    [
+    "b1_12_lung",
+    "근거의 위치",
+    "근거의 위치. 근거는 폐 안에 있었나.\n폐 분할 모델로 사진마다 폐 영역을 찾은 다음, 그래드캠 근거 중 몇 퍼센트가 폐 안에 떨어지는지 쟀습니다. 근거가 사진 전체에 고르게 퍼져 있다면 이 값은 폐 면적 비율과 같아야 합니다. 폐렴 사진 삼백구십 장의 평균입니다.\n기준선인 폐 면적은 삼십팔 퍼센트, 클린 모델 근거는 삼십일 퍼센트, 띠 없는 시험에서 패디드 모델 근거는 삼십사 퍼센트, 패디드 모델이 놓친 폐렴 스물네 장의 근거는 이십칠 퍼센트였습니다.\n해석. 두 모델 모두 근거가 폐 안에 모여 있지 않았습니다. 근거 중 폐 안에 들어간 비율이 클린 삼십일 퍼센트, 패디드 삼십사 퍼센트로, 폐가 사진에서 차지하는 면적 삼십팔 퍼센트보다도 낮았습니다. 패디드 모델이 놓친 사진에서는 이십칠 퍼센트까지 내려갔습니다. 칠 곱하기 칠 지도가 거칠어서 폐 경계 밖으로 번지는 부분도 있으니, 정확한 측정값보다는 경향으로 봐 주세요.\n같은 사진, 다른 근거 지도 방법. 그래드캠 말고도 근거 지도를 그리는 방법은 여러 가지입니다. 장면 사의 사진에 세 가지 방법을 나란히 돌려 봤고, 흰 선이 폐 윤곽입니다. 그래드캠, 그래드캠 플러스플러스, 스코어캠 모두 폐 안 비율은 사십일 퍼센트였습니다.\n해석. 방법마다 근거가 넓게도, 좁게도 그려집니다. 근거 지도는 \"모델이 본 곳\"을 대략 보여 줄 뿐이라, 한 가지만 보고 결론을 내리면 안 된다고 생각합니다.",
+    ""
+    ],
+    [
+    "b1_13_dots",
+    "혼동행렬",
+    "혼동행렬. 판정 기준을 바꾸면 육백이십사 명은 어디로 갈까.\n점 하나가 시험 사진 한 장입니다. 기준을 낮추면 폐렴이라고 말하기 쉬워져서 놓친 폐렴은 줄지만, 대신 정상을 폐렴으로 보는 경우가 늘어납니다. 지금 판정 기준은 영 점 오입니다.",
+    ""
+    ],
+    [
+    "b1_14_explore",
+    "탐색기",
+    "탐색기. 시험 사진 육백이십사 장 직접 보기.\n시험 사진을 하나 골라서 두 모델이 어떻게 판단했고 어디를 근거로 봤는지 직접 비교해 보세요. 진단용이 아니라서 사진 업로드는 받지 않습니다.",
+    ""
+    ],
+    [
+    "b1_15_method",
+    "실험 방법",
+    "실험 방법. 어떻게 실험했나.\n데이터. 커머니 소아 흉부 엑스레이, 멘델레이 버전 이를 썼습니다. 트레인 폴더 오천이백삼십이 장, 정상 천삼백사십구 장과 폐렴 삼천팔백팔십삼 장은 같은 아이가 학습과 검증에 섞이지 않게 환자 단위로 약 팔 대 이로 나눴고, 테스트 폴더 육백이십사 장, 정상 이백삼십사 장과 폐렴 삼백구십 장은 마지막 채점에만 썼습니다.\n모델과 학습. 이미지넷으로 사전학습된 레즈넷 에이틴 전체를 미세조정했습니다. 이백이십사 곱하기 이백이십사, 아담 옵티마이저 학습률 만분의 일, 배치 삼십이, 다섯 에폭, 시드 사십이입니다. 증강은 밝기와 대비만 넣었는데, 회전과 이동은 새 검은 테두리를 만들어서 일부러 뺐습니다. 검증 에이유씨가 가장 높았던 시점을 저장했습니다.\n두 가지 전처리. 클린은 비율을 무시하고 이백이십사 곱하기 이백이십사로 늘렸고, 띠가 없습니다. 패디드는 비율을 지키고 남는 곳을 검은색으로 채웠습니다. 데이콘 때의 학습 조건입니다. 모델 구조는 같게 두고 각각 따로 학습했습니다.\n추가 분석. 재현성은 네 가지 학습 방법에 시드 세 개, 사십이, 칠, 이천이십사로 다시 학습해 확인했습니다. 반사실 실험은 같은 사진에 띠만 붙였다 떼며 확률 변화를 쟀습니다. 폐 안 근거는 체스트엑스뎃으로 학습된 폐 분할 모델로 폐 영역을 찾아 근거가 들어간 비율을 계산했습니다. 방법 비교에는 그래드캠 플러스플러스와 스코어캠을 썼습니다.\n그래드캠. 레이어 포 출력, 칠 곱하기 칠 곱하기 오백십이에 \"폐렴\" 점수의 평균 기울기를 가중치로 곱해 더하고, 렐루를 거쳐 최댓값이 일이 되게 정규화했습니다. 화면에서는 칠 곱하기 칠 값을 부드럽게 늘려 높이와 색으로 보여 줍니다.\n결과 표. 판정 기준 영 점 오, 시험 사진 육백이십사 장 기준입니다. 클린 모델을 띠 없는 시험으로 채점하면 정확도 영 점 팔이공오, 에이유씨 영 점 구사구오, 놓친 폐렴 한 명, 정상을 폐렴으로 본 경우 백십일 명이었습니다. 패디드 모델을 띠 있는 시험으로 채점하면 정확도 영 점 팔육이이, 에이유씨 영 점 구육삼이, 놓친 폐렴 세 명, 정상을 폐렴으로 본 경우 팔십삼 명. 같은 패디드 모델을 띠 없는 시험으로 채점하면 정확도 영 점 구이사칠, 에이유씨 영 점 구칠오육, 놓친 폐렴 스물네 명, 정상을 폐렴으로 본 경우 스물세 명이었습니다. 정확도는 높을수록, 놓친 폐렴과 잘못 본 정상은 낮을수록 좋습니다.\n한계. 이 실험이 말해 주지 않는 것.\n근거 지도는 거칠다. 칠 곱하기 칠 칸이라 병변의 정확한 위치가 아니라 대략 어느 구역인지만 알 수 있습니다.\n대표 사진은 골라낸 것이다. 장면 사의 사진은 조건에 맞는 후보 중에서 제가 골랐습니다. 그래서 탐색기에 시험 사진 육백이십사 장을 전부 넣어 두었습니다.\n테두리 집중 비율은 쓰지 않았다. 정상 사진은 폐렴 근거가 거의 없어서 정규화하면 잡음이 크게 부풀려집니다. 데이콘 때 봤던 영 점 육팔 대 영 점 이일 비교도 이번에 다시 재 보니 재현되지 않아서 근거에서 뺐습니다.\n숫자의 크기는 실행마다 다르다. 처음 실행에서 나온 놓친 폐렴 세 명에서 스물네 명은, 같은 조건으로 다시 학습한 세 번, 평균 영 점 삼 명에서 사 점 삼 명보다 컸습니다. 방향은 네 번 모두 같았지만 장면에 나오는 숫자는 그중 한 번의 결과이고, 데이터 분할도 하나만 썼습니다.\n에프피가 많다. 세 조건 모두 정상을 폐렴으로 본 경우가 많았습니다. 기준을 영 점 오로 고정한 탓일 수도 있고, 학습 세트와 시험 세트의 촬영 분포가 달라서일 수도 있습니다.\n3D 모델은 연출이다. 성인 해부 모델이라 소아 엑스레이와 체형이 다릅니다.\n진단용이 아니다. 공부와 포트폴리오를 위해 만든 시연입니다.",
+    ""
+    ],
+    [
+    "b1_16_footer",
+    "이 페이지에 대해",
+    "이 페이지에 대해.\n쓰리제이에스로 엑스레이를 3D 필름처럼 띄우고, 스크롤 진행률 하나로 카메라, 스캔 빛줄기, 층 펼침, 그래드캠 높이, 검은 띠를 함께 움직이게 만들었습니다. 배경음은 저작권 걱정 없이 브라우저에서 실시간으로 합성한 소리입니다.\n출처. 데이터는 커머니 연구진이 멘델레이 데이터에 공개한 흉부 엑스레이로, 씨씨 바이 사점영 라이선스입니다. 3D 흉곽 모델은 바디파츠 쓰리디, 폐 분할은 토치엑스레이비전, 글꼴은 스포카 한 산스 네오입니다.",
+    ""
+    ]
+    ]
 };
-
+const NAMES = { C: 'narration-chest', R: 'narration-retina', B: 'b1-page-narration' };
+const UNIT = { C: '장면', R: '장면', B: '구간' };
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let set = 'C', cur = 0, stream = null, rec = null, chunks = [], recId = null, t0 = 0, tick = null, ctx = null, analyser = null;
-const takes = {};   // id -> {blob, url, ext, sec}
+let set = /b1/i.test(location.hash) ? 'B' : /retina/i.test(location.hash) ? 'R' : 'C';
+let cur = 0, stream = null, rec = null, chunks = [], recId = null, recMode = 'new', t0 = 0, tick = null, ctx = null, analyser = null;
+const takes = {};   // id -> [ {blob, url, ext, sec}, ... ]  (조각 여러 개)
 
 const MIME = (() => {
   if (!window.MediaRecorder) return null;
@@ -113,7 +224,7 @@ const MIME = (() => {
 })();
 const extOf = m => /mp4/.test(m) ? 'm4a' : /ogg/.test(m) ? 'ogg' : 'webm';
 
-/* ---- keep takes across reloads (IndexedDB, best effort) ---- */
+/* ---- keep takes across reloads (IndexedDB). key: id (1번 조각), id~2, id~3 ... ---- */
 let db = null;
 function idb() {
   return new Promise(res => {
@@ -125,38 +236,60 @@ function idb() {
     } catch (e) { res(); }
   });
 }
-function dbPut(id, v) { try { db && db.transaction('takes', 'readwrite').objectStore('takes').put(v, id); } catch (e) {} }
-function dbDel(id) { try { db && db.transaction('takes', 'readwrite').objectStore('takes').delete(id); } catch (e) {} }
+const keyOf = (id, k) => k === 0 ? id : `${id}~${k + 1}`;
+function dbPut(key, v) { try { db && db.transaction('takes', 'readwrite').objectStore('takes').put(v, key); } catch (e) {} }
+function dbDel(key) { try { db && db.transaction('takes', 'readwrite').objectStore('takes').delete(key); } catch (e) {} }
 function dbAll() {
   return new Promise(res => {
     if (!db) return res();
     try {
       const st = db.transaction('takes').objectStore('takes'), q = st.openCursor();
-      q.onsuccess = () => { const c = q.result; if (!c) return res(); const v = c.value; takes[c.key] = { ...v, url: URL.createObjectURL(v.blob) }; c.continue(); };
+      q.onsuccess = () => {
+        const c = q.result; if (!c) return res();
+        const [id, n] = String(c.key).split('~'), k = n ? +n - 1 : 0, v = c.value;
+        (takes[id] = takes[id] || [])[k] = { ...v, url: URL.createObjectURL(v.blob) };
+        c.continue();
+      };
       q.onerror = () => res();
     } catch (e) { res(); }
   });
 }
+function saveParts(id) {   // 조각 배열을 IndexedDB에 다시 씀 (빈 칸 없이)
+  for (let k = 0; k < 30; k++) dbDel(keyOf(id, k));
+  (takes[id] || []).forEach((t, k) => dbPut(keyOf(id, k), { blob: t.blob, ext: t.ext, sec: t.sec }));
+}
+const partsOf = id => (takes[id] || []).filter(Boolean);
+const secOf = id => partsOf(id).reduce((a, t) => a + t.sec, 0);
 
 function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function estMin(text) { const c = text.replace(/\s/g, '').length; return Math.max(1, Math.round(c / 4.6 / 60 * 2) / 2); }
+function paras(text) {
+  return text.split('\n').map(p => {
+    const m = p.match(/^(더 알아보기\.|읽는 법\.|해석\.|정리\.|한계\.)\s*/);
+    return m ? `<p><span class="more">${esc(m[1])}</span>${esc(p.slice(m[0].length))}</p>` : `<p>${esc(p)}</p>`;
+  }).join('');
+}
 
 function render() {
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === set));
-  const L = SCRIPTS[set];
-  $('list').innerHTML = L.map(([id, title, text], i) => {
-    const t = takes[id], on = recId === id;
-    const st = on ? '<span class="st rec">녹음 중</span>' : t ? `<span class="st done">완료 · ${fmt(t.sec)}</span>` : '<span class="st">아직</span>';
+  document.querySelectorAll('.setnote').forEach(n => n.classList.toggle('on', n.dataset.for === set));
+  const L = SCRIPTS[set], long = set === 'B';
+  $('list').innerHTML = L.map(([id, title, text, hint], i) => {
+    const P = partsOf(id), on = recId === id;
+    const st = on ? '<span class="st rec">녹음 중</span>' : P.length ? `<span class="st done">완료 · ${fmt(secOf(id))}${P.length > 1 ? ` · 조각 ${P.length}개` : ''}</span>` : '<span class="st">아직</span>';
+    const parts = !on && P.length ? `<div class="parts">${P.map((t, k) => `<div class="part">${P.length > 1 ? `<b>조각 ${k + 1}</b>` : ''}<audio controls preload="metadata" src="${t.url}"></audio>${P.length > 1 ? `<button class="btn sm" data-delpart="${id}" data-k="${k}">이 조각 지우기</button>` : ''}</div>`).join('')}</div>` : '';
     return `<section class="scene${i === cur ? ' cur' : ''}" id="s-${id}" data-i="${i}">
-      <div class="top"><span class="id">${id}</span><span class="ttl">${esc(title)}</span>${st}</div>
-      <p class="txt">${esc(text)}</p>
+      <div class="top"><span class="id">${id}</span><span class="ttl">${esc(title)}</span>${long ? `<span class="est">약 ${estMin(text)}분</span>` : ''}${st}</div>
+      <div class="txt">${paras(text)}</div>
+      ${hint ? `<div class="hint">[읽는 법] ${esc(hint)}</div>` : ''}
       <div class="row">
-        <button class="btn rec${on ? ' on' : ''}" data-rec="${id}" aria-label="${id} ${on ? '정지' : t ? '다시 녹음' : '녹음'}">${on ? '■ 정지' : t ? '● 다시 녹음' : '● 녹음'}</button>
+        <button class="btn rec${on ? ' on' : ''}" data-rec="${id}">${on ? '■ 정지' : P.length ? '● 처음부터 다시 녹음' : '● 녹음'}</button>
+        ${!on && P.length ? `<button class="btn" data-add="${id}">＋ 이어서 녹음</button><button class="btn" data-dl="${id}">내려받기</button>` : ''}
         ${on ? `<span class="time" id="tm">0:00</span>` : ''}
-        ${t && !on ? `<audio controls preload="metadata" src="${t.url}"></audio><button class="btn" data-dl="${id}">내려받기</button>` : ''}
-      </div></section>`;
+      </div>${parts}</section>`;
   }).join('');
-  const n = L.filter(([id]) => takes[id]).length;
-  $('cnt').textContent = `${n} / ${L.length} 장면 녹음됨`;
+  const n = L.filter(([id]) => partsOf(id).length).length, tot = L.reduce((a, [id]) => a + secOf(id), 0);
+  $('cnt').textContent = `${n} / ${L.length} ${UNIT[set]} 녹음됨${tot ? ` · 합계 ${fmt(tot)}` : ''}`;
   $('zipBtn').disabled = !n;
 }
 
@@ -180,9 +313,9 @@ async function ensureMic() {
   return true;
 }
 
-async function toggle(id) {
-  if (recId && recId !== id) return stop();
-  if (recId === id) return stop();
+async function toggle(id, mode = 'new') {
+  if (recId) return stop();
+  if (mode === 'new' && partsOf(id).length > 1 && !confirm('이 구간의 조각을 모두 지우고 처음부터 다시 녹음할까요?')) return;
   if (!(await ensureMic())) return;
   try { ctx && ctx.resume(); } catch (e) {}
   chunks = [];
@@ -191,53 +324,62 @@ async function toggle(id) {
   rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   rec.onstop = () => {
     const sec = (performance.now() - t0) / 1000, blob = new Blob(chunks, { type: mime }), ext = extOf(mime);
-    if (takes[id]) URL.revokeObjectURL(takes[id].url);
-    takes[id] = { blob, url: URL.createObjectURL(blob), ext, sec };
-    dbPut(id, { blob, ext, sec });
+    const t = { blob, url: URL.createObjectURL(blob), ext, sec };
+    if (recMode === 'new') { partsOf(id).forEach(p => URL.revokeObjectURL(p.url)); takes[id] = [t]; }
+    else takes[id] = [...partsOf(id), t];
+    saveParts(id);
     recId = null; clearInterval(tick);
     const L = SCRIPTS[set], i = L.findIndex(x => x[0] === id);
-    if (i >= 0 && i < L.length - 1) cur = i + 1;
+    if (recMode === 'new' && i >= 0 && i < L.length - 1) cur = i + 1;
     render(); scrollCur();
   };
-  recId = id; t0 = performance.now(); rec.start(250);
+  recId = id; recMode = mode; t0 = performance.now(); rec.start(250);
   const L = SCRIPTS[set]; cur = Math.max(0, L.findIndex(x => x[0] === id));
   render();
   tick = setInterval(() => { const el = $('tm'); if (el) el.textContent = fmt((performance.now() - t0) / 1000); }, 250);
 }
 function stop() { try { rec && rec.state !== 'inactive' && rec.stop(); } catch (e) { recId = null; render(); } }
-function scrollCur() { const el = document.querySelector('.scene.cur'); el && el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+function scrollCur() { const el = document.querySelector('.scene.cur'); el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
 function save(blob, name) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
+const fileNames = id => { const P = partsOf(id); return P.map((t, k) => [P.length > 1 ? `${id}_part${k + 1}.${t.ext}` : `${id}.${t.ext}`, t.blob]); };
 
 document.addEventListener('click', e => {
-  const r = e.target.closest('[data-rec]'); if (r) return toggle(r.dataset.rec);
-  const d = e.target.closest('[data-dl]'); if (d) { const t = takes[d.dataset.dl]; return t && save(t.blob, `${d.dataset.dl}.${t.ext}`); }
-  const tb = e.target.closest('.tab'); if (tb && !recId) { set = tb.dataset.set; cur = 0; render(); window.scrollTo({ top: 0 }); return; }
+  const r = e.target.closest('[data-rec]'); if (r) return toggle(r.dataset.rec, 'new');
+  const a = e.target.closest('[data-add]'); if (a) return toggle(a.dataset.add, 'add');
+  const dp = e.target.closest('[data-delpart]');
+  if (dp && !recId) {
+    const id = dp.dataset.delpart, k = +dp.dataset.k, P = partsOf(id);
+    if (!confirm(`조각 ${k + 1}을 지울까요? 되돌릴 수 없습니다.`)) return;
+    URL.revokeObjectURL(P[k].url); P.splice(k, 1); takes[id] = P; saveParts(id); return render();
+  }
+  const d = e.target.closest('[data-dl]'); if (d) { fileNames(d.dataset.dl).forEach(([n, b], k) => setTimeout(() => save(b, n), k * 400)); return; }
+  const tb = e.target.closest('.tab'); if (tb && !recId) { set = tb.dataset.set; cur = 0; history.replaceState(null, '', set === 'B' ? '#b1' : set === 'R' ? '#retina' : '#chest'); render(); window.scrollTo({ top: 0 }); return; }
   const sc = e.target.closest('.scene'); if (sc && !recId && !e.target.closest('audio,button')) { cur = +sc.dataset.i; render(); }
 });
 $('zipBtn').onclick = async () => {
-  const L = SCRIPTS[set].filter(([id]) => takes[id]); if (!L.length) return;
-  const name = set === 'C' ? 'narration-chest' : 'narration-retina';
-  if (!window.JSZip) { L.forEach(([id], k) => setTimeout(() => save(takes[id].blob, `${id}.${takes[id].ext}`), k * 400)); return; }
-  const z = new JSZip(); L.forEach(([id]) => z.file(`${id}.${takes[id].ext}`, takes[id].blob));
-  save(await z.generateAsync({ type: 'blob' }), `${name}.zip`);
+  const F = SCRIPTS[set].flatMap(([id]) => fileNames(id)); if (!F.length) return;
+  if (!window.JSZip) { F.forEach(([n, b], k) => setTimeout(() => save(b, n), k * 400)); return; }
+  const z = new JSZip(); F.forEach(([n, b]) => z.file(n, b));
+  save(await z.generateAsync({ type: 'blob' }), `${NAMES[set]}.zip`);
 };
 $('clearBtn').onclick = () => {
   if (recId) return;
-  const L = SCRIPTS[set].filter(([id]) => takes[id]); if (!L.length) return;
-  if (!confirm('이 영상의 녹음을 모두 지울까요? 되돌릴 수 없습니다.')) return;
-  L.forEach(([id]) => { URL.revokeObjectURL(takes[id].url); delete takes[id]; dbDel(id); }); render();
+  const L = SCRIPTS[set].filter(([id]) => partsOf(id).length); if (!L.length) return;
+  if (!confirm('이 탭의 녹음을 모두 지울까요? 되돌릴 수 없습니다.')) return;
+  L.forEach(([id]) => { partsOf(id).forEach(t => URL.revokeObjectURL(t.url)); delete takes[id]; saveParts(id); }); render();
 };
 document.addEventListener('keydown', e => {
   if (e.target.closest('audio,input,textarea')) return;
   const L = SCRIPTS[set];
-  if (e.code === 'Space') { e.preventDefault(); toggle(recId || L[cur][0]); }
+  if (e.code === 'Space') { e.preventDefault(); recId ? stop() : toggle(L[cur][0], 'new'); }
   else if (e.key === 'ArrowDown' && !recId) { e.preventDefault(); cur = Math.min(L.length - 1, cur + 1); render(); scrollCur(); }
   else if (e.key === 'ArrowUp' && !recId) { e.preventDefault(); cur = Math.max(0, cur - 1); render(); scrollCur(); }
 });
+window.addEventListener('beforeunload', e => { if (recId) { e.preventDefault(); e.returnValue = ''; } });
 
 idb().then(dbAll).then(render);
 render();
