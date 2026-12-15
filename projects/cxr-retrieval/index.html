@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>흉부 X-ray 닮은 사례 5장 찾기 · 엄태은 프로젝트</title>
+<meta name="description" content="판독할 사진을 넣으면 과거 사진 중 가장 닮은 5장을 진단과 함께 찾아 줄 수 있을까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px 0 0}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">의료 영상 · 검색 · Kermany 소아 흉부 X-ray 5,856장</a></div></header>
+<div class="wrap hero">
+<p class="kick">의료 영상 · 검색 · Kermany 소아 흉부 X-ray 5,856장</p>
+<h1>흉부 X-ray 닮은 사례 5장 찾기</h1>
+<p class="q">판독할 사진을 넣으면 <b>과거 확진 사진 중 가장 닮은 5장</b>을 진단과 함께 옆에 띄워 줄 수 있을까?</p>
+<div class="nums"><div><b>0.69 → 0.83</b><span>전체 순위 품질 mAP (미세조정 후)</span></div><div><b>0.79</b><span>상위 5장 중 같은 진단 (정상/폐렴)</span></div><div><b>0.68</b><span>상위 5장 중 같은 진단 (폐렴 종류까지)</span></div><div><b>264명</b><span>누수를 의심했다가 아니라고 확인한 번호</span></div></div>
+<div class="btns"><a class="dark" href="b3_retrieval_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a><a class="" href="https://ten-infosec.github.io/xray-gradcam-story/web/" target=_blank rel=noopener>폐렴 분류 결과 페이지</a></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>의사가 애매한 X-ray를 볼 때 "예전에 이런 사진 본 적 있는데" 하고 비슷한 사례를 떠올립니다. 그걸 컴퓨터가 대신 찾아 주는 실험입니다. 판독할 사진을 넣으면 과거 사진 5천여 장 중 가장 닮은 5장을 진단과 함께 보여 줍니다. 5장 중 4장 정도가 같은 진단이었고, 무엇을 가르쳤느냐에 따라 "닮았다"의 뜻이 달라졌습니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 판독의가 애매한 흉부 X-ray를 볼 때, <b>과거 확진 사례 5장을 옆에 띄워 비교 판독</b>을 돕는다. 같은 화면을 전공의 교육에도 쓸 수 있다.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">분류 모델과 무엇이 다른가</h3><p>분류 모델은 "폐렴 92%"처럼 숫자 하나를 줍니다. 검색은 <b>근거가 되는 실제 사례</b>를 보여 주므로 의사가 직접 비교하고 판단할 수 있습니다.</p></div>
+<div class="card"><h3 style="margin-top:0">무엇을 재야 하나</h3><p>화면에 5장만 보여 줄 거라 <b>상위 5장 정답률(P@5)</b>이 실제 쓰임새에 가깝고, 전체 순위 품질(mAP)은 모델이 얼마나 잘 배웠는지를 보여 줍니다. 둘을 나눠 봤습니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>Kermany 소아 흉부 X-ray, Mendeley Data v2 (CC BY 4.0), 중국 광저우 한 병원의 1~5세 아이들</td></tr><tr><td>검색 대상 (갤러리)</td><td>학습 5,216장</td></tr><tr><td>질문 사진 (쿼리)</td><td>시험 624장</td></tr><tr><td>정답</td><td>파일 이름의 진단: 정상 / 세균성 폐렴 / 바이러스성 폐렴 3종</td></tr><tr><td>입력</td><td>160×160 흑백, ResNet18 특징 512개, 코사인 유사도로 정렬</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>한 병원의 1~5세 아이들</b> 사진입니다. 다른 병원 장비, 성인 X-ray에서는 "닮음"이 그대로 통하지 않을 수 있습니다.</li><li>세균성/바이러스성 정답은 파일 이름에서 가져왔습니다. 두 종류는 사진만으로 구분하기가 임상적으로도 어렵다고 알려져 있어 정답 자체에 잡음이 있습니다.</li><li>학습·시험의 환자 번호가 264명 겹쳐 누수를 의심했습니다. 아래 H3처럼 확인해 보니 번호 체계가 따로였고 같은 환자가 아니었습니다.</li><li>폐렴 분류 연구에서 찾은 "검은 띠" 같은 사진 테두리 차이가 검색 결과에도 영향을 줄 수 있습니다 (아직 확인 안 함).</li></ul>
+<dl class="terms"><dt>P@5</dt><dd>상위 5장 중 질문 사진과 진단이 같은 비율.</dd><dt>mAP</dt><dd>같은 진단 사진이 전체 순위에서 얼마나 위쪽에 몰려 있는지 보는 점수.</dd><dt>미세조정</dt><dd>일반 사진으로 배운 모델을 X-ray 분류로 조금 더 학습시키는 것.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">"닮음"을 정하는 특징을 세 가지로 바꿔 가며 같은 검색을 했습니다.</p>
+<ol class="flow"><li><b>특징 뽑기</b><span>사진 → ResNet18 → 숫자 512개</span></li><li><b>ImageNet 그대로</b><span>의료 학습 없음</span></li><li><b>미세조정 2종</b><span>정상/폐렴으로 2 epoch (시드 2개)</span></li><li><b>미세조정 3종</b><span>정상/세균/바이러스로 2 epoch (시드 2개)</span></li><li><b>검색·채점</b><span>코사인 유사도 상위 5장 → P@5, mAP</span></li></ol>
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>H1. 미세조정 특징이 상위 5장을 더 잘 찾나?</td><td>+0.05</td><td>+0.011 / +0.005</td><td><span class="v hold">보류</span></td></tr><tr><td>H2. 3종으로 배우면 폐렴 종류까지 닮은 사례가 나오나?</td><td>+0.03</td><td>+0.039 / +0.054</td><td><span class="v ok">채택</span></td></tr><tr><td>H3. 학습·시험에 같은 환자가 섞였나?</td><td>번호가 같은 쌍이 더 닮았는가</td><td>같은 번호 쌍 0.828 ≈ 무작위 쌍 0.820</td><td><span class="v no">기각</span></td></tr></tbody></table></div>
+<figure class="chart"><figcaption>상위 5장 정답률 P@5 · 정상/폐렴 기준</figcaption><div class="bars"><div class="br base"><span class="bl">무작위 5장</span><span class="bt"><i style="width:32.1%"></i></span><span class="bv">0.561</span></div><div class="br "><span class="bl">ImageNet</span><span class="bt"><i style="width:75.9%"></i></span><span class="bv">0.779</span></div><div class="br "><span class="bl">미세조정 2종</span><span class="bt"><i style="width:77.5%"></i></span><span class="bv">0.787</span></div><div class="br hi"><span class="bl">미세조정 3종</span><span class="bt"><i style="width:78.7%"></i></span><span class="bv">0.793</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.400</span><span>0.525</span><span>0.650</span><span>0.775</span><span>0.900</span></span><span class="bv"></span></div></div><p class="cnote">상위 5장만 보면 ImageNet도 이미 0.78입니다. 미세조정 효과는 작았습니다(H1 보류).</p></figure><figure class="chart"><figcaption>전체 순위 품질 mAP · 정상/폐렴 기준</figcaption><div class="bars"><div class="br "><span class="bl">ImageNet</span><span class="bt"><i style="width:47.6%"></i></span><span class="bv">0.690</span></div><div class="br hi"><span class="bl">미세조정 2종</span><span class="bt"><i style="width:81.6%"></i></span><span class="bv">0.827</span></div><div class="br "><span class="bl">미세조정 3종</span><span class="bt"><i style="width:79.7%"></i></span><span class="bv">0.819</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.500</span><span>0.600</span><span>0.700</span><span>0.800</span><span>0.900</span></span><span class="bv"></span></div></div><p class="cnote">미세조정 효과는 전체 순위에서 크게 나타났습니다(0.69 → 0.83). 화면에 몇 장을 보여 줄지에 따라 볼 지표가 달라집니다.</p></figure><figure class="chart"><figcaption>폐렴 종류까지 맞힌 비율 P@5 · 3종 기준</figcaption><div class="bars"><div class="br base"><span class="bl">무작위 5장</span><span class="bt"><i style="width:24.3%"></i></span><span class="bv">0.346</span></div><div class="br "><span class="bl">ImageNet</span><span class="bt"><i style="width:75.5%"></i></span><span class="bv">0.653</span></div><div class="br "><span class="bl">미세조정 2종</span><span class="bt"><i style="width:71.6%"></i></span><span class="bv">0.629</span></div><div class="br hi"><span class="bl">미세조정 3종</span><span class="bt"><i style="width:79.3%"></i></span><span class="bv">0.676</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.200</span><span>0.350</span><span>0.500</span><span>0.650</span><span>0.800</span></span><span class="bv"></span></div></div><p class="cnote">정상/폐렴만 가르치면 세균·바이러스가 섞여 나오고(0.629), 3종을 가르치면 종류까지 닮은 사례가 올라왔습니다(0.676).</p></figure><figure class="chart"><figcaption>H3: 누수 확인 · 사진 유사도 중앙값</figcaption><div class="bars"><div class="br base"><span class="bl">무작위 학습-시험 쌍</span><span class="bt"><i style="width:39.5%"></i></span><span class="bv">0.820</span></div><div class="br hi"><span class="bl">번호가 같은 학습-시험 쌍</span><span class="bt"><i style="width:47.8%"></i></span><span class="bv">0.828</span></div><div class="br "><span class="bl">학습 안의 진짜 같은 환자 쌍</span><span class="bt"><i style="width:75.2%"></i></span><span class="bv">0.855</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.780</span><span>0.805</span><span>0.830</span><span>0.855</span><span>0.880</span></span><span class="bv"></span></div></div><p class="cnote">번호가 같은 쌍이 진짜 같은 환자라면 0.855 근처여야 하는데, 무작위 쌍과 거의 같았습니다. 그래서 누수가 아니라고 판단했습니다.</p></figure><figure class="img"><img src="fig_b3_examples.png" alt="검색 예시. 왼쪽이 질문 사진, 오른쪽 5장이 검색 결과. 빨간 글씨는 질문과 진단이 다른 사례입니다. 세 번째 줄처럼 바이러스성 폐렴 질문에 세균성 사례가 나오는 경우가 있습니다." loading="lazy"><figcaption>검색 예시. 왼쪽이 질문 사진, 오른쪽 5장이 검색 결과. 빨간 글씨는 질문과 진단이 다른 사례입니다. 세 번째 줄처럼 바이러스성 폐렴 질문에 세균성 사례가 나오는 경우가 있습니다.</figcaption></figure>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>정상 vs 폐렴처럼 큰 차이</li><li>폐렴 종류를 학습시킨 경우 (3종 미세조정)</li><li>같은 병원 같은 장비 사진</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li>바이러스성 폐렴 질문 → 세균성 사례가 섞여 나옴</li><li>다른 병원·성인 사진 (아직 시험 안 함)</li><li>사진 테두리처럼 진단과 무관한 차이에 끌려갈 가능성</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">검색은 "판단을 대신하지 않는다"는 점에서 분류보다 받아들이기 쉽지만, 과거 환자 사진을 띄운다는 새로운 문제가 생깁니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>PACS 판독 화면 옆 패널</h4><p>판독의가 사진을 열면 PACS 옆 패널에 닮은 사례 5장과 확진 결과가 자동으로 떠야 합니다. 사진을 따로 내려받아 다른 사이트에 올리는 방식은 쓰이지 않습니다.</p></div><div class="card"><span class="lab">개인정보</span><h4>과거 환자 사진을 보여 줘도 되나</h4><p>검색 결과는 다른 환자의 실제 사진입니다. 병원 안에서 비식별 처리된 사례만 쓰는지, 다른 병원 사례를 쓰려면 어떤 동의·심의가 필요한지 정해야 합니다.</p></div><div class="card"><span class="lab">인허가</span><h4>진단 보조인가, 참고 자료인가</h4><p>"닮은 사례를 보여 준다"는 기능이 진단 결정을 돕는다고 보면 의료영상 진단 보조 소프트웨어(국내 대부분 2등급)로 허가가 필요할 수 있습니다.</p></div><div class="card"><span class="lab">책임</span><h4>닮은 사례가 오히려 판단을 끌고 갈 때</h4><p>5장이 모두 세균성이면 판독의가 바이러스성을 놓칠 수 있습니다(앵커링). 각 사례의 유사도와 "다른 진단도 있음"을 함께 보여 주는 장치가 필요합니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>해상도 224 이상, epoch 늘리기 (GPU)</li><li>"닮은 이유" 보여 주기: 질문 사진과 검색 사진의 Grad-CAM을 나란히</li><li>사진 테두리(검은 띠)를 지웠을 때 검색 결과가 바뀌는지</li><li>사진을 올리면 닮은 사례 5장과 진단을 띄우는 판독 화면 데모</li></ol>
+<h3>참고</h3><ul class="refs"><li>Kermany DS et al. "Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning." Cell 2018. Mendeley Data v2 (CC BY 4.0).</li><li>식약처가 허가한 국내 AI 의료기기는 대부분 2등급이고, 안저 사진으로 당뇨망막병증 등을 분석하는 진단 보조 소프트웨어는 3등급으로 허가된 사례가 있습니다. <a href="https://medigatenews.com/news/2431153014" target="_blank" rel="noopener">메디게이트뉴스, 2022</a></li></ul>
+</div></section>
+
+<footer><div class="wrap">데이터: Kermany 소아 흉부 X-ray (Mendeley Data v2, CC BY 4.0).<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>

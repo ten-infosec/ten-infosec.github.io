@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대장 내시경 용종 경계 찾기 · 엄태은 프로젝트</title>
+<meta name="description" content="내시경 사진에서 용종이 있는 픽셀을 정확히 칠할 수 있을까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px 0 0}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">의료 영상 · 분할 · Kvasir-SEG 1,000장</a></div></header>
+<div class="wrap hero">
+<p class="kick">의료 영상 · 분할 · Kvasir-SEG 1,000장</p>
+<h1>대장 내시경 용종 경계 찾기</h1>
+<p class="q">내시경 사진에서 <b>용종(대장 벽에 튀어나온 혹)이 있는 픽셀</b>을 정확히 칠해, 검사 중 놓치는 용종을 줄일 수 있을까?</p>
+<div class="nums"><div><b>0.841</b><span>Dice (사전학습 + TTA)</span></div><div><b>+0.10</b><span>사전학습 인코더 효과 (3시드 모두)</span></div><div><b>0.84 vs 0.84</b><span>작은 용종 vs 큰 용종 Dice</span></div><div><b>0.02</b><span>가장 크게 틀린 사진의 Dice</span></div></div>
+<div class="btns"><a class="dark" href="polyp_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>대장 내시경을 할 때 의사가 화면을 보며 용종을 찾는데, 작거나 납작한 건 놓치기도 합니다. 컴퓨터가 사진에서 용종 부분을 색칠해 주면 놓칠 일이 줄어듭니다. 사진 1,000장으로 연습시켰더니 평균적으로 84% 정도 겹치게 칠했습니다. 작은 용종이 더 어려울 줄 알았는데 아니었고, 진짜 어려운 건 주변 점막과 비슷하게 생긴 용종이었습니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 대장 내시경 중 <b>의사가 놓치기 쉬운 용종을 화면에 표시</b>해 선종 발견율을 높인다. 이 실험은 그 첫 단계로, 사진 한 장에서 용종 경계를 칠하는 정확도부터 봤습니다.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">왜 중요한가</h3><p>용종 중 일부(선종)는 시간이 지나 대장암이 됩니다. 내시경에서 찾아 떼어 내면 예방할 수 있어서, 놓친 용종 하나가 나중의 암이 될 수 있습니다.</p></div>
+<div class="card"><h3 style="margin-top:0">무엇을 재야 하나</h3><p>칠한 영역이 정답과 얼마나 겹치나(Dice), 그리고 <b>어떤 용종에서 실패하나</b>. 크기 때문인지, 모양 때문인지를 미리 질문으로 적었습니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>Kvasir-SEG (Jha et al., 2020), 노르웨이 병원 내시경 사진과 의사가 그린 용종 경계</td></tr><tr><td>나누기</td><td>공식 나눔 그대로: 학습 880장 / 시험 120장</td></tr><tr><td>용종 크기</td><td>사진에서 차지하는 면적 중앙값 11.4%, 시험 중 5% 미만인 작은 용종 29장</td></tr><tr><td>입력</td><td>CPU 2코어라 128×128로 줄이고 12 epoch만 학습</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>모든 사진에 용종이 있습니다.</b> 실제 내시경 영상은 대부분 용종이 없는 장면이라, "없는데 있다고 칠하는" 오류는 이 데이터로 잴 수 없습니다.</li><li>한 기관의 장비 사진입니다. 다른 회사 내시경은 색감·밝기가 달라 성능이 떨어질 수 있습니다.</li><li>사진 왼쪽 아래의 검은 상자·초록 상자(장비 화면 표시)는 흉부 X-ray의 "검은 띠"처럼 지름길이 될 수 있습니다 (아직 확인 안 함).</li><li>128px로 줄여서 아주 작은 용종의 경계는 뭉개집니다.</li></ul>
+<dl class="terms"><dt>Dice</dt><dd>예측한 영역과 정답 영역이 겹치는 정도. 1이면 완벽, 0이면 전혀 안 겹침.</dd><dt>U-Net</dt><dd>사진을 줄여 가며 특징을 뽑고(인코더) 다시 키우며 픽셀마다 칠하는(디코더) 분할 모델.</dd><dt>TTA</dt><dd>시험 때 원본·좌우 뒤집기·상하 뒤집기 3장을 예측해 평균하는 방법.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">인코더를 미리 학습된 것으로 쓸지, 처음부터 학습할지 × TTA 유무를 시드 3개씩 비교했습니다.</p>
+<ol class="flow"><li><b>U-Net</b><span>인코더 ResNet18</span></li><li><b>사전학습 vs 처음부터</b><span>ImageNet 가중치 유무</span></li><li><b>학습</b><span>128px, 12 epoch, 교차 엔트로피 + Dice 손실, 뒤집기·밝기 증강</span></li><li><b>TTA</b><span>원본·좌우·상하 3장 평균</span></li><li><b>시드 3개</b><span>42, 7, 2026 → 총 6번 학습</span></li></ol>
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>H1. 사전학습 인코더가 Dice 0.03 이상 높은가?</td><td>3시드 모두</td><td>+0.108 / +0.096 / +0.100</td><td><span class="v ok">채택</span></td></tr><tr><td>H2. TTA가 Dice를 0.005 이상 올리는가?</td><td>3시드 모두</td><td>+0.002 / +0.011 / +0.015</td><td><span class="v hold">보류</span></td></tr><tr><td>H3. 작은 용종(5% 미만)이 0.10 이상 낮은가?</td><td>작은 29장 vs 나머지</td><td>작은 0.842 vs 큰 0.840</td><td><span class="v no">기각</span></td></tr></tbody></table></div>
+<figure class="chart"><figcaption>Dice · 시험 120장, 시드 3개 평균</figcaption><div class="bars"><div class="br "><span class="bl">처음부터</span><span class="bt"><i style="width:43.4%"></i></span><span class="bv">0.730</span></div><div class="br "><span class="bl">처음부터 + TTA</span><span class="bt"><i style="width:48.2%"></i></span><span class="bv">0.744</span></div><div class="br "><span class="bl">사전학습</span><span class="bt"><i style="width:77.1%"></i></span><span class="bv">0.831</span></div><div class="br hi"><span class="bl">사전학습 + TTA</span><span class="bt"><i style="width:80.3%"></i></span><span class="bv">0.841</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.600</span><span>0.675</span><span>0.750</span><span>0.825</span><span>0.900</span></span><span class="bv"></span></div></div><p class="cnote">데이터와 학습 시간이 적을수록 "미리 배운 눈"의 차이가 컸습니다(+0.10).</p></figure><figure class="chart"><figcaption>H2: TTA 효과 · 시드별 Dice 상승</figcaption><div class="bars"><div class="br "><span class="bl">시드 42</span><span class="bt"><i style="width:11.5%"></i></span><span class="bv">0.0023</span></div><div class="br hi"><span class="bl">시드 7</span><span class="bt"><i style="width:54.0%"></i></span><span class="bv">0.0108</span></div><div class="br hi"><span class="bl">시드 2026</span><span class="bt"><i style="width:77.0%"></i></span><span class="bv">0.0154</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.0000</span><span>0.0050</span><span>0.0100</span><span>0.0150</span><span>0.0200</span></span><span class="bv"></span></div></div><p class="cnote">평균은 올랐지만 3번 중 2번만 기준을 넘었습니다. 대신 시드 간 흔들림(표준편차)이 0.007 → 0.001로 줄어 안정성에는 도움이 됐습니다.</p></figure><figure class="img"><img src="fig_polyp_examples.png" alt="원본 · 정답(초록) · 예측(빨강). 세 번째 줄(Dice 0.02)은 납작한 용종 대신 옆의 붉은 점막·출혈 부위를 칠했습니다." loading="lazy"><figcaption>원본 · 정답(초록) · 예측(빨강). 세 번째 줄(Dice 0.02)은 납작한 용종 대신 옆의 붉은 점막·출혈 부위를 칠했습니다.</figcaption></figure><figure class="img"><img src="fig_polyp_size.png" alt="용종 크기(가로, 로그)와 Dice(세로). 실패한 사진은 크기와 상관없이 흩어져 있습니다." loading="lazy"><figcaption>용종 크기(가로, 로그)와 Dice(세로). 실패한 사진은 크기와 상관없이 흩어져 있습니다.</figcaption></figure>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>주변 점막과 색·모양이 뚜렷이 다른 용종</li><li>사전학습 인코더를 쓸 때</li><li>크기와는 상관없이 경계가 분명한 경우</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>납작한 용종</b>, 주변과 색이 비슷한 용종</li><li>붉은 점막·출혈·주름과 헷갈리는 장면</li><li>용종이 없는 장면 (이 데이터로는 잴 수 없음)</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">실제 내시경 AI(CADe)는 사진이 아니라 실시간 영상에서 돌아갑니다. 이 실험과 실제 사이에는 큰 간격이 있습니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>실시간 영상 위에 표시</h4><p>내시경 화면은 초당 30장 안팎이라 한 장에 수십 밀리초 안에 결과가 나와야 합니다. 128px로 줄여 한 장씩 보는 지금 방식은 속도와 해상도 둘 다 모자랍니다.</p></div><div class="card"><span class="lab">평가 기준</span><h4>&quot;없는데 있다&quot;도 재야 합니다</h4><p>실제 영상은 대부분 용종이 없는 장면이라, 거짓 경보가 너무 많으면 의사가 표시를 무시하게 됩니다. 영상 단위의 거짓 경보 횟수를 따로 재야 합니다.</p></div><div class="card"><span class="lab">인허가</span><h4>내시경 영상 검출 보조</h4><p>내시경 영상에서 병변을 표시하는 소프트웨어는 의료영상 검출 보조 의료기기로 허가가 필요하고, 내시경 장비 회사별 영상에서 성능을 보여 줘야 합니다.</p></div><div class="card"><span class="lab">책임</span><h4>표시가 없던 곳의 용종</h4><p>AI가 표시하지 않은 곳에서 용종을 놓쳤을 때 의사가 "AI가 없다고 했다"며 덜 살피게 되는 문제(자동화 편향)를 운영 규정에 적어야 합니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>해상도 256 이상, epoch 늘리기 (GPU)</li><li>실패 사진 모아 보기: 납작한 용종, 출혈·주름과 헷갈린 경우</li><li>화면 표시 상자를 가렸을 때 점수가 바뀌는지 (지름길 확인)</li><li>다른 병원 데이터(CVC-ClinicDB)로 외부 평가</li></ol>
+<h3>참고</h3><ul class="refs"><li>Jha D et al. "Kvasir-SEG: A Segmented Polyp Dataset." MMM 2020.</li><li>식약처가 허가한 국내 AI 의료기기는 대부분 2등급이고, 안저 사진으로 당뇨망막병증 등을 분석하는 진단 보조 소프트웨어는 3등급으로 허가된 사례가 있습니다. <a href="https://medigatenews.com/news/2431153014" target="_blank" rel="noopener">메디게이트뉴스, 2022</a></li></ul>
+</div></section>
+
+<footer><div class="wrap">데이터: Kvasir-SEG (Jha et al., 2020).<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>

@@ -1,0 +1,38 @@
+{
+ "data": "IU X-ray (R2Gen split: train 2069 / test 590)",
+ "encoder": "ImageNet ResNet18 frozen, frontal+lateral averaged",
+ "scores": {
+  "고정 문장": {
+   "BLEU1": 0.431,
+   "BLEU4": 0.1564,
+   "ROUGE_L": 0.3105,
+   "finding_F1": 0.0
+  },
+  "무작위 판독문": {
+   "BLEU1": 0.3525,
+   "BLEU4": 0.0863,
+   "ROUGE_L": 0.2344,
+   "finding_F1": 0.0293
+  },
+  "검색 top-1": {
+   "BLEU1": 0.3781,
+   "BLEU4": 0.1105,
+   "ROUGE_L": 0.2576,
+   "finding_F1": 0.1511
+  },
+  "검색 top-5 대표": {
+   "BLEU1": 0.3966,
+   "BLEU4": 0.1282,
+   "ROUGE_L": 0.2776,
+   "finding_F1": 0.0572
+  }
+ },
+ "medoid_report": "PA and lateral views of the chest were obtained. The heart is normal in size. Mediastinal contours are within normal limits. The lungs are clear. There is no pleural effusion or pneumothorax.",
+ "normal_only_test_pct": 81.2,
+ "H1_bleu4_retrieval_minus_constant": -0.0459,
+ "H2_findingF1_retrieval_minus_constant": 0.1511,
+ "H3": {
+  "bleu4": 0.0176,
+  "findingF1": -0.0939
+ }
+}

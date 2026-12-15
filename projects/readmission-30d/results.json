@@ -1,0 +1,44 @@
+{
+ "data": "UCI Diabetes 130-US hospitals (1999-2008)",
+ "n_encounters": 99343,
+ "n_patients": 69990,
+ "prevalence": 0.1139,
+ "cv": "3 seeds x 5-fold",
+ "scores": {
+  "patient/lgb": {
+   "auroc_mean": 0.677,
+   "auroc_std": 0.0042,
+   "auprc_mean": 0.234
+  },
+  "patient/lr": {
+   "auroc_mean": 0.6637,
+   "auroc_std": 0.0036,
+   "auprc_mean": 0.2146
+  },
+  "random/lgb": {
+   "auroc_mean": 0.6774,
+   "auroc_std": 0.0066,
+   "auprc_mean": 0.2356
+  },
+  "random/lr": {
+   "auroc_mean": 0.6638,
+   "auroc_std": 0.0072,
+   "auprc_mean": 0.215
+  }
+ },
+ "H1_random_minus_patient_auroc": 0.0004,
+ "H2_lgb_minus_lr_auroc": 0.0133,
+ "H2_wins_of_15": 15,
+ "H3_inpatient_top3": true,
+ "top10pct_alert": {
+  "sensitivity": 0.2463,
+  "ppv": 0.2805
+ },
+ "top_features": [
+  "number_inpatient",
+  "discharge_disposition_id",
+  "num_lab_procedures",
+  "diag_1_g",
+  "num_medications"
+ ]
+}

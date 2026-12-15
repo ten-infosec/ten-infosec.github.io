@@ -1,0 +1,55 @@
+{
+ "data": "Kermany pediatric chest X-ray (train 5216 as gallery, test 624 as queries)",
+ "input": "160x160",
+ "scores": {
+  "imagenet": {
+   "p5_2cls": 0.7795,
+   "map_2cls": 0.6904,
+   "p5_3cls": 0.6529,
+   "map_3cls": 0.4991
+  },
+  "ft2_s42": {
+   "p5_2cls": 0.7907,
+   "map_2cls": 0.842,
+   "p5_3cls": 0.6337,
+   "map_3cls": 0.5935
+  },
+  "ft3_s42": {
+   "p5_2cls": 0.7917,
+   "map_2cls": 0.8161,
+   "p5_3cls": 0.6728,
+   "map_3cls": 0.6765
+  },
+  "ft2_s7": {
+   "p5_2cls": 0.784,
+   "map_2cls": 0.8112,
+   "p5_3cls": 0.625,
+   "map_3cls": 0.5493
+  },
+  "ft3_s7": {
+   "p5_2cls": 0.7952,
+   "map_2cls": 0.8212,
+   "p5_3cls": 0.6785,
+   "map_3cls": 0.6614
+  }
+ },
+ "random_baseline": {
+  "p5_2cls": 0.5607,
+  "p5_3cls": 0.3457
+ },
+ "H1": [
+  0.0112,
+  0.0045
+ ],
+ "H2": [
+  0.0391,
+  0.0535
+ ],
+ "H3": {
+  "pairs": 828,
+  "median_same_id": 0.8278,
+  "median_random": 0.8195,
+  "median_within_train_same_patient": 0.8552,
+  "gap": 0.0083
+ }
+}

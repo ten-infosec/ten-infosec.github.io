@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>당뇨망막병증 5단계 분류 (변영철 책 2장) · 엄태은 프로젝트</title>
+<meta name="description" content="안저 사진으로 당뇨망막병증 단계를 나눌 수 있을까? 책의 모델을 최신 환경에서 재현했습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px 0 0}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">책 따라 구현 · 의료 영상 · APTOS 2019 안저 3,662장</a></div></header>
+<div class="wrap hero">
+<p class="kick">책 따라 구현 · 의료 영상 · APTOS 2019 안저 3,662장</p>
+<h1>당뇨망막병증 5단계 분류 (변영철 책 2장)</h1>
+<p class="q">안저 사진으로 <b>당뇨망막병증 0~4단계</b>를 나눌 수 있을까? 책의 CNN·InceptionV3·VGG16·가중치 앙상블을 최신 환경에서 재현했습니다.</p>
+<div class="nums"><div><b>0.773</b><span>가중치 앙상블 정확도</span></div><div><b>0.46</b><span>작은 CNN: 모든 사진을 "정상"으로 찍음</span></div><div><b>2 / 38</b><span>중증(3단계) 중 맞힌 사진</span></div><div><b>0.98</b><span>정상(0단계) 재현율</span></div></div>
+<div class="btns"><a class="dark" href="https://github.com/ten-infosec/healthcare-ai-bootcamp/blob/main/02_ai/deep_learning_project/02_diabetic_retinopathy_book.ipynb" download target=_blank rel=noopener>노트북 보기 (GitHub)</a><a class="" href="../retina-dr/">이어서 한 망막 연구 페이지</a></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>당뇨가 오래되면 눈 안쪽 혈관이 상하는데, 이걸 안저 사진으로 0단계(정상)부터 4단계까지 나눕니다. 책의 예제를 그대로 돌렸더니 작은 모델은 모든 사진을 "정상"이라고 답해서 46%를 맞혔습니다. 사진의 절반 가까이가 정상이라 생긴 착시입니다. 미리 학습된 큰 모델을 합치니 77%까지 올랐지만, 가장 위험한 중증 사진은 38장 중 2장만 맞혔습니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 안과 전문의가 없는 검진센터·내과에서 찍은 안저 사진 중 <b>안과로 보내야 할(중등도 이상) 환자를 놓치지 않고 골라낸다.</b></p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">정확도가 왜 착시인가</h3><p>APTOS 데이터의 절반 가까이가 정상이라, 모두 정상이라고 해도 46%가 나옵니다. 그래서 <b>단계별 재현율</b>, 특히 치료가 필요한 3·4단계를 얼마나 잡나를 봐야 합니다.</p></div>
+<div class="card"><h3 style="margin-top:0">책에서 더 본 것</h3><p>책은 정확도와 학습 곡선을 보여 줍니다. 저는 혼동행렬과 단계별 성적표를 추가해 <b>어느 단계에서 무너지는지</b> 확인했습니다. 같은 APTOS 데이터로 따로 진행한 망막 연구에서는 단계 순서를 살리는 회귀 방식으로 QWK 0.901까지 실험했습니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>Kaggle APTOS 2019 Blindness Detection (인도 Aravind 안과병원)</td></tr><tr><td>규모</td><td>학습 3,662장 → 학습 2,930 / 검증 732</td></tr><tr><td>정답</td><td>안과 의사가 매긴 0~4단계</td></tr><tr><td>검증 732장 단계별</td><td>0 정상 337 · 1 경증 77 · 2 중등도 221 · 3 중증 38 · 4 증식성 59</td></tr><tr><td>환경</td><td>Kaggle GPU T4 ×2, TensorFlow 2.21 / Keras 3, 30 epoch (책은 50·100)</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>단계가 크게 불균형</b>합니다 (정상 337장 vs 중증 38장). 그대로 학습하면 다수인 정상 쪽으로 쏠립니다.</li><li>인도 한 병원·여러 카메라 사진이라 화질 편차가 큽니다. 한국 검진 사진과 카메라·인종이 다릅니다.</li><li>정답은 의사 한 명의 판정이라 인접 단계(1↔2, 3↔4) 경계가 흔들립니다.</li><li>검증을 한 번 나눈 732장으로만 봤고, 시험 세트(정답 비공개)로는 채점하지 않았습니다.</li></ul>
+<dl class="terms"><dt>재현율</dt><dd>실제 그 단계인 사진 중 모델이 맞게 고른 비율.</dd><dt>가중치 앙상블</dt><dd>모델마다 검증 정확도에 비례한 무게를 주고 확률을 평균하는 방식 (책의 수식).</dd><dt>전이 학습</dt><dd>ImageNet으로 미리 학습된 InceptionV3·VGG16을 가져와 안저 사진으로 다시 학습하는 것.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">책의 다섯 단계를 그대로 따르되, Keras 3에서 멈추던 코드를 고치고 결과 해석 블록을 추가했습니다.</p>
+<ol class="flow"><li><b>전처리</b><span>Ben Graham 기법: 흐리게 한 사진을 빼서 조명 차이를 줄이고 혈관·병변 강조</span></li><li><b>증강</b><span>회전·뒤집기·확대</span></li><li><b>모델 3개</b><span>작은 CNN · InceptionV3 · VGG16</span></li><li><b>앙상블</b><span>단순 평균 vs 정확도 가중 평균</span></li><li><b>성적표</b><span>혼동행렬 · 단계별 정밀도·재현율</span></li></ol>
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>사전학습 모델이 작은 CNN보다 나은가?</td><td>검증 정확도</td><td>0.46 → 0.75 이상</td><td><span class="v ok">채택</span></td></tr><tr><td>가중치 앙상블이 단순 평균보다 나은가?</td><td>검증 정확도</td><td>0.773 vs 0.765 (+0.008, 한 번 실행)</td><td><span class="v hold">보류</span></td></tr><tr><td>앙상블이 중증(3단계)도 잡는가?</td><td>재현율 0.5 이상</td><td>0.05 (38장 중 2장)</td><td><span class="v no">기각</span></td></tr></tbody></table></div>
+<figure class="chart"><figcaption>검증 정확도 (732장)</figcaption><div class="bars"><div class="br base"><span class="bl">작은 CNN</span><span class="bt"><i style="width:26.7%"></i></span><span class="bv">0.460</span></div><div class="br "><span class="bl">InceptionV3</span><span class="bt"><i style="width:75.2%"></i></span><span class="bv">0.751</span></div><div class="br "><span class="bl">VGG16</span><span class="bt"><i style="width:76.4%"></i></span><span class="bv">0.758</span></div><div class="br "><span class="bl">단순 평균 앙상블</span><span class="bt"><i style="width:77.5%"></i></span><span class="bv">0.765</span></div><div class="br hi"><span class="bl">가중치 앙상블</span><span class="bt"><i style="width:78.9%"></i></span><span class="bv">0.773</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.300</span><span>0.450</span><span>0.600</span><span>0.750</span><span>0.900</span></span><span class="bv"></span></div></div><p class="cnote">작은 CNN의 0.46은 "모두 정상"이라고 답한 결과입니다 (정상 337 / 732 = 0.46).</p></figure><figure class="chart"><figcaption>가중치 앙상블의 단계별 재현율</figcaption><div class="bars"><div class="br "><span class="bl">0 정상</span><span class="bt"><i style="width:98.2%"></i></span><span class="bv">0.98</span></div><div class="br "><span class="bl">1 경증</span><span class="bt"><i style="width:23.4%"></i></span><span class="bv">0.23</span></div><div class="br "><span class="bl">2 중등도</span><span class="bt"><i style="width:87.3%"></i></span><span class="bv">0.87</span></div><div class="br hi"><span class="bl">3 중증</span><span class="bt"><i style="width:5.3%"></i></span><span class="bv">0.05</span></div><div class="br "><span class="bl">4 증식성</span><span class="bt"><i style="width:37.3%"></i></span><span class="bv">0.37</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.00</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.00</span></span><span class="bv"></span></div></div><p class="cnote">중증(3단계) 38장 중 30장을 중등도(2단계)로 봤습니다. 정확도 0.773 뒤에 가장 위험한 단계의 실패가 숨어 있었습니다.</p></figure><div class="tw"><table class=""><thead><tr><th>정답 \ 예측</th><th>0 정상</th><th>1 경증</th><th>2 중등도</th><th>3 중증</th><th>4 증식성</th></tr></thead><tbody><tr><td>0 정상</td><td><b>331</b></td><td>2</td><td>4</td><td>0</td><td>0</td></tr><tr><td>1 경증</td><td>13</td><td><b>18</b></td><td>45</td><td>0</td><td>1</td></tr><tr><td>2 중등도</td><td>17</td><td>4</td><td><b>193</b></td><td>3</td><td>4</td></tr><tr><td>3 중증</td><td>1</td><td>0</td><td>30</td><td><b>2</b></td><td>5</td></tr><tr><td>4 증식성</td><td>4</td><td>2</td><td>28</td><td>3</td><td><b>22</b></td></tr></tbody></table></div><figure class="img"><img src="prep.png" alt="전처리 전(위)·후(아래). Ben Graham 기법으로 조명 차이를 줄이자 혈관과 병변이 도드라집니다." loading="lazy"><figcaption>전처리 전(위)·후(아래). Ben Graham 기법으로 조명 차이를 줄이자 혈관과 병변이 도드라집니다.</figcaption></figure><figure class="img"><img src="cm_cnn.png" alt="작은 CNN의 혼동행렬: 732장 전부를 0단계(정상)로 예측했습니다." loading="lazy"><figcaption>작은 CNN의 혼동행렬: 732장 전부를 0단계(정상)로 예측했습니다.</figcaption></figure>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>정상(0단계) 재현율 0.98</li><li>중등도(2단계) 0.87</li><li>사전학습 모델을 쓰고 여러 모델을 합칠 때</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>중증(3단계) 0.05</b>: 대부분 2단계로 봄</li><li>경증(1단계) 0.23: 2단계와 섞임</li><li>작은 CNN: 불균형 때문에 다수 단계만 찍음</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">안저 사진 AI는 국내에서 이미 허가된 제품이 있는 분야라, 실제 기준이 분명합니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>검진센터 → 안과 의뢰</h4><p>검진센터에서 사진을 찍으면 바로 "안과 진료 필요 / 1년 뒤 재검"으로 나눠 주는 게 핵심입니다. 그러려면 5단계 정확도보다 <b>"중등도 이상인가"를 놓치지 않는 민감도</b>가 중요합니다.</p></div><div class="card"><span class="lab">인허가</span><h4>3등급 진단 보조</h4><p>안저 사진으로 당뇨망막병증 유무를 분석해 진단을 보조하는 소프트웨어는 국내에서 3등급 의료기기로 허가된 사례가 있습니다. 위험도가 높게 분류되는 만큼 임상시험 수준의 검증이 필요합니다.</p></div><div class="card"><span class="lab">누가 돈을 내나</span><h4>검진센터의 추가 항목</h4><p>AI 진단 보조는 식약처 허가 뒤 비급여로 먼저 들어가는 경로가 생겼습니다. 검진센터가 "추가 검진 항목"으로 수검자에게 받는 구조가 현실적이고, 그러려면 결과 설명이 쉬워야 합니다.</p></div><div class="card"><span class="lab">책임</span><h4>중증을 중등도로 본 경우</h4><p>이 실험처럼 중증을 중등도로 보면 "안과 의뢰"는 되지만 긴급도가 낮게 전달됩니다. 3·4단계는 결과지에 별도 경고로 표시해야 합니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>단계 순서를 살리는 회귀 방식 (같은 데이터로 한 <a href="../retina-dr/">망막 연구</a>에서 QWK 0.836 → 0.901)</li><li>단계 불균형 보정 (가중치 손실, 오버샘플링)</li><li>다른 병원 사진(IDRiD)으로 외부 평가</li><li>"중등도 이상" 이진 판정의 민감도·특이도와 임계값 곡선</li></ol>
+<h3>참고</h3><ul class="refs"><li>변영철, 『딥러닝과 인공지능 의료』, 한그루, 2024.</li><li>APTOS 2019 Blindness Detection, Kaggle.</li><li>식약처가 허가한 국내 AI 의료기기는 대부분 2등급이고, 안저 사진으로 당뇨망막병증 등을 분석하는 진단 보조 소프트웨어는 3등급으로 허가된 사례가 있습니다. <a href="https://medigatenews.com/news/2431153014" target="_blank" rel="noopener">메디게이트뉴스, 2022</a></li><li>2025년부터 AI 진단 보조 기술은 식약처 허가 뒤 "선진입 의료기술"로 비급여 시장에 먼저 들어갈 수 있게 됐습니다(임시 등재 4년). <a href="https://dailymedi.com/news/news_view.php?wr_id=921663" target="_blank" rel="noopener">데일리메디</a></li><li>심평원이 AI 의료기술의 급여 기준을 연구 중이며, 한 환자에게 AI를 여러 개 써도 주된 분석료 1개만 인정하는 규정이 논의되고 있습니다. <a href="https://medicaltimes.com/Main/News/NewsView.html?ID=1169685" target="_blank" rel="noopener">메디칼타임즈</a></li></ul>
+</div></section>
+
+<footer><div class="wrap">데이터: Kaggle APTOS 2019 Blindness Detection. 책의 예제를 학습용으로 재현했습니다.<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>

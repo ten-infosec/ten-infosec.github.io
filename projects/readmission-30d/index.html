@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴원 후 30일 안 재입원 예측 · 엄태은 프로젝트</title>
+<meta name="description" content="퇴원하는 순간의 기록만으로, 30일 안에 다시 입원할 환자를 골라낼 수 있을까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px 0 0}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">전자의무기록 · 표 데이터 · UCI 당뇨 입원 99,343건</a></div></header>
+<div class="wrap hero">
+<p class="kick">전자의무기록 · 표 데이터 · UCI 당뇨 입원 99,343건</p>
+<h1>퇴원 후 30일 안 재입원 예측</h1>
+<p class="q">퇴원하는 순간의 기록만으로, <b>30일 안에 다시 입원할 환자</b>를 미리 골라 퇴원 후 연락을 먼저 챙길 수 있을까?</p>
+<div class="nums"><div><b>0.677</b><span>AUROC (LightGBM, 15번 평균)</span></div><div><b>24.6%</b><span>위험 상위 10%만 챙겨도 잡는 재입원</span></div><div><b>28.1%</b><span>연락한 환자 중 실제 재입원 (평균 11.4%의 2.5배)</span></div><div><b>15/15</b><span>LightGBM이 로지스틱 회귀를 이긴 횟수</span></div></div>
+<div class="btns"><a class="dark" href="readmission_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>퇴원한 당뇨 환자 9명 중 1명은 한 달 안에 다시 입원합니다. 병원이 모든 환자에게 전화할 수는 없으니, 퇴원 서류에 있는 정보만 보고 "다시 올 가능성이 높은 사람" 순서로 줄을 세워 봤습니다. 위에서 10%만 챙겨도 실제로 다시 입원하는 사람 4명 중 1명을 미리 만날 수 있었습니다. 완벽하진 않지만, 누구부터 챙길지 순서를 정하는 데는 쓸 만했습니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 퇴원 코디네이터(간호사)가 오늘 퇴원하는 환자 중 <b>누구에게 먼저 전화하고 외래 예약을 잡아 줄지</b> 순서를 정하도록 돕는다.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">누가 쓰나</h3><p>퇴원 계획을 짜는 간호사·사회복지사. 모델이 진단을 내리는 게 아니라 <b>연락 순서</b>만 제안합니다.</p></div>
+<div class="card"><h3 style="margin-top:0">왜 필요한가</h3><p>재입원은 환자에게도 위험하고 병원에도 비용입니다. 미국은 재입원이 많은 병원의 보험 지급을 깎는 제도(CMS HRRP)가 있어서 병원이 돈을 들여서라도 줄이려 합니다. 한국에서 누가 비용을 낼지는 아래 4번에서 따로 따졌습니다.</p></div></div>
+<p>그래서 이 실험의 목표 지표는 "정확도"가 아니라 <b>"상위 10%에게 연락했을 때 실제 재입원을 몇 % 잡나"</b>로 정했습니다. 병원이 하루에 챙길 수 있는 환자 수가 정해져 있기 때문입니다.</p>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>UCI Diabetes 130-US Hospitals 1999–2008 (Strack et al., 2014), CC BY 4.0</td></tr><tr><td>규모</td><td>입원 99,343건 · 환자 69,990명 (퇴원 후 사망·호스피스 제외)</td></tr><tr><td>정답(레이블)</td><td>30일 안에 재입원 = 1 → <b>11.4%</b></td></tr><tr><td>입력</td><td>나이·입원 기간·검사·투약 수·진단 코드 묶음·지난 1년 입원·응급실 방문 횟수·퇴원 장소 등</td></tr><tr><td>나누기</td><td><b>환자 단위</b> 5겹 × 시드 3개 = 15번 평가 (같은 환자의 다른 입원이 학습·시험에 섞이지 않게)</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>미국 130개 병원, 1999~2008년 기록</b>입니다. 한국 병원의 진료 체계·당뇨 치료 방식과 다르고 20년 가까이 지났습니다.</li><li><b>다른 병원으로 재입원한 경우는 정답에서 빠졌을 수 있습니다.</b> 탈로스 특강에서 말한 "병원 데이터만으로는 정답이 틀린다"는 문제와 같습니다. 그럼 모델은 일부 재입원 환자를 "정상"으로 배웁니다.</li><li>퇴원 뒤 생활(약을 먹는지, 돌봐 줄 사람이 있는지, 외래에 오는지)은 기록에 없습니다. AUROC가 0.68에서 멈춘 가장 큰 이유로 봅니다.</li><li>당뇨 환자만 들어 있어서, 다른 질환 환자에게 그대로 쓸 수 없습니다.</li></ul>
+<dl class="terms"><dt>AUROC</dt><dd>재입원한 환자 1명과 안 한 환자 1명을 뽑았을 때, 모델이 재입원 환자에게 더 높은 점수를 줄 확률. 0.5는 동전 던지기, 1.0은 완벽.</dd><dt>AUPRC</dt><dd>드문 사건을 찾을 때 쓰는 점수. 아무렇게나 찍으면 재입원 비율(0.114)과 같아집니다.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">표 데이터에 강한 트리 모델(LightGBM)과 가장 기본인 로지스틱 회귀를 같은 조건에서 15번씩 비교했습니다.</p>
+<ol class="flow"><li><b>퇴원 기록</b><span>입원 1건 = 한 줄. 진단 코드는 질환군 9개로 묶음</span></li><li><b>환자 단위로 나누기</b><span>같은 환자는 한쪽에만</span></li><li><b>두 모델 학습</b><span>로지스틱 회귀 · LightGBM (클래스 가중치)</span></li><li><b>15번 평가</b><span>시드 3개 × 5겹</span></li><li><b>운영 기준으로 환산</b><span>위험 상위 10%에게 연락한다면?</span></li></ol>
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>H1. 환자 단위로 안 나누면 점수가 부풀려지나?</td><td>차이 0.005 이상</td><td>입원 단위 무작위가 +0.0004</td><td><span class="v no">기각</span></td></tr><tr><td>H2. LightGBM이 로지스틱 회귀보다 나은가?</td><td>15번 중 대부분 앞섬</td><td>+0.0133, 15번 모두 앞섬</td><td><span class="v ok">채택</span></td></tr><tr><td>H3. 지난 1년 입원 횟수가 가장 큰 단서인가?</td><td>중요도 상위 3위 안</td><td>1위 (17%), 2위 퇴원 장소 (13%)</td><td><span class="v ok">지지</span></td></tr></tbody></table></div>
+<figure class="chart"><figcaption>판별력: AUROC (환자 단위 분할, 15번 평균)</figcaption><div class="bars"><div class="br base"><span class="bl">무작위로 찍기</span><span class="bt"><i style="width:0.6%"></i></span><span class="bv">0.500</span></div><div class="br "><span class="bl">로지스틱 회귀</span><span class="bt"><i style="width:65.5%"></i></span><span class="bv">0.664</span></div><div class="br hi"><span class="bl">LightGBM</span><span class="bt"><i style="width:70.8%"></i></span><span class="bv">0.677</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.500</span><span>0.562</span><span>0.625</span><span>0.688</span><span>0.750</span></span><span class="bv"></span></div></div><p class="cnote">표준편차 0.004. 차이는 작지만 15번 모두 같은 방향이었습니다.</p></figure><figure class="chart"><figcaption>운영 기준: 위험 상위 10%에게 퇴원 후 연락한다면</figcaption><div class="bars"><div class="br base"><span class="bl">평균 재입원율</span><span class="bt"><i style="width:28.5%"></i></span><span class="bv">11.4%</span></div><div class="br hi"><span class="bl">연락한 환자 중 실제 재입원 (PPV)</span><span class="bt"><i style="width:70.2%"></i></span><span class="bv">28.1%</span></div><div class="br "><span class="bl">전체 재입원 중 미리 잡은 비율 (민감도)</span><span class="bt"><i style="width:61.5%"></i></span><span class="bv">24.6%</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.0%</span><span>10.0%</span><span>20.0%</span><span>30.0%</span><span>40.0%</span></span><span class="bv"></span></div></div><p class="cnote">병원이 하루에 챙길 수 있는 인원이 정해져 있다고 보고, AUROC 대신 이 숫자로 판단했습니다.</p></figure><figure class="chart"><figcaption>환자 단위 vs 입원 단위로 나눴을 때 (H1)</figcaption><div class="bars"><div class="br base"><span class="bl">입원 단위 무작위</span><span class="bt"><i style="width:77.4%"></i></span><span class="bv">0.6774</span></div><div class="br hi"><span class="bl">환자 단위</span><span class="bt"><i style="width:77.0%"></i></span><span class="bv">0.6770</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.6000</span><span>0.6250</span><span>0.6500</span><span>0.6750</span><span>0.7000</span></span><span class="bv"></span></div></div><p class="cnote">환자 1명당 입원이 평균 1.4번뿐이라 이 데이터에서는 누수 효과가 거의 없었습니다. 그래도 실제 병원 데이터에선 재입원이 잦은 환자가 많을 수 있어 환자 단위를 기본으로 둡니다.</p></figure><figure class="img"><img src="fig_readmit.png" alt="왼쪽: 보정 곡선. 예측 확률(가로)보다 실제 재입원 비율(세로)이 훨씬 낮습니다. 클래스 가중치로 학습해서 확률이 부풀려졌고, 이 숫자를 그대로 환자에게 &quot;재입원 확률 60%&quot;라고 말하면 안 됩니다. 오른쪽: 분할 방식에 따른 점수 분포." loading="lazy"><figcaption>왼쪽: 보정 곡선. 예측 확률(가로)보다 실제 재입원 비율(세로)이 훨씬 낮습니다. 클래스 가중치로 학습해서 확률이 부풀려졌고, 이 숫자를 그대로 환자에게 "재입원 확률 60%"라고 말하면 안 됩니다. 오른쪽: 분할 방식에 따른 점수 분포.</figcaption></figure><figure class="img"><img src="fig_importance.png" alt="중요도 상위 10개. 지난 1년 입원 횟수(number_inpatient)와 퇴원 장소가 가장 큰 단서였습니다." loading="lazy"><figcaption>중요도 상위 10개. 지난 1년 입원 횟수(number_inpatient)와 퇴원 장소가 가장 큰 단서였습니다.</figcaption></figure>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>순서 매기기: 상위 10%에 재입원이 평균의 2.5배 몰립니다.</li><li>지난 1년에 여러 번 입원한 환자처럼 기록에 이력이 남은 경우</li><li>같은 병원 체계 안에서 다시 오는 재입원</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>확률값 자체</b>: 보정이 안 돼서 숫자를 그대로 믿으면 안 됩니다.</li><li>첫 입원 환자처럼 이력이 없는 경우</li><li>퇴원 뒤 생활 때문에 생기는 재입원 (약 중단, 보호자 부재)</li><li>다른 병원으로 간 재입원 (정답에서 빠졌을 수 있음)</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">AUROC 0.68은 "진단 도구"로는 낮고 "누구부터 챙길지 정하는 도구"로는 쓸 만한 수준입니다. 실제 병원에 넣으려면 아래를 먼저 풀어야 합니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>EMR 퇴원 화면에 들어가야 합니다</h4><p>퇴원 요약을 쓰는 순간 점수가 계산돼 퇴원 코디네이터의 "오늘 연락할 목록"으로 넘어가야 합니다. 따로 사이트에 들어가 입력해야 하면 아무도 안 씁니다. Veille 연동 프로그램처럼 EMR에서 매일 자동으로 읽어 오는 구조가 필요합니다.</p></div><div class="card"><span class="lab">누가 돈을 내나</span><h4>병원이 아끼는 비용이 있어야 합니다</h4><p>미국은 재입원 벌금(HRRP)이 있어 병원이 직접 삽니다. 한국에서는 이런 벌금 구조가 같지 않아 <b>재입원으로 병원이 손해 보는 지점</b>(병상 회전, 적정성 평가, 퇴원 후 관리 수가)이 있는지 먼저 확인해야 합니다.</p></div><div class="card"><span class="lab">인허가</span><h4>의료기기인지부터 따져야 합니다</h4><p>"연락 순서 추천"처럼 행정 업무를 돕는 소프트웨어인지, 환자 상태를 예측해 진료 결정을 돕는 소프트웨어인지에 따라 식약처 의료기기 해당 여부가 갈립니다. 후자라면 허가가 필요합니다.</p></div><div class="card"><span class="lab">책임</span><h4>점수가 낮아 연락을 못 받은 환자</h4><p>점수가 낮아 연락 목록에서 빠진 환자가 재입원하면 누구 책임인지 정해야 합니다. 모델은 "순서"만 제안하고, 최종 판단은 간호사가 한다는 것을 화면과 운영 규정에 함께 적어야 합니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>확률 보정(isotonic) 후 보정 곡선을 다시 그려 "재입원 확률"을 말할 수 있는지 확인</li><li>나이대·성별·인종별로 성능이 같은지 (subgroup) 확인</li><li>진단 코드를 질환군 9개보다 세밀하게(ICD-9 3자리) 넣었을 때 변화</li><li>한국 데이터(심평원·건보공단 공개 자료)로 같은 질문이 가능한지 조사</li></ol>
+<h3>참고</h3><ul class="refs"><li>Strack B. et al. "Impact of HbA1c Measurement on Hospital Readmission Rates." BioMed Research International, 2014. UCI Machine Learning Repository.</li><li>식약처가 허가한 국내 AI 의료기기는 대부분 2등급이고, 안저 사진으로 당뇨망막병증 등을 분석하는 진단 보조 소프트웨어는 3등급으로 허가된 사례가 있습니다. <a href="https://medigatenews.com/news/2431153014" target="_blank" rel="noopener">메디게이트뉴스, 2022</a></li></ul>
+</div></section>
+
+<footer><div class="wrap">데이터: UCI Diabetes 130-US Hospitals for Years 1999–2008 (CC BY 4.0).<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>

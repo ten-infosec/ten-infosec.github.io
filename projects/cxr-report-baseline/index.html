@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>흉부 X-ray 판독문 자동 생성 (기준선) · 엄태은 프로젝트</title>
+<meta name="description" content="판독문 생성 논문이 쓰는 BLEU 점수는 정말 맞는 판독을 뜻할까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px 0 0}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">멀티모달 · 판독문 · IU X-ray 시험 590검사</a></div></header>
+<div class="wrap hero">
+<p class="kick">멀티모달 · 판독문 · IU X-ray 시험 590검사</p>
+<h1>흉부 X-ray 판독문 자동 생성 (기준선)</h1>
+<p class="q">사진을 넣으면 판독문을 써 줄 수 있을까? 그 전에, <b>논문들이 쓰는 BLEU 점수가 정말 맞는 판독을 뜻하는지</b>부터 확인했습니다.</p>
+<div class="nums"><div><b>0.156 / 0</b><span>"모두에게 같은 정상 문장" BLEU-4 / 소견 F1</span></div><div><b>0.111 / 0.151</b><span>닮은 사진의 판독문 BLEU-4 / 소견 F1</span></div><div><b>81%</b><span>시험 판독문 중 정상</span></div><div><b>0.44</b><span>가장 잘 맞힌 소견: 폐부종 F1</span></div></div>
+<div class="btns"><a class="dark" href="report_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>X-ray를 보고 판독문을 써 주는 AI를 만들기 전에, 그 AI를 채점하는 방법부터 시험했습니다. 논문들은 "정답 판독문과 단어가 얼마나 겹치나"로 점수를 매기는데, 모든 환자에게 똑같은 "정상입니다" 문장을 내니 그 점수가 1등이었습니다. 이상 소견은 하나도 맞히지 못했는데도요. 시험 판독문의 81%가 정상이라 생긴 일입니다. 그래서 단어 겹침 대신 "소견을 맞혔나"를 따로 재기로 했습니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 판독 대기가 밀린 병원에서 <b>판독문 초안을 먼저 만들어 영상의학과 전문의가 고치기만 하면 되게</b> 한다. 단, 초안이 이상 소견을 빠뜨리면 오히려 위험하다.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">왜 기준선부터</h3><p>큰 언어 모델을 붙이기 전에 "닮은 과거 사진의 판독문을 그대로 가져오기"가 얼마나 되는지 알아야, 나중에 만든 모델이 정말 나아졌는지 판단할 수 있습니다.</p></div>
+<div class="card"><h3 style="margin-top:0">무엇을 재야 하나</h3><p>의사에게 중요한 건 문장이 비슷한지가 아니라 <b>심비대·흉수·기흉 같은 소견을 맞게 말했는지</b>입니다. 그래서 소견 8종을 뽑아 비교하는 "소견 F1"을 함께 쟀습니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>IU X-ray (Indiana University Chest X-ray Collection, Demner-Fushman et al. 2016)</td></tr><tr><td>나누기</td><td>R2Gen 논문과 같은 나눔: 학습 2,069 / 시험 590 검사</td></tr><tr><td>입력</td><td>검사마다 정면·측면 사진 2장, 판독문(findings). 개인정보는 XXXX로 가려짐</td></tr><tr><td>특징</td><td>ImageNet ResNet18(학습 안 함), 정면·측면 특징 평균</td></tr><tr><td>소견 F1</td><td>판독문에서 심비대·흉수·기흉·폐 음영·폐부종·무기폐·결절/종괴·골절 8종이 "있다"고 쓰였는지 규칙(부정어 처리)으로 뽑아 macro F1</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>시험 판독문의 81%가 정상</b>입니다. 정상 문장을 외우기만 해도 단어 겹침 점수가 오릅니다.</li><li>미국 한 대학병원 데이터라 판독문 문체·용어가 그 병원 방식입니다. 한국 병원 판독문은 형식이 다릅니다.</li><li>기흉·골절은 시험에서 1% 안팎이라, 소견별 F1이 몇 건에 따라 크게 흔들립니다.</li><li>소견 추출은 단순 규칙이라 CheXpert 라벨러보다 거칩니다. 소견 F1도 근사치입니다.</li></ul>
+<dl class="terms"><dt>BLEU-4</dt><dd>정답 문장과 연속 4단어 묶음이 얼마나 겹치는지 보는 번역 평가 점수. 판독문 생성 논문의 기본 지표.</dd><dt>ROUGE-L</dt><dd>정답 문장과 가장 긴 공통 단어 순서의 길이로 보는 점수.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">판독문을 "만드는" 대신, 네 가지 방식으로 "가져와서" 채점 방식 자체를 시험했습니다.</p>
+<ol class="flow"><li><b>고정 문장</b><span>가장 대표적인 정상 판독문 1개를 모든 환자에게</span></li><li><b>무작위 판독문</b><span>학습 판독문 하나를 무작위로 (바닥 기준)</span></li><li><b>검색 top-1</b><span>가장 닮은 학습 검사의 판독문 그대로</span></li><li><b>검색 top-5 대표</b><span>닮은 5개 중 가운데 판독문</span></li><li><b>두 가지로 채점</b><span>BLEU·ROUGE vs 소견 F1</span></li></ol>
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>H1. 닮은 사진의 판독문이 고정 문장보다 BLEU-4가 높은가?</td><td>+0.01</td><td>-0.046</td><td><span class="v no">기각</span></td></tr><tr><td>H2. 소견 F1은 검색이 더 높은가?</td><td>+0.05</td><td>+0.151</td><td><span class="v ok">지지</span></td></tr><tr><td>H3. top-5 중 대표 판독문이 top-1보다 나은가?</td><td>BLEU-4와 소견 F1 둘 다 상승</td><td>BLEU-4 +0.018, 소견 F1 -0.094</td><td><span class="v hold">보류</span></td></tr></tbody></table></div>
+<figure class="chart"><figcaption>글자 겹침 점수 BLEU-4 · 높을수록 &quot;논문 기준&quot; 좋음</figcaption><div class="bars"><div class="br hi"><span class="bl">고정 문장</span><span class="bt"><i style="width:78.2%"></i></span><span class="bv">0.156</span></div><div class="br "><span class="bl">무작위 판독문</span><span class="bt"><i style="width:43.1%"></i></span><span class="bv">0.086</span></div><div class="br "><span class="bl">검색 top-1</span><span class="bt"><i style="width:55.2%"></i></span><span class="bv">0.111</span></div><div class="br "><span class="bl">검색 top-5 대표</span><span class="bt"><i style="width:64.1%"></i></span><span class="bv">0.128</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.000</span><span>0.050</span><span>0.100</span><span>0.150</span><span>0.200</span></span><span class="bv"></span></div></div><p class="cnote">1등은 "모든 환자에게 똑같은 정상 판독문"입니다.</p></figure><figure class="chart"><figcaption>소견 F1 · 이상 소견 8종을 맞게 말했나</figcaption><div class="bars"><div class="br "><span class="bl">고정 문장</span><span class="bt"><i style="width:0.6%"></i></span><span class="bv">0.000</span></div><div class="br "><span class="bl">무작위 판독문</span><span class="bt"><i style="width:14.7%"></i></span><span class="bv">0.029</span></div><div class="br hi"><span class="bl">검색 top-1</span><span class="bt"><i style="width:75.5%"></i></span><span class="bv">0.151</span></div><div class="br "><span class="bl">검색 top-5 대표</span><span class="bt"><i style="width:28.6%"></i></span><span class="bv">0.057</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.000</span><span>0.050</span><span>0.100</span><span>0.150</span><span>0.200</span></span><span class="bv"></span></div></div><p class="cnote">고정 문장은 0입니다. 같은 방법들인데 순위가 거의 뒤집힙니다.</p></figure><figure class="chart"><figcaption>소견별 F1 (검색 top-1)</figcaption><div class="bars"><div class="br hi"><span class="bl">폐부종</span><span class="bt"><i style="width:88.0%"></i></span><span class="bv">0.44</span></div><div class="br "><span class="bl">무기폐</span><span class="bt"><i style="width:40.0%"></i></span><span class="bv">0.20</span></div><div class="br "><span class="bl">흉수</span><span class="bt"><i style="width:36.0%"></i></span><span class="bv">0.18</span></div><div class="br "><span class="bl">심비대</span><span class="bt"><i style="width:34.0%"></i></span><span class="bv">0.17</span></div><div class="br "><span class="bl">폐 음영</span><span class="bt"><i style="width:32.0%"></i></span><span class="bv">0.16</span></div><div class="br "><span class="bl">결절/종괴</span><span class="bt"><i style="width:10.0%"></i></span><span class="bv">0.05</span></div><div class="br "><span class="bl">기흉</span><span class="bt"><i style="width:0.6%"></i></span><span class="bv">0.00</span></div><div class="br "><span class="bl">골절</span><span class="bt"><i style="width:0.6%"></i></span><span class="bv">0.00</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.00</span><span>0.12</span><span>0.25</span><span>0.38</span><span>0.50</span></span><span class="bv"></span></div></div><p class="cnote">기흉·골절처럼 드문 소견은 검색으로 거의 못 맞힙니다. 그런데 이 둘이 놓치면 가장 위험한 소견입니다.</p></figure><div class="card"><b>대표 정상 판독문 (고정 문장)</b><p style="font-family:IBM Plex Mono,monospace;font-size:14px">PA and lateral views of the chest were obtained. The heart is normal in size. Mediastinal contours are within normal limits. The lungs are clear. There is no pleural effusion or pneumothorax.</p></div><figure class="img"><img src="fig_report_scores.png" alt="방법별 글자 겹침 점수(왼쪽)와 이상 소견 macro F1(오른쪽)." loading="lazy"><figcaption>방법별 글자 겹침 점수(왼쪽)와 이상 소견 macro F1(오른쪽).</figcaption></figure>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>폐부종처럼 사진에서 넓게 보이는 소견</li><li>정상 판독문의 문장 형식 흉내</li><li>"닮은 사진의 판독문"이라 근거 사례를 함께 보여 줄 수 있음</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>기흉·골절</b> 같은 드문 소견 (F1 0)</li><li>5개 중 대표를 고르면 다시 정상 쪽으로 쏠림</li><li>BLEU만 보고 모델을 고르면 "정상만 말하는 모델"이 뽑힘</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">판독문은 법적 진료 기록입니다. 생성 모델이 좋아져도 "누가 서명하나"가 가장 먼저 정해져야 합니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>판독 프로그램 안의 초안</h4><p>전문의가 사진을 열면 초안이 이미 채워져 있고, 고친 부분이 기록되는 구조여야 합니다. 초안이 틀리면 지우는 데 시간이 더 들어 오히려 느려질 수 있습니다.</p></div><div class="card"><span class="lab">평가 기준</span><h4>병원은 BLEU로 사지 않습니다</h4><p>병원이 보는 건 "중요 소견을 놓치지 않는가"와 "판독 시간이 줄었나"입니다. 그래서 소견별 민감도, 특히 기흉 같은 응급 소견 민감도를 따로 보고해야 합니다.</p></div><div class="card"><span class="lab">인허가</span><h4>생성형 AI 의료기기</h4><p>판독문을 생성하는 AI는 진단 내용을 직접 쓰므로 진단 보조 의료기기 허가를 받아야 할 가능성이 높고, 생성형 AI 특유의 "없는 소견 지어내기"를 어떻게 검증할지 보여 줘야 합니다.</p></div><div class="card"><span class="lab">책임</span><h4>서명은 전문의</h4><p>최종 판독문은 영상의학과 전문의가 서명합니다. AI 초안을 그대로 승인했다가 소견을 놓치면 책임은 서명한 사람에게 남으므로, 초안에 "확인 필요" 표시가 꼭 있어야 합니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>흉부 X-ray로 학습한 특징(폐렴 모델, 닮은 사례 검색의 미세조정 특징)으로 검색해 소견 F1 비교</li><li>소견 분류기(8종)를 먼저 돌리고, 그 결과로 판독문 문장을 조립하는 방식</li><li>작은 언어 모델로 생성 + 소견 F1·BLEU 함께 보고</li><li>소견 추출을 CheXpert 라벨러로 바꿔 소견 F1 다시 계산</li></ol>
+<h3>참고</h3><ul class="refs"><li>Demner-Fushman D et al. "Preparing a collection of radiology examinations for distribution and retrieval." JAMIA 2016.</li><li>Chen Z et al. "Generating Radiology Reports via Memory-driven Transformer" (R2Gen). EMNLP 2020.</li></ul>
+</div></section>
+
+<footer><div class="wrap">데이터: IU X-ray (Indiana University Chest X-ray Collection).<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>

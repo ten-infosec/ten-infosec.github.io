@@ -1,0 +1,52 @@
+{
+ "data": "Sleep-EDF Expanded, sleep-cassette, 20 subjects night 1",
+ "epochs": 20626,
+ "stage_counts": {
+  "W": 3449,
+  "N1": 1240,
+  "N2": 9200,
+  "N3": 2981,
+  "REM": 3756
+ },
+ "cv": "subject-wise 5-fold (4 subjects per fold)",
+ "scores": {
+  "cnn": {
+   "macro_f1": 0.7321,
+   "f1_std": 0.0542,
+   "kappa": 0.7018
+  },
+  "feat": {
+   "macro_f1": 0.7178,
+   "f1_std": 0.0239,
+   "kappa": 0.7111
+  },
+  "feat_ctx": {
+   "macro_f1": 0.7632,
+   "f1_std": 0.043,
+   "kappa": 0.7569
+  }
+ },
+ "H1_ctx_minus_single": [
+  0.047,
+  0.0579,
+  0.0469,
+  0.0062,
+  0.0691
+ ],
+ "H2_cnn_minus_best_feat": [
+  -0.0212,
+  -0.019,
+  -0.0158,
+  -0.0529,
+  -0.0467
+ ],
+ "final": "feat_ctx",
+ "final_recall": {
+  "W": 0.881,
+  "N1": 0.437,
+  "N2": 0.85,
+  "N3": 0.885,
+  "REM": 0.794
+ },
+ "H3_N1_lowest": true
+}

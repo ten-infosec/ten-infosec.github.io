@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수면 단계 자동 분류 · 엄태은 프로젝트</title>
+<meta name="description" content="뇌파 30초를 보고 깨어 있음·얕은 잠·깊은 잠·렘수면을 맞힐 수 있을까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px 0 0}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">생체 신호 · 뇌파 · Sleep-EDF 20명 20,626구간</a></div></header>
+<div class="wrap hero">
+<p class="kick">생체 신호 · 뇌파 · Sleep-EDF 20명 20,626구간</p>
+<h1>수면 단계 자동 분류</h1>
+<p class="q">뇌파 30초를 보고 <b>깨어 있음 · 얕은 잠(N1, N2) · 깊은 잠(N3) · 렘수면</b>을 맞혀, 수면 검사 판독 시간을 줄일 수 있을까?</p>
+<div class="nums"><div><b>0.763</b><span>macro-F1 (앞뒤 1분 포함)</span></div><div><b>0.757</b><span>전문가와 일치도 κ</span></div><div><b>0.44</b><span>얕은 잠 N1 재현율 (가장 어려움)</span></div><div><b>20명</b><span>모두 "처음 보는 사람" 기준 평가</span></div></div>
+<div class="btns"><a class="dark" href="sleep_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>수면 검사는 하룻밤 뇌파를 30초씩 잘라 사람이 하나하나 "지금은 깊은 잠" 하고 표시합니다. 8시간이면 960칸입니다. 이 표시를 컴퓨터가 먼저 해 두면 사람은 헷갈리는 칸만 다시 보면 됩니다. 처음 보는 사람의 뇌파로 시험했더니 대부분 잘 맞혔지만, 잠들락 말락 하는 단계(N1)는 절반도 못 맞혔습니다. 사람 전문가끼리도 가장 많이 엇갈리는 단계입니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 수면다원검사 기사가 하룻밤(약 960칸)의 수면 단계를 매기는 일을 <b>AI가 초안으로 먼저 채점하고, 사람은 확신이 낮은 칸만 검토</b>하게 해서 판독 시간을 줄인다.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">누가 쓰나</h3><p>수면센터의 수면 기사와 판독하는 의사. 결과(수면 효율, 단계 비율)는 수면무호흡·불면 진단의 근거가 됩니다.</p></div>
+<div class="card"><h3 style="margin-top:0">무엇이 중요한가</h3><p>전체 정답률보다 <b>N1·렘수면처럼 헷갈리는 단계를 얼마나 맞히나</b>, 그리고 <b>처음 보는 환자에게도 통하나</b>가 중요합니다. 그래서 모든 평가를 사람 단위로 나눴습니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>PhysioNet Sleep-EDF Expanded, Sleep Cassette (Kemp et al., 2000), ODC-By 1.0</td></tr><tr><td>규모</td><td>피험자 20명의 첫날 밤 · 30초 구간 20,626개</td></tr><tr><td>신호</td><td>뇌파 2채널(Fpz-Cz, Pz-Oz), 100Hz</td></tr><tr><td>정답</td><td>수면 전문가가 30초마다 매긴 단계 (W, N1, N2, N3, REM)</td></tr><tr><td>단계별 개수</td><td>W 3,449 · N1 1,240 · N2 9,200 · N3 2,981 · REM 3,756</td></tr><tr><td>나누기</td><td>20명을 4명씩 <b>사람 단위 5겹</b> 교차검증</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>건강한 사람 위주</b>의 연구 데이터입니다. 실제 수면센터에 오는 환자(수면무호흡, 약 복용, 고령)는 뇌파 모양이 다를 수 있습니다.</li><li>병원 수면다원검사는 뇌파 여러 채널에 눈 움직임·턱 근전도까지 씁니다. 이 실험은 <b>뇌파 2채널만</b> 썼습니다.</li><li>정답도 사람이 매긴 것이라 N1처럼 원래 전문가끼리 엇갈리는 단계는 정답 자체가 흔들립니다.</li><li>20명뿐이라 사람마다 성능 차이가 크게 나타났습니다 (4번째 겹 4명은 CNN F1 0.64).</li></ul>
+<dl class="terms"><dt>macro-F1</dt><dd>다섯 단계 각각의 F1을 똑같은 무게로 평균. 개수가 적은 N1도 똑같이 중요하게 셉니다.</dd><dt>Cohen&#x27;s κ</dt><dd>우연히 맞을 확률을 빼고 계산한 일치도. 0.6~0.8이면 "상당한 일치".</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">손으로 만든 뇌파 특징 + LightGBM, 앞뒤 구간을 붙인 특징, 원본 뇌파를 그대로 보는 작은 1D CNN을 같은 사람 단위 5겹으로 비교했습니다.</p>
+<ol class="flow"><li><b>30초 자르기</b><span>잠들기 30분 전 ~ 마지막 깨기 30분 후</span></li><li><b>특징 22개</b><span>델타·세타·알파·시그마·베타 상대 세기, Hjorth, 스펙트럼 엔트로피</span></li><li><b>앞뒤 문맥</b><span>앞뒤 1분 특징을 붙여 110개</span></li><li><b>모델</b><span>LightGBM · 1D CNN (CPU, 6 epoch)</span></li><li><b>사람 단위 5겹</b><span>처음 보는 4명으로 채점</span></li></ol>
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>H1. 앞뒤 구간을 함께 보면 나아지나?</td><td>+0.03, 5겹 중 4겹 이상</td><td>+0.045, 5겹 모두 상승</td><td><span class="v ok">채택</span></td></tr><tr><td>H2. 1D CNN이 최선의 특징 모델보다 나은가?</td><td>+0.02, 5겹 중 4겹 이상</td><td>−0.031, 5겹 모두 낮음</td><td><span class="v hold">보류</span></td></tr><tr><td>H3. N1이 가장 어려운가?</td><td>단계별 재현율 최하위</td><td>재현율 0.44로 가장 낮음</td><td><span class="v ok">지지</span></td></tr></tbody></table></div>
+<figure class="chart"><figcaption>모델 비교: macro-F1 (사람 단위 5겹 평균)</figcaption><div class="bars"><div class="br "><span class="bl">특징 30초</span><span class="bt"><i style="width:58.9%"></i></span><span class="bv">0.718</span></div><div class="br "><span class="bl">1D CNN (30초)</span><span class="bt"><i style="width:66.0%"></i></span><span class="bv">0.732</span></div><div class="br hi"><span class="bl">특징 + 앞뒤 1분</span><span class="bt"><i style="width:81.6%"></i></span><span class="bv">0.763</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.600</span><span>0.650</span><span>0.700</span><span>0.750</span><span>0.800</span></span><span class="bv"></span></div></div><p class="cnote">H2가 "보류"인 이유: CNN은 30초만 봤고 비교 대상은 앞뒤 1분까지 봤습니다. 같은 30초끼리는 CNN(0.732)이 특징 모델(0.718)보다 조금 높습니다. 기준을 미리 적을 때 비교 대상을 잘못 고른 제 실수입니다.</p></figure><figure class="chart"><figcaption>H1: 앞뒤 1분을 붙였을 때 겹별 상승폭 (macro-F1)</figcaption><div class="bars"><div class="br hi"><span class="bl">1번째 겹</span><span class="bt"><i style="width:58.8%"></i></span><span class="bv">0.047</span></div><div class="br hi"><span class="bl">2번째 겹</span><span class="bt"><i style="width:72.4%"></i></span><span class="bv">0.058</span></div><div class="br hi"><span class="bl">3번째 겹</span><span class="bt"><i style="width:58.6%"></i></span><span class="bv">0.047</span></div><div class="br "><span class="bl">4번째 겹</span><span class="bt"><i style="width:7.8%"></i></span><span class="bv">0.006</span></div><div class="br hi"><span class="bl">5번째 겹</span><span class="bt"><i style="width:86.4%"></i></span><span class="bv">0.069</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.000</span><span>0.020</span><span>0.040</span><span>0.060</span><span>0.080</span></span><span class="bv"></span></div></div><p class="cnote">4번째 겹(+0.006)만 작았습니다. 이 4명은 다른 모델에서도 점수가 낮았던 겹입니다.</p></figure><figure class="chart"><figcaption>단계별 재현율 (최종 모델)</figcaption><div class="bars"><div class="br "><span class="bl">W</span><span class="bt"><i style="width:88.1%"></i></span><span class="bv">0.88</span></div><div class="br hi"><span class="bl">N1</span><span class="bt"><i style="width:43.7%"></i></span><span class="bv">0.44</span></div><div class="br "><span class="bl">N2</span><span class="bt"><i style="width:85.0%"></i></span><span class="bv">0.85</span></div><div class="br "><span class="bl">N3</span><span class="bt"><i style="width:88.5%"></i></span><span class="bv">0.89</span></div><div class="br "><span class="bl">REM</span><span class="bt"><i style="width:79.4%"></i></span><span class="bv">0.79</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.00</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.00</span></span><span class="bv"></span></div></div><p class="cnote">N1을 20%는 깨어 있음, 18%는 N2, 17%는 렘수면으로 봤습니다. 잠들락 말락 하는 경계 단계라 사람끼리도 가장 많이 엇갈립니다.</p></figure><figure class="img"><img src="fig_hypnogram.png" alt="하룻밤 수면 그래프: 전문가(회색)와 모델(빨강). 큰 흐름은 같고, 단계가 바뀌는 경계에서 어긋납니다." loading="lazy"><figcaption>하룻밤 수면 그래프: 전문가(회색)와 모델(빨강). 큰 흐름은 같고, 단계가 바뀌는 경계에서 어긋납니다.</figcaption></figure><figure class="img"><img src="fig_sleep.png" alt="왼쪽: 혼동행렬(행 기준 비율). 오른쪽: 세 모델의 macro-F1과 겹 간 흔들림." loading="lazy"><figcaption>왼쪽: 혼동행렬(행 기준 비율). 오른쪽: 세 모델의 macro-F1과 겹 간 흔들림.</figcaption></figure>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>깊은 잠 N3 (재현율 0.89), 깨어 있음 (0.88), N2 (0.85)</li><li>단계가 한동안 유지되는 구간</li><li>앞뒤 흐름을 함께 볼 때</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>N1</b> (0.44): 깨어 있음·N2·렘수면과 섞임</li><li>단계가 바뀌는 경계 구간</li><li>특정 사람(4번째 겹)처럼 뇌파 모양이 평균과 다른 경우</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">"사람 대신 판독"이 아니라 "초안 + 검토할 칸 표시"로 들어가는 게 현실적입니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>판독 소프트웨어 안에서 초안으로</h4><p>수면센터 판독 프로그램에 AI 초안이 먼저 깔리고, 확신이 낮은 칸(특히 N1 후보)만 색으로 표시해 기사가 다시 보게 해야 합니다. 별도 화면이면 판독 시간이 오히려 늘어납니다.</p></div><div class="card"><span class="lab">누가 돈을 내나</span><h4>판독 인력 시간이 비용</h4><p>수면다원검사는 건강보험이 적용되는 검사라 검사 자체 수가는 정해져 있습니다. AI가 따로 수가를 받기보다 <b>판독 시간을 줄여 같은 인력으로 검사를 더 받는</b> 효율 가치로 팔아야 할 가능성이 큽니다.</p></div><div class="card"><span class="lab">인허가</span><h4>자동 판독 보조는 의료기기</h4><p>수면 단계 결과가 진단 근거가 되므로 자동 판독 보조 소프트웨어는 의료기기 허가 대상일 가능성이 높습니다. 병원 장비(채널 구성, 샘플링)가 바뀌어도 성능이 유지되는지 보여 줘야 합니다.</p></div><div class="card"><span class="lab">책임</span><h4>최종 판독은 사람</h4><p>N1을 놓쳐 수면 효율이 틀리게 계산되면 진단이 바뀔 수 있습니다. 판독 기록에 "AI 초안 → 누가 무엇을 고쳤는지"를 남기는 구조가 필요합니다 (Écoute의 수정 기록과 같은 생각).</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>CNN에도 앞뒤 문맥을 줘서(구간 인코더 + 순서 모델) H2를 공정하게 다시 판정</li><li>20명 → 78명 전체로 늘리기 (GPU)</li><li>사람별 점수 분포를 그리고, 가장 낮은 사람의 원인 확인</li><li>확신도가 낮은 칸만 사람이 보면 판독 시간이 얼마나 줄고 정확도는 얼마나 유지되는지 시뮬레이션</li></ol>
+<h3>참고</h3><ul class="refs"><li>Kemp B et al. "Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG." IEEE-BME 2000.</li><li>Goldberger AL et al. PhysioNet.</li></ul>
+</div></section>
+
+<footer><div class="wrap">데이터: PhysioNet Sleep-EDF Expanded (ODC-By 1.0).<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>
