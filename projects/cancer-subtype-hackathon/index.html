@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유전자 변이로 암 아형 분류하기 · 엄태은 프로젝트</title>
+<meta name="description" content="환자의 유전자 변이 목록만으로 26개 암 아형 중 어디에 속하는지 맞힐 수 있을까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px 0 0}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">부트캠프 팀 해커톤 · 유전체 · DACON 암환자 변이 26개 아형 · 7조 팀장</a></div></header>
+<div class="wrap hero">
+<p class="kick">부트캠프 팀 해커톤 · 유전체 · DACON 암환자 변이 26개 아형 · 7조 팀장</p>
+<h1>유전자 변이로 암 아형 분류하기</h1>
+<p class="q">환자의 <b>유전자 변이 목록만으로</b> 26개 암 아형 중 어디에 속하는지 맞힐 수 있을까? 그리고 <b>점수를 올려 주는 규칙이 대회 규정을 어기면</b> 어떻게 할까?</p>
+<div class="nums"><div><b>0.305 → 0.450</b><span>교차검증 Macro F1 (E0 → E8 특성)</span></div><div><b>0.4598</b><span>최종 리더보드 (규정 지킨 제출)</span></div><div><b>−0.010</b><span>규정 때문에 스스로 뺀 "쌍둥이 규칙"의 몫</span></div><div><b>4명 · 8일</b><span>팀장으로 실험 기록·통합·재현 담당</span></div></div>
+<div class="btns"><a class="dark" href="https://github.com/ten-infosec/dacon-cancer-subtype-oz-team7" target=_blank rel=noopener>팀 저장소 (GitHub)</a><a class="" href="https://github.com/ten-infosec/dacon-cancer-subtype-oz-team7/blob/main/logs/experiments.md" target=_blank rel=noopener>실험 기록 전체</a><a class="" href="https://github.com/ten-infosec/dacon-cancer-subtype-oz-team7/blob/main/notebooks/01_final_model.ipynb" download target=_blank rel=noopener>최종 재현 노트북</a></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>암은 생긴 장기와 종류에 따라 치료가 달라집니다. 환자의 유전자 4,384개 중 어디에 변이가 있는지만 보고 26가지 암 종류를 맞히는 대회였습니다. 변이 개수, 변이 종류의 비율, 암과 관련된 신호 경로 같은 단서를 하나씩 더해 점수를 0.31에서 0.45까지 올렸습니다. 막판에 점수를 1점 더 올리는 규칙을 찾았지만, 시험 문제끼리 비교하는 방식이라 대회 규정 위반 소지가 있어 스스로 뺐습니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 원발 부위를 알 수 없는 암(원발 불명암)이나 조직 검사가 애매한 환자에게, <b>유전자 패널 검사 결과만으로 암의 기원을 추정</b>해 치료 방향을 정하도록 돕는다.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">왜 필요한가</h3><p>원발 불명암은 어디서 생긴 암인지 몰라 표준 치료를 고르기 어렵습니다. 유전체로 기원을 추정하는 연구(OncoNPC, Nature Medicine 2023)가 실제 치료 결과와 연결된다는 보고가 있습니다.</p></div>
+<div class="card"><h3 style="margin-top:0">팀장으로 정한 원칙</h3><p>① 공개 코드는 보지 않고 직접 작성 ② test.csv는 예측할 때만 연다 ③ 외부 데이터 금지, 논문의 유전자 목록 같은 <b>지식</b>만 사용 ④ SEED 42 고정 ⑤ 실험 전에 가설을 먼저 기록.</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>DACON 암환자 유전체 데이터 기반 암종 분류 (오즈코딩스쿨 팀 해커톤, 2026.11.06~11.13)</td></tr><tr><td>입력</td><td>환자별 유전자 4,384개의 변이 표기 (WT = 변이 없음, 예: <code>R895R</code>, <code>P307S</code>)</td></tr><tr><td>정답</td><td>26개 암 아형 (TCGA 코호트 이름과 같음: KIPAN, GBMLGG, STES 등)</td></tr><tr><td>평가</td><td>Macro F1 (아형마다 같은 무게)</td></tr><tr><td>검증</td><td>같은 변이 프로필 환자를 한 묶음으로 둔 StratifiedGroupKFold 5겹</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>점돌연변이만</b> 있고 복제수 변화·유전자 발현은 없습니다. 논문에서도 점돌연변이만으로 28종을 나누면 정확도 49.4%, 복제수를 더하면 88.4%였습니다 (Soh 2017).</li><li><b>같은 환자가 두 코호트에 등록</b>된 흔적이 있었습니다. 변이≥3인 동일 프로필 422그룹이 모두 서로 다른 라벨(KIPAN↔KIRC, GBMLGG↔LGG)이었습니다. 묶음 코호트(KIPAN = KICH+KIRC+KIRP)라 생긴 구조입니다.</li><li><b>학습과 시험의 분포가 달랐습니다.</b> 교차검증 0.45인 모델이 리더보드에서 0.31로 0.14 떨어졌습니다.</li><li>test.csv에만 빈칸 237개(환자 128명)가 있어, 채우지 않으면 제출 코드가 멈췄습니다.</li></ul>
+<dl class="terms"><dt>Macro F1</dt><dd>아형별 F1을 똑같은 무게로 평균. 환자가 적은 아형을 틀려도 점수가 크게 깎입니다.</dd><dt>침묵 변이</dt><dd>단백질 아미노산은 바뀌지 않는 변이 (예: R895R). 기능과 무관해 보여도 흡연·자외선 같은 변이 원인의 흔적이 남습니다.</dd><dt>신호 경로</dt><dd>세포 성장을 조절하는 유전자 묶음. Sanchez-Vega(2018)의 10개 경로를 썼습니다.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">한 번에 한 가지만 바꾸고, 실험 전에 가설을 적은 뒤 그룹 교차검증과 리더보드를 나란히 기록했습니다.</p>
+<ol class="flow"><li><b>E0~E2</b><span>변이 문자열 → 0/1, 빈 유전자 제거, 클래스 가중치</span></li><li><b>E4~E6</b><span>환자당 변이 수, 변이 유형별 비율, 아미노산 치환 패턴</span></li><li><b>E7~E8</b><span>드라이버 157개 절단형/미스센스, 아미노산 6그룹 전이, 경로 10개</span></li><li><b>여러 시각</b><span>XGBoost + 변이 토큰 TF-IDF SVM + 닮은 환자 kNN + 나이브 베이즈</span></li><li><b>후처리</b><span>형제 라벨 교정, 혼동쌍 전담 분류기</span></li></ol>
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>침묵 변이는 잡음이라 빼면 오를까? (E3)</td><td>교차검증 상승</td><td>0.338 → 0.332 하락. 변이 원인 신호가 남아 있음</td><td><span class="v no">기각</span></td></tr><tr><td>환자당 변이 수가 아형을 가를까? (E4·E5)</td><td>교차검증 상승</td><td>+0.042 (한 열로 가장 큰 상승 중 하나)</td><td><span class="v ok">채택</span></td></tr><tr><td>같은 프로필 환자가 점수를 부풀렸나? (E5g)</td><td>그룹 CV와 차이</td><td>0.380 vs 0.384, 차이 없음 → 이후 그룹 CV 기본</td><td><span class="v no">기각</span></td></tr><tr><td>"쌍둥이 규칙"을 써도 될까?</td><td>대회 규정 (test 행끼리 비교 금지)</td><td>리더보드 +0.010이지만 test 행끼리 개수를 셈 → 규정 위반 소지</td><td><span class="v no">기각</span></td></tr></tbody></table></div>
+<figure class="chart"><figcaption>특성을 하나씩 더할 때 · 그룹 5겹 Macro F1</figcaption><div class="bars"><div class="br base"><span class="bl">E0 베이스라인</span><span class="bt"><i style="width:22.0%"></i></span><span class="bv">0.305</span></div><div class="br "><span class="bl">E1 변이 0/1</span><span class="bt"><i style="width:26.4%"></i></span><span class="bv">0.316</span></div><div class="br "><span class="bl">E2 + 클래스 가중치</span><span class="bt"><i style="width:35.2%"></i></span><span class="bv">0.338</span></div><div class="br "><span class="bl">E5 + 환자당 변이 수</span><span class="bt"><i style="width:52.0%"></i></span><span class="bv">0.380</span></div><div class="br "><span class="bl">E6a + 변이 유형 비율</span><span class="bt"><i style="width:63.2%"></i></span><span class="bv">0.408</span></div><div class="br "><span class="bl">E6b + 아미노산 치환</span><span class="bt"><i style="width:66.8%"></i></span><span class="bv">0.417</span></div><div class="br "><span class="bl">E7 + 드라이버 2채널</span><span class="bt"><i style="width:71.6%"></i></span><span class="bv">0.429</span></div><div class="br hi"><span class="bl">E8 + 6그룹 전이·경로</span><span class="bt"><i style="width:80.0%"></i></span><span class="bv">0.450</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.250</span><span>0.312</span><span>0.375</span><span>0.438</span><span>0.500</span></span><span class="bv"></span></div></div><p class="cnote">가장 큰 단일 상승은 "변이 유형별 비율"(+0.024)과 "아미노산 6그룹 전이"(+0.020, 팀원 노트북 아이디어 검증)였습니다.</p></figure><figure class="chart"><figcaption>교차검증 vs 리더보드 (11.06 제출)</figcaption><div class="bars"><div class="br "><span class="bl">우리 E8 · 교차검증</span><span class="bt"><i style="width:83.3%"></i></span><span class="bv">0.450</span></div><div class="br hi"><span class="bl">우리 E8 · 리더보드</span><span class="bt"><i style="width:35.7%"></i></span><span class="bv">0.307</span></div><div class="br "><span class="bl">팀원 특성 · 교차검증</span><span class="bt"><i style="width:83.7%"></i></span><span class="bv">0.451</span></div><div class="br "><span class="bl">팀원 특성 · 리더보드</span><span class="bt"><i style="width:48.3%"></i></span><span class="bv">0.345</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.200</span><span>0.275</span><span>0.350</span><span>0.425</span><span>0.500</span></span><span class="bv"></span></div></div><p class="cnote">네 모델 모두 리더보드에서 0.08~0.14 떨어졌습니다. 교훈: 교차검증과 리더보드를 나란히 기록하고, 0.1 이상 벌어지면 규제를 강화하고 특성을 줄인다.</p></figure><figure class="chart"><figcaption>규정을 지킨 대가 · 최종 리더보드</figcaption><div class="bars"><div class="br base"><span class="bl">쌍둥이 규칙 포함 (제출 철회)</span><span class="bt"><i style="width:75.0%"></i></span><span class="bv">0.4700</span></div><div class="br hi"><span class="bl">규정 지킨 최종 제출</span><span class="bt"><i style="width:49.5%"></i></span><span class="bv">0.4598</span></div><div class="br "><span class="bl">전날 규정 지킨 제출</span><span class="bt"><i style="width:36.7%"></i></span><span class="bv">0.4547</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.4400</span><span>0.4500</span><span>0.4600</span><span>0.4700</span><span>0.4800</span></span><span class="bv"></span></div></div><p class="cnote">팀원(혜원님)이 쌍둥이 규칙이 "test 행끼리 비교·개수 활용" 금지 규정에 걸릴 수 있다고 제기했고, 팀장으로 그 규칙을 빼기로 결정했습니다. 규정을 지키고도 전날보다 +0.005.</p></figure><figure class="img"><img src="cancer_15_subclass_f1.jpg" alt="최종 블렌드의 아형별 F1. 가장 약한 건 SARC 0.16(점돌연변이보다 구조 변이가 특징인 육종), PCPG 0.27(변이 자체가 적은 암), 가장 강한 건 SKCM 0.88(자외선 변이 흔적이 뚜렷한 흑색종)입니다. 점선은 0.3." loading="lazy"><figcaption>최종 블렌드의 아형별 F1. 가장 약한 건 SARC 0.16(점돌연변이보다 구조 변이가 특징인 육종), PCPG 0.27(변이 자체가 적은 암), 가장 강한 건 SKCM 0.88(자외선 변이 흔적이 뚜렷한 흑색종)입니다. 점선은 0.3.</figcaption></figure><figure class="img"><img src="cancer_15_oof_confusion_matrix.jpg" alt="교차검증 혼동행렬. 폐 선암↔편평세포암(LUAD↔LUSC), 난소↔자궁내막(OV↔UCEC)처럼 가까운 아형끼리 헷갈려, 이 쌍들에 전담 분류기를 따로 시험했습니다." loading="lazy"><figcaption>교차검증 혼동행렬. 폐 선암↔편평세포암(LUAD↔LUSC), 난소↔자궁내막(OV↔UCEC)처럼 가까운 아형끼리 헷갈려, 이 쌍들에 전담 분류기를 따로 시험했습니다.</figcaption></figure><figure class="img"><img src="cancer_16_gene_reduction_f1.jpg" alt="유전자 열을 줄여 가며 본 Macro F1. 유전자 열 없이 요약 특성 407개만으로 0.404, 300개만 넣어도 전체(4,230개)와 0.015 차이였습니다." loading="lazy"><figcaption>유전자 열을 줄여 가며 본 Macro F1. 유전자 열 없이 요약 특성 407개만으로 0.404, 300개만 넣어도 전체(4,230개)와 0.015 차이였습니다.</figcaption></figure>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>SKCM 0.88 · COAD 0.71 · ACC 0.70처럼 변이 패턴이 뚜렷한 아형</li><li>드라이버 유전자 변이가 특징적인 아형</li><li>그룹 교차검증으로 정직하게 잰 모델</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>SARC 0.16 · PCPG 0.27</b>: 구조 변이가 특징이거나 변이가 적은 암</li><li><b>KIPAN↔KIRC, GBMLGG↔LGG</b>: 같은 환자의 두 코호트 등록이라 형제 짝이 없으면 원리적으로 구분 불가</li><li>학습과 분포가 다른 시험 데이터 (CV−LB 0.1 이상)</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">실제 임상에서 쓰려면 대회 점수보다 "검사 결과지에 무엇을 쓸 수 있나"가 먼저입니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>유전자 패널 검사 결과지</h4><p>병원에서 받는 NGS 유전자 패널 검사 결과에 "추정 기원 상위 3개와 근거 변이"를 덧붙이는 형태가 현실적입니다. 26개 중 하나를 단정하는 화면은 원발 불명암 진료에 맞지 않습니다.</p></div><div class="card"><span class="lab">데이터</span><h4>복제수·발현이 있어야 합니다</h4><p>점돌연변이만으로는 논문에서도 정확도가 절반 수준입니다. 실제 서비스라면 병원 패널 검사가 주는 복제수·융합 유전자 정보를 함께 받아야 합니다.</p></div><div class="card"><span class="lab">인허가</span><h4>진단 보조 소프트웨어</h4><p>암의 기원을 추정해 치료 결정을 돕는다면 진단 보조 의료기기 허가 대상이고, 패널 검사 회사·병원마다 다른 유전자 목록에서도 성능이 유지되는지 보여 줘야 합니다.</p></div><div class="card"><span class="lab">규정과 책임</span><h4>점수보다 규칙</h4><p>이번에 겪은 것처럼, 성능을 올리는 방법이 데이터 사용 규정과 부딪힐 수 있습니다. 실제 의료 데이터에서는 IRB·개인정보 규정이 그 역할을 하고, 그걸 지키는 결정은 팀장이 근거와 함께 기록해야 합니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>같은 환자 두 코호트 문제를 반영해 신장·뇌를 상위 묶음으로 먼저 분류하는 계층 모델</li><li>클래스별 임계값 보정을 더 큰 검증으로 다시 확인 (지금은 +0.0025로 보류)</li><li>드라이버 변이에 OncoKB 수준의 임상 의미를 붙여 "근거 변이" 설명 만들기</li></ol>
+<h3>참고</h3><ul class="refs"><li>Soh KP et al. "Predicting cancer type from tumour DNA signatures." Genome Medicine 9:104, 2017.</li><li>Moon I et al. "Machine learning for genetics-based classification and treatment response prediction in cancer of unknown primary." Nature Medicine 29:2057, 2023.</li><li>Sanchez-Vega F et al. "Oncogenic Signaling Pathways in The Cancer Genome Atlas." Cell 173:321, 2018.</li><li>팀 참고문헌 전체: <a href="https://github.com/ten-infosec/dacon-cancer-subtype-oz-team7/blob/main/docs/references.md" target="_blank" rel="noopener">docs/references.md</a></li></ul>
+</div></section>
+
+<footer><div class="wrap">오즈코딩스쿨 AI 헬스케어 7기 팀 해커톤 · 7조 (엄태은 팀장 · 이명석 · 김민준 · 신혜원). 데이터는 대회 규정상 저장소에 올리지 않았습니다.<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동물병원 X-ray 판독 보조 서비스 기획 (E-Sight) · 엄태은 프로젝트</title>
+<meta name="description" content="반려동물 X-ray 라벨 데이터로, 판독 보조 AI가 어디부터 필요한지 근거를 찾을 수 있을까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px 0 0}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">부트캠프 팀 미니프로젝트 · 반려동물 근골격계 X-ray 라벨 16,618장 · 5팀 E-Sight</a></div></header>
+<div class="wrap hero">
+<p class="kick">부트캠프 팀 미니프로젝트 · 반려동물 근골격계 X-ray 라벨 16,618장 · 5팀 E-Sight</p>
+<h1>동물병원 X-ray 판독 보조 서비스 기획 (E-Sight)</h1>
+<p class="q">반려동물 X-ray 라벨 1만 6천 장을 분석해, <b>판독 보조 AI가 어디부터 필요한지</b> 데이터로 근거를 세웠습니다.</p>
+<div class="nums"><div><b>약 150배</b><span>질환군별 이상률 차이 (슬개골탈구 47.2% vs 종양 0.3%)</span></div><div><b>V &lt; 0.1</b><span>나이·성별·중성화와 이상 여부의 관련 (매우 약함)</span></div><div><b>최대 3.8배</b><span>대형 병원 간 이상 판정률 차이 (보정 후)</span></div><div><b>67%</b><span>전체 이상소견 중 슬개골탈구</span></div></div>
+<div class="btns"><a class="dark" href="https://github.com/ten-infosec/healthcare-ai-bootcamp/tree/main/02_ai/project_esight" target=_blank rel=noopener>발표 자료 (GitHub)</a></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>동물병원 수의사가 X-ray를 볼 때 도와주는 AI 서비스를 기획한 팀 프로젝트입니다. 저는 강아지·고양이 뼈 X-ray 1만 6천 장의 판정 기록을 분석했습니다. 이상 소견의 3분의 2가 무릎 슬개골 탈구 하나에 몰려 있었고, 나이·성별만으로는 이상 여부를 거의 알 수 없었습니다. 또 같은 종류의 사진인데도 병원마다 "이상"이라고 판정하는 비율이 최대 3.8배 달랐습니다. 그래서 선별, 여러 데이터를 함께 보기, 판정 기준 맞추기가 필요하다고 결론 냈습니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 동물병원에서 <b>판독 대기 중인 X-ray를 이상 가능성 순으로 정렬하고, 드문 종양 같은 고위험은 놓치지 않게 알림</b>을 준다. 최종 판단은 수의사가 한다.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">고객</h3><p>병원 대상 구독형 서비스(B2B). 전국 영업 중인 동물병원 5,482곳 중 자사 거래처 610곳(11%)부터 시작하는 시나리오였습니다.</p></div>
+<div class="card"><h3 style="margin-top:0">내 역할</h3><p>근골격계 X-ray 라벨 16,618장 정제·통계 분석, 발표 2부(수행 결과 1~3, 신뢰도 점검, 결합 구조 시연, 인사이트·개선안·자체 평가).</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>데이터</td><td>반려동물 근골격계 X-ray 라벨 16,618장 (강아지 15,014 · 고양이 1,604)</td></tr><tr><td>출처 범위</td><td>21개 병원, 2004~2021년 촬영</td></tr><tr><td>목표 변수</td><td>이상소견 여부: 1,750장 (약 10.5%)</td></tr><tr><td>설명 변수</td><td>질환군 코드 7종, 나이, 성별, 중성화, 촬영 자세, 병원</td></tr><tr><td>혈액·처방</td><td>실데이터가 없어 같은 형식의 가상 데이터(개체 2,000 · 영상 7,519 · 혈액 42,350 · 처방 1,443건)로 결합 구조만 검증, 결론에는 쓰지 않음</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>같은 동물의 영상·혈액·처방이 함께 있는 실데이터가 없었습니다.</b> 멀티모달 효과는 증명하지 못했고, 구조만 가상 데이터로 시연했습니다.</li><li><b>고양이 이상소견은 26건뿐</b>이라 따로 분석할 수 없었습니다.</li><li>촬영 자세는 질환군마다 거의 정해져 있어(슬개골 AP, 척추 측면) 교란 변수로 보고 제외했습니다.</li><li>병원 간 차이는 "오진"이 아니라 판정 기준 차이로 해석했지만, 어느 쪽이 맞는지는 이 데이터로 알 수 없습니다.</li></ul>
+<dl class="terms"><dt>Cramér&#x27;s V</dt><dd>두 범주형 변수의 관련 강도를 0~1로 나타낸 값. 데이터가 많으면 카이제곱 검정은 다 유의하게 나와서 크기를 따로 봤습니다.</dd><dt>교란 변수</dt><dd>겉으로 관련 있어 보이지만 실제로는 다른 변수(여기선 질환군)를 따라 움직이는 변수.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">예측 모델을 만들기 전에, 데이터가 서비스의 어느 기능을 뒷받침하는지부터 통계로 확인했습니다.</p>
+<ol class="flow"><li><b>정제</b><span>16,618장 라벨, 7개 질환군</span></li><li><b>관련 강도</b><span>카이제곱 + Cramér's V</span></li><li><b>교란 점검</b><span>촬영 자세·축종</span></li><li><b>병원 비교</b><span>질환군·축종 구성을 보정한 기대 이상률 대비 실제</span></li><li><b>결합 구조</b><span>가상 혈액·처방을 개체·영상 번호로 연결, 코드 표준화</span></li></ol>
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>질환군에 따라 이상률이 크게 다른가?</td><td>관련 강도</td><td>질환군 V 0.51 (강함), 이상률 최대 약 150배</td><td><span class="v ok">지지</span></td></tr><tr><td>나이·성별·중성화로 이상 여부를 가를 수 있나?</td><td>Cramér's V 0.1 이상</td><td>모두 0.1 미만</td><td><span class="v no">기각</span></td></tr><tr><td>병원 간 판정이 비슷한가?</td><td>보정 후 차이</td><td>1,000장 이상 대형 병원끼리도 최대 3.8배</td><td><span class="v no">기각</span></td></tr></tbody></table></div>
+<figure class="chart"><figcaption>이상소견과의 관련 강도 (Cramér&#x27;s V)</figcaption><div class="bars"><div class="br hi"><span class="bl">질환군</span><span class="bt"><i style="width:85.0%"></i></span><span class="bv">0.51</span></div><div class="br base"><span class="bl">나이·성별·중성화 (각각)</span><span class="bt"><i style="width:16.7%"></i></span><span class="bv">0.10</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.00</span><span>0.15</span><span>0.30</span><span>0.45</span><span>0.60</span></span><span class="bv"></span></div></div><p class="cnote">나이·성별·중성화는 모두 0.1 미만이라 막대 하나로 상한만 표시했습니다. 기본 정보로는 이상 여부를 가릴 수 없다는 것이 멀티모달(영상·검사·투약)이 필요한 근거가 됐습니다.</p></figure><figure class="chart"><figcaption>질환군별 이상률 (양 끝)</figcaption><div class="bars"><div class="br hi"><span class="bl">슬개골탈구</span><span class="bt"><i style="width:94.4%"></i></span><span class="bv">47.2%</span></div><div class="br "><span class="bl">골격계 종양</span><span class="bt"><i style="width:0.6%"></i></span><span class="bv">0.3%</span></div><div class="br ax"><span class="bl"></span><span class="bt axis"><span>0.0%</span><span>12.5%</span><span>25.0%</span><span>37.5%</span><span>50.0%</span></span><span class="bv"></span></div></div><p class="cnote">흔한 질환은 "먼저 볼 영상"을 고르는 선별 기능이, 드문 종양은 놓치지 않는 안전망이 필요합니다.</p></figure>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>슬개골탈구처럼 이상이 몰린 질환군의 선별 (이상소견의 67%)</li><li>병원별 판정 리포트로 기준 차이를 보여 주기</li><li>데이터 결합 구조 (가상 데이터 연결 실패 0건)</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>멀티모달 효과의 실증</b> (실데이터 없음)</li><li>고양이 (이상소견 26건)</li><li>드문 고위험(종양)의 통계적 검증</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">발표에서 3단계 구독 전환을 제안했고, 규제는 처음부터 "수의사 승인" 구조로 설계했습니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>판독 대기열 정렬 + 고위험 알림</h4><p>1단계는 이상소견이 몰린 슬개골탈구 선별 파일럿, 2단계는 병원별 판정 리포트 구독, 3단계는 멀티모달 판독 초안과 보호자 설명문입니다.</p></div><div class="card"><span class="lab">누가 돈을 내나</span><h4>동물병원 구독</h4><p>보호자 설명문 월 20만 원, 판독 보조 월 80만 원으로 가정하면 전체 병원이 가입한다는 상한에서 연 약 132억~526억 원입니다. 실제 규모는 도입률에 달려 있습니다.</p></div><div class="card"><span class="lab">규제</span><h4>수의사법상 진료 주체는 수의사</h4><p>수의사법 제10조에 따라 진료 주체는 수의사라, AI는 확정 진단을 내리지 않고 반드시 수의사 승인을 거칩니다. 설명·진료비 고지 의무 부담을 줄이는 도구로 들어가는 전략이었습니다.</p></div><div class="card"><span class="lab">책임</span><h4>판정 기준이 다른 병원들</h4><p>병원마다 기준이 다르면 AI가 어느 기준을 배워야 하는지부터 정해야 합니다. 공통 기준선을 만드는 것 자체가 서비스 가치이자 책임 문제입니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>협력 병원의 같은 개체 영상·혈액·처방 실데이터로 결합 효과 검증</li><li>흉부·복부 영상으로 확장</li><li>병원 간 판정 차이를 수의사 재판독으로 확인</li></ol>
+<h3>참고</h3><ul class="refs"><li>발표 자료와 대본: <a href="https://github.com/ten-infosec/healthcare-ai-bootcamp/tree/main/02_ai/project_esight" target="_blank" rel="noopener">project_esight</a> (내려받아 브라우저로 열기)</li></ul>
+</div></section>
+
+<footer><div class="wrap">오즈코딩스쿨 AI 헬스케어 7기 Team Mission 6 · 5팀 E-Sight (김지영 팀장 · 전은지 · 신혜원 · 엄태은), 2026-10-01 발표.<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>
