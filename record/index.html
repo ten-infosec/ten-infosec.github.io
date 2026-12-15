@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>내레이션 녹음 · 시연영상</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--muted:#6B6B66;--line:#D9D9D4;--red:#B3261E;--red-soft:#F6E3E1;--ok:#2F6B3A;--ok-soft:#E3EFE4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:24px 20px 120px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px}
+.tabs{display:flex;gap:6px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.note{font-size:13.5px;line-height:1.7;color:var(--muted);margin:14px 0 0}
+.mic{margin:18px 0;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px}
+.meter{flex:1;min-width:120px;height:8px;border-radius:99px;background:#EDEDE9;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .08s}
+.list{display:flex;flex-direction:column;gap:12px}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;scroll-margin-top:16px}
+.scene.cur{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.id{font-family:"IBM Plex Mono",monospace;font-size:13px;padding:3px 8px;border-radius:6px;background:#EFEFEB}
+.ttl{font-weight:700;font-size:15px}
+.st{margin-left:auto;font-size:12.5px;padding:3px 9px;border-radius:999px;background:#EFEFEB;color:var(--muted)}
+.st.done{background:var(--ok-soft);color:var(--ok)}
+.st.rec{background:var(--red-soft);color:var(--red)}
+.txt{margin:12px 0 14px;font-size:19px;line-height:1.85;word-break:keep-all}
+.scene:not(.cur) .txt{font-size:16px;color:#555550}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:14px}
+.btn.rec{background:var(--red);border-color:var(--red);color:#fff;font-weight:500}
+.btn.rec.on{background:#7A1A14;border-color:#7A1A14}
+.btn:disabled{opacity:.4;cursor:default}
+.time{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);min-width:44px}
+audio{height:34px;max-width:100%}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(245,245,242,.96);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .cnt{font-size:14px;margin-right:auto}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.err{color:var(--red);font-size:14px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (max-width:560px){.txt{font-size:17px}.scene:not(.cur) .txt{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>시연영상 내레이션 녹음</h1>
+<div class="tabs" role="group" aria-label="영상 선택">
+<button class="tab" data-set="C" aria-pressed="true">소아 흉부 X-ray</button>
+<button class="tab" data-set="R" aria-pressed="false">당뇨망막병증</button>
+</div>
+</header>
+<p class="note">장면마다 <b>녹음</b>을 누르고 대본을 읽은 뒤 <b>정지</b>를 누르세요. 다시 듣고 마음에 안 들면 다시 녹음하면 됩니다. 녹음은 이 기기의 브라우저 안에만 저장되고 어디로도 보내지지 않습니다. 다 끝나면 아래 <b>전체 내려받기</b>로 파일을 받아 채팅에 첨부해 주세요.<br>키보드: <b>스페이스</b> 녹음/정지, <b>↓ ↑</b> 장면 이동</p>
+<div class="mic" id="mic">
+<span id="micMsg">처음 녹음을 누르면 마이크 사용을 묻습니다. "허용"을 눌러 주세요.</span>
+<div class="meter" aria-hidden="true"><i id="lvl"></i></div>
+</div>
+<div class="list" id="list"></div>
+</div>
+<div class="bar"><div class="in">
+<span class="cnt" id="cnt"></span>
+<button class="btn" id="clearBtn">이 영상 녹음 지우기</button>
+<button class="btn dark" id="zipBtn">전체 내려받기 (ZIP)</button>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const SCRIPTS = {
+  C: [
+    ['C00', '오프닝 (제목)', '소아 흉부 엑스레이. AI는 폐렴을 어떻게 보나.'],
+    ['C01', 'X-ray는 몸의 그림자', '갈비뼈, 기관지, 심장은 입체로 겹겹이 놓여 있습니다. 앞에서 X선을 비추면 이 모든 게 한 장의 흑백 그림자로 납작하게 겹쳐요. 모델이 보는 건 이 그림자 한 장뿐이고, 이걸로 정상인지 폐렴인지 맞혀야 합니다.'],
+    ['C02', '폐가 흐려진다', '폐에 염증이 차면 X선이 덜 통과해서, 검어야 할 폐가 흐린 구름처럼 보입니다. 이걸 경화라고 불러요. 지금 화면은 정상 아이와 폐렴 아이, 서로 다른 두 아이의 사진입니다.'],
+    ['C03', '사진은 층을 지나며 작아진다', '레즈넷18은 사진을 224칸에서 7칸까지 점점 압축합니다. 마지막 7 곱하기 7 칸이 폐렴 판단에 얼마나 기여했는지 계산한 게 그라드캠이고, 기둥이 높을수록 기여가 큽니다.'],
+    ['C04', '근거가 폐 위에 솟는다', '검은 여백 없이 학습한 모델은 이 사진을 99.9퍼센트 폐렴으로 봤고, 근거는 아래쪽 폐에 솟았습니다. 모델이 제대로 본 경우예요.'],
+    ['C05', '학습 사진에는 검은 띠가 있었다', '사진을 정사각형으로 맞추느라 위아래에 검은 띠를 붙였는데, 폐렴 사진이 가로로 더 길어서 띠가 거의 두 배 두꺼웠습니다. 띠 두께만 봐도 정답을 짐작할 수 있었던 거죠. 이런 걸 지름길 학습이라고 합니다.'],
+    ['C06', '띠에 기대던 모델은 엉뚱한 곳을 본다', '띠를 붙여 학습한 모델은 이 정상 아이를 70퍼센트 폐렴으로 봤고, 근거는 폐가 아니라 모서리의 글자 쪽이었습니다. 같은 사진에 검은 띠만 붙이자 폐렴 확률이 99.9퍼센트까지 올라갔어요.'],
+    ['C07', '정확도는 올랐는데, 더 위험해졌다', '시험 사진에서 띠를 빼자 정확도는 0.862에서 0.925로 올랐습니다. 그런데 놓친 폐렴 환자는 3명에서 24명으로 늘었어요. 의료에서 가장 위험한 실수입니다. 세 번 더 학습해 봐도 방향은 같았습니다.'],
+    ['C08', '정확도보다 근거를 본다', 'DACON 과제에서 처음 발견한 검은 띠 지름길을 공개 원본 데이터로 다시 확인했습니다. 점수가 높다고 판단이 옳은 건 아닙니다. 의료 AI는 무엇을 보고 맞혔는지까지 확인해야 해요.'],
+    ['C09', '마무리', '페이지 아래에는 다른 사진들과 실험 방법, 한계를 정리해 두었고, 일곱 개 언어로 바꿔 읽을 수 있습니다.']
+  ],
+  R: [
+    ['R00', '오프닝 (제목)', '당뇨망막병증. AI는 망막에서 무엇을 보나.'],
+    ['R01', '눈은 공 모양의 카메라다', '앞쪽의 수정체가 빛을 모으고, 공의 안쪽 벽에 붙은 얇은 막, 망막이 그 빛을 받아 뇌로 보냅니다. 카메라로 치면 망막이 필름입니다. 마우스를 움직여 보세요. 눈이 따라봅니다.'],
+    ['R02', '동공 너머, 눈의 바닥 안저', '카메라는 동공을 통해 이 안쪽 바닥을 찍습니다. 그 사진이 안저 사진이고, 이 프로젝트의 입력입니다. 지금 보이는 사진은 데이터셋의 실제 정상 안저 사진입니다.'],
+    ['R03', '안저 사진 읽는 법', '시신경 유두는 시신경과 혈관이 들어오는 밝은 원, 황반은 가장 선명하게 보는 가운데의 어두운 곳입니다. 유두에서 나뭇가지처럼 뻗는 빨간 선이 혈관. 당뇨망막병증은 이 가는 혈관이 상하면서 시작됩니다.'],
+    ['R04', '혈관이 새고 터지면', '혈당이 오래 높으면 가는 혈관이 부풀어 작은 빨간 점, 미세혈관류가 생기고, 피가 새어 출혈 자국이, 단백질과 지방이 새어 노란 삼출물이 남습니다. 병변이 넓게 퍼질수록 단계가 올라갑니다. 지금 사진은 3단계, 중증입니다.'],
+    ['R05', '가장 위험한 단계, 증식성', '피가 모자란 망막은 비정상적인 새 혈관을 만들고, 약한 새 혈관이 터지면 이렇게 황반을 덮는 큰 출혈이 생깁니다. 새 혈관 자체는 너무 가늘어 잘 안 보입니다. 대신 큰 출혈이나 레이저 치료, 범망막 광응고술 흉터로 드러납니다. 4단계, 증식성입니다.'],
+    ['R06', '모델에게 보여 주기 전에', '병원과 카메라마다 크기, 여백, 밝기, 색이 달랐습니다. 모델이 병변이 아니라 "어느 카메라로 찍었나"를 배우지 않도록, 검은 테두리를 자르고 벤 그레이엄 조명 보정으로 조명을 지웠습니다. 혈관은 보라, 병변은 노랑과 연두 점만 남은 회색 바탕. 어떤 카메라든 같은 조건이 됩니다.'],
+    ['R07', '모델은 어디를 보았나', '그라드캠은 모델이 판단할 때 중요하게 본 곳을 열지도로 보여 줍니다. 빨간색일수록 크게 반응한 곳입니다. 이 3단계 사진에서 열지도는 가운데의 출혈과 삼출물에 모였고, 모델은 정답을 맞혔습니다. 엉뚱한 테두리가 아니라 실제 병변을 단서로 썼다는 뜻입니다.'],
+    ['R08', '점수는 0.836, 하지만 애매하면 "2"', '검증 733장에서 QWK 0.836. 정상, 96퍼센트와 중등도, 90퍼센트는 잘 맞혔지만, 경도·중증·증식성은 대부분 가운데 등급인 2로 몰렸습니다. 증식성을 정상으로 본 2장은 가장 위험한 실수로 따로 기록했습니다. 아래에서 자세히 봅니다.'],
+    ['R09', '마무리', '스크롤 아래에는 실험 기록이 이어집니다. 분류를 회귀로 바꾸자 4단계를 정상으로 보는 가장 위험한 오판이 0건이 됐고, 인도 병원 사진에서 떨어졌던 점수는 두 병원 데이터를 같이 학습해 0.66에서 0.72로 올렸습니다. 최종 점수는 QWK 0.901입니다.']
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let set = 'C', cur = 0, stream = null, rec = null, chunks = [], recId = null, t0 = 0, tick = null, ctx = null, analyser = null;
+const takes = {};   // id -> {blob, url, ext, sec}
+
+const MIME = (() => {
+  if (!window.MediaRecorder) return null;
+  for (const m of ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'])
+    try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {}
+  return '';
+})();
+const extOf = m => /mp4/.test(m) ? 'm4a' : /ogg/.test(m) ? 'ogg' : 'webm';
+
+/* ---- keep takes across reloads (IndexedDB, best effort) ---- */
+let db = null;
+function idb() {
+  return new Promise(res => {
+    try {
+      const r = indexedDB.open('narration-rec', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('takes');
+      r.onsuccess = () => { db = r.result; res(); };
+      r.onerror = () => res();
+    } catch (e) { res(); }
+  });
+}
+function dbPut(id, v) { try { db && db.transaction('takes', 'readwrite').objectStore('takes').put(v, id); } catch (e) {} }
+function dbDel(id) { try { db && db.transaction('takes', 'readwrite').objectStore('takes').delete(id); } catch (e) {} }
+function dbAll() {
+  return new Promise(res => {
+    if (!db) return res();
+    try {
+      const st = db.transaction('takes').objectStore('takes'), q = st.openCursor();
+      q.onsuccess = () => { const c = q.result; if (!c) return res(); const v = c.value; takes[c.key] = { ...v, url: URL.createObjectURL(v.blob) }; c.continue(); };
+      q.onerror = () => res();
+    } catch (e) { res(); }
+  });
+}
+
+function fmt(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+function render() {
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === set));
+  const L = SCRIPTS[set];
+  $('list').innerHTML = L.map(([id, title, text], i) => {
+    const t = takes[id], on = recId === id;
+    const st = on ? '<span class="st rec">녹음 중</span>' : t ? `<span class="st done">완료 · ${fmt(t.sec)}</span>` : '<span class="st">아직</span>';
+    return `<section class="scene${i === cur ? ' cur' : ''}" id="s-${id}" data-i="${i}">
+      <div class="top"><span class="id">${id}</span><span class="ttl">${esc(title)}</span>${st}</div>
+      <p class="txt">${esc(text)}</p>
+      <div class="row">
+        <button class="btn rec${on ? ' on' : ''}" data-rec="${id}" aria-label="${id} ${on ? '정지' : t ? '다시 녹음' : '녹음'}">${on ? '■ 정지' : t ? '● 다시 녹음' : '● 녹음'}</button>
+        ${on ? `<span class="time" id="tm">0:00</span>` : ''}
+        ${t && !on ? `<audio controls preload="metadata" src="${t.url}"></audio><button class="btn" data-dl="${id}">내려받기</button>` : ''}
+      </div></section>`;
+  }).join('');
+  const n = L.filter(([id]) => takes[id]).length;
+  $('cnt').textContent = `${n} / ${L.length} 장면 녹음됨`;
+  $('zipBtn').disabled = !n;
+}
+
+async function ensureMic() {
+  if (stream) return true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || MIME === null) {
+    $('micMsg').innerHTML = '<span class="err">이 브라우저는 녹음을 지원하지 않아요. 최신 Chrome, Edge, Safari에서 열어 주세요.</span>'; return false;
+  }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  } catch (e) {
+    $('micMsg').innerHTML = '<span class="err">마이크를 쓸 수 없어요. 주소창 왼쪽의 자물쇠 아이콘에서 마이크를 "허용"으로 바꾼 뒤 새로고침해 주세요.</span>'; return false;
+  }
+  $('micMsg').textContent = '마이크 연결됨. 말할 때 막대가 움직이면 정상입니다.';
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(stream); analyser = ctx.createAnalyser(); analyser.fftSize = 512; src.connect(analyser);
+    const buf = new Uint8Array(analyser.fftSize);
+    (function loop() { analyser.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); $('lvl').style.width = Math.min(100, m / 1.1) + '%'; requestAnimationFrame(loop); })();
+  } catch (e) {}
+  return true;
+}
+
+async function toggle(id) {
+  if (recId && recId !== id) return stop();
+  if (recId === id) return stop();
+  if (!(await ensureMic())) return;
+  try { ctx && ctx.resume(); } catch (e) {}
+  chunks = [];
+  try { rec = MIME ? new MediaRecorder(stream, { mimeType: MIME }) : new MediaRecorder(stream); } catch (e) { rec = new MediaRecorder(stream); }
+  const mime = rec.mimeType || MIME || 'audio/webm';
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const sec = (performance.now() - t0) / 1000, blob = new Blob(chunks, { type: mime }), ext = extOf(mime);
+    if (takes[id]) URL.revokeObjectURL(takes[id].url);
+    takes[id] = { blob, url: URL.createObjectURL(blob), ext, sec };
+    dbPut(id, { blob, ext, sec });
+    recId = null; clearInterval(tick);
+    const L = SCRIPTS[set], i = L.findIndex(x => x[0] === id);
+    if (i >= 0 && i < L.length - 1) cur = i + 1;
+    render(); scrollCur();
+  };
+  recId = id; t0 = performance.now(); rec.start(250);
+  const L = SCRIPTS[set]; cur = Math.max(0, L.findIndex(x => x[0] === id));
+  render();
+  tick = setInterval(() => { const el = $('tm'); if (el) el.textContent = fmt((performance.now() - t0) / 1000); }, 250);
+}
+function stop() { try { rec && rec.state !== 'inactive' && rec.stop(); } catch (e) { recId = null; render(); } }
+function scrollCur() { const el = document.querySelector('.scene.cur'); el && el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+function save(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+document.addEventListener('click', e => {
+  const r = e.target.closest('[data-rec]'); if (r) return toggle(r.dataset.rec);
+  const d = e.target.closest('[data-dl]'); if (d) { const t = takes[d.dataset.dl]; return t && save(t.blob, `${d.dataset.dl}.${t.ext}`); }
+  const tb = e.target.closest('.tab'); if (tb && !recId) { set = tb.dataset.set; cur = 0; render(); window.scrollTo({ top: 0 }); return; }
+  const sc = e.target.closest('.scene'); if (sc && !recId && !e.target.closest('audio,button')) { cur = +sc.dataset.i; render(); }
+});
+$('zipBtn').onclick = async () => {
+  const L = SCRIPTS[set].filter(([id]) => takes[id]); if (!L.length) return;
+  const name = set === 'C' ? 'narration-chest' : 'narration-retina';
+  if (!window.JSZip) { L.forEach(([id], k) => setTimeout(() => save(takes[id].blob, `${id}.${takes[id].ext}`), k * 400)); return; }
+  const z = new JSZip(); L.forEach(([id]) => z.file(`${id}.${takes[id].ext}`, takes[id].blob));
+  save(await z.generateAsync({ type: 'blob' }), `${name}.zip`);
+};
+$('clearBtn').onclick = () => {
+  if (recId) return;
+  const L = SCRIPTS[set].filter(([id]) => takes[id]); if (!L.length) return;
+  if (!confirm('이 영상의 녹음을 모두 지울까요? 되돌릴 수 없습니다.')) return;
+  L.forEach(([id]) => { URL.revokeObjectURL(takes[id].url); delete takes[id]; dbDel(id); }); render();
+};
+document.addEventListener('keydown', e => {
+  if (e.target.closest('audio,input,textarea')) return;
+  const L = SCRIPTS[set];
+  if (e.code === 'Space') { e.preventDefault(); toggle(recId || L[cur][0]); }
+  else if (e.key === 'ArrowDown' && !recId) { e.preventDefault(); cur = Math.min(L.length - 1, cur + 1); render(); scrollCur(); }
+  else if (e.key === 'ArrowUp' && !recId) { e.preventDefault(); cur = Math.max(0, cur - 1); render(); scrollCur(); }
+});
+
+idb().then(dbAll).then(render);
+render();
+</script>
+</body>
+</html>
