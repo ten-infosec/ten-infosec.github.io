@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>난임 시술의 임신 성공 확률 예측 (DACON 해커톤) · 엄태은 프로젝트</title>
+<meta name="description" content="난임 시술 기록만 보고 이번 시술에서 임신에 성공할 확률을 예측할 수 있을까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:auto;max-width:100%;max-height:640px;margin:0 auto;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px auto 0;max-width:720px;text-align:center}
+.nt{width:100%;border-collapse:collapse;font-size:14.5px}.nt td{padding:7px 4px;border-bottom:1px solid var(--line)}.nt td.nv{text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.nt tr.hi td{color:var(--acc);font-weight:700}.nt tr.base td{color:var(--sub)}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.numgrid figure{margin:0}
+h3.sub{font-size:18px;margin:34px 0 4px}p.subl{margin:0 0 6px;color:var(--sub);font-size:14.5px}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">부트캠프 팀 해커톤 · DACON 난임 시술 기록 25만 건 · 두줄코딩조 · 최종 리더보드 1위</a></div></header>
+<div class="wrap hero">
+<p class="kick">부트캠프 팀 해커톤 · DACON 난임 시술 기록 25만 건 · 두줄코딩조 · 최종 리더보드 1위</p>
+<h1>난임 시술의 임신 성공 확률 예측 (DACON 해커톤)</h1>
+<p class="q">난임 시술 기록 25만 6천 건으로 <b>임신 성공 확률</b>을 예측하는 모델을 만들고, 피처를 늘리고 모델을 섞는 것이 실제로 얼마나 도움이 되는지 같은 교차검증 조건에서 비교했습니다.</p>
+<div class="nums"><div><b>0.7409</b><span>최종 앙상블 OOF AUC (7겹)</span></div><div><b>+0.0005</b><span>파생변수 67개를 더해 오른 AUC (겹 간 표준편차 0.0016보다 작음)</span></div><div><b>+0.0001</b><span>단일 최고 모델 대비 앙상블 이득</span></div><div><b>1위</b><span>팀 최종 리더보드</span></div></div>
+<div class="btns"></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>난임 병원의 시술 기록으로 "이번 시술이 임신으로 이어질 확률"을 맞히는 대회에 4명이 팀으로 나가 최종 1위를 했습니다. 기록에는 나이, 과거 시술 횟수, 만든 배아 수, 이식한 배아 수 같은 정보가 들어 있습니다. 변수를 67개 더 만들고 모델 세 개를 섞었지만, 점수는 소수점 넷째 자리에서만 움직였습니다. 그리고 예측에 가장 크게 쓰인 변수는 "배아를 몇 개 이식했나"처럼 시술이 진행된 뒤에야 알 수 있는 정보였습니다. 그래서 이 모델은 시술 전에 상담용으로 쓰기는 어렵다는 점을 한계로 남겼습니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 난임 시술 기록으로 이번 시술의 <b>임신 성공 확률</b>을 순위로 잘 매길 수 있는가? (평가: ROC-AUC)</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">누가 쓰나 (가정)</h3><p>난임 클리닉 상담. 다만 예측에 많이 쓰인 변수가 시술 중에 정해지는 값이라, 쓰는 시점을 "시술 전"과 "배아 이식 직후"로 나눠 생각해야 합니다.</p></div>
+<div class="card"><h3 style="margin-top:0">팀과 역할</h3><p>두줄코딩조 4인 (엄태은 · 이채민 · 안주형 · 서민서). 모델링·튜닝·앙상블은 이채민 님이 주도했고, 저는 팀 브리핑과 특이사항 공유 등 팀 소통을 맡았습니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>데이터</td><td>DACON 제공 난임 시술 기록 · train 256,351건 × 69열, test 90,067건</td></tr><tr><td>목표 변수</td><td>임신 성공 여부: 성공 25.8% · 실패 74.2%</td></tr><tr><td>주요 변수</td><td>시술 당시 나이, 시술 유형, 과거 시술·임신 횟수, 난자·배아 수(생성·저장·이식), 이식 경과일, 난자·정자 출처</td></tr><tr><td>전처리</td><td>ID 제외, 상수 열 1개 제거, 범주형 결측은 "Missing", 숫자형 결측은 트리 모델에 맡김</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>예측 시점이 섞여 있습니다.</b> 이식한 배아 수·이식 경과일처럼 시술이 진행돼야 생기는 값이 가장 중요한 변수였습니다. 시술 전 상담용 모델이라면 이 변수들을 빼고 다시 평가해야 합니다.</li><li>대회 데이터라 수집 병원·국가·기간 같은 맥락을 알 수 없어, 다른 병원에 그대로 쓸 수 있는지는 판단할 수 없습니다.</li><li>피처 세트 5개 중 최고를 고른 교차검증 점수는 "선택에 쓴 점수"라 완전히 독립적인 성능 추정이 아닙니다(노트북에도 명시).</li></ul>
+<dl class="terms"><dt>OOF AUC</dt><dd>데이터를 여러 겹으로 나눠, 각 행을 그 행을 학습에 쓰지 않은 모델로 예측한 뒤 계산한 AUC. 처음 보는 데이터에서의 성능에 가깝습니다.</dd><dt>리키지</dt><dd>검증·시험 데이터의 정보가 학습 과정에 새어 들어가 점수가 부풀려지는 것.</dd><dt>SHAP</dt><dd>각 변수가 예측 확률을 얼마나, 어느 방향으로 움직였는지 보여 주는 값.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">피처를 무조건 다 넣지 않고, 같은 5겹 교차검증에서 피처 세트 A~E를 비교한 뒤 최고 세트로만 모델 세 개를 튜닝했습니다.</p>
+<ol class="flow"><li><b>최소 전처리</b><span>결측을 지우지 않고 범주로 살림</span></li><li><b>파생변수 67개</b><span>배아 생성·저장 비율, 과거 실패 횟수, 나이×동결×이식일</span></li><li><b>피처 세트 비교</b><span>A 원본 66개 ~ E 133개, CatBoost 5겹</span></li><li><b>리키지 방지</b><span>범주 인코딩을 각 겹의 학습 데이터에서만 fit</span></li><li><b>3모델 튜닝</b><span>LightGBM · XGBoost · CatBoost, Optuna 3겹</span></li><li><b>최종</b><span>7겹 OOF + 가중 평균 0.30/0.10/0.60</span></li></ol>
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>파생변수를 더하면 AUC가 오르나?</td><td>원본 대비 상승</td><td>A 0.7395 → E 0.7399 (+0.0005)</td><td><span class="v hold">확인</span></td></tr><tr><td>그 차이가 겹 간 흔들림보다 큰가?</td><td>차이 > 겹 표준편차</td><td>0.0005 < 0.0016</td><td><span class="v no">기각</span></td></tr><tr><td>세 모델을 섞으면 단일 모델보다 낫나?</td><td>앙상블 > 최고 단일</td><td>0.7409 vs 0.7408 (+0.0001)</td><td><span class="v hold">보류</span></td></tr><tr><td>예측 확률이 실제 성공률과 평균적으로 맞나?</td><td>평균 예측 ≈ 25.8%</td><td>시험 예측 평균 0.258</td><td><span class="v hold">확인</span></td></tr></tbody></table></div>
+<h3 class="sub">원본 그래프</h3><p class="subl">노트북·발표자료에서 나온 그래프를 그대로 실었습니다. 누르면 원본 크기로 열려요.</p><figure class="img"><a href="shap.png" target="_blank" rel="noopener"><img src="shap.png" alt="노트북 출력 · 최종 CatBoost의 SHAP 요약(표본 3,000건). 이식된 배아 수, 동결 여부×이식 경과일, 배아 이식 경과일, 배아 이식 여부가 맨 위입니다. 모두 시술이 진행돼야 정해지는 값이에요. 회색은 범주형 변수입니다." loading="lazy"></a><figcaption>노트북 출력 · 최종 CatBoost의 SHAP 요약(표본 3,000건). 이식된 배아 수, 동결 여부×이식 경과일, 배아 이식 경과일, 배아 이식 여부가 맨 위입니다. 모두 시술이 진행돼야 정해지는 값이에요. 회색은 범주형 변수입니다.</figcaption></figure><figure class="img"><a href="slide08.jpg" target="_blank" rel="noopener"><img src="slide08.jpg" alt="발표 슬라이드 8 · 피처 세트별 OOF AUC. 세로축이 0.735~0.742로 좁아 차이가 커 보이지만, 실제 차이는 0.0005입니다." loading="lazy"></a><figcaption>발표 슬라이드 8 · 피처 세트별 OOF AUC. 세로축이 0.735~0.742로 좁아 차이가 커 보이지만, 실제 차이는 0.0005입니다.</figcaption></figure><figure class="img"><a href="slide09.jpg" target="_blank" rel="noopener"><img src="slide09.jpg" alt="발표 슬라이드 9 · v1 → v2에서 바꾼 리키지 방지 설계." loading="lazy"></a><figcaption>발표 슬라이드 9 · v1 → v2에서 바꾼 리키지 방지 설계.</figcaption></figure><figure class="img"><a href="slide14.jpg" target="_blank" rel="noopener"><img src="slide14.jpg" alt="발표 슬라이드 14 · 앙상블 방식별 성능. 노트북 출력 기준 고정 가중 0.7409, 단일 CatBoost 0.7408, 동일 가중 0.7408입니다." loading="lazy"></a><figcaption>발표 슬라이드 14 · 앙상블 방식별 성능. 노트북 출력 기준 고정 가중 0.7409, 단일 CatBoost 0.7408, 동일 가중 0.7408입니다.</figcaption></figure><h3 class="sub">숫자로 보기</h3><p class="subl">위 그래프와 결과 기록에 있는 숫자를 표로 옮겼습니다. 빨간 줄이 이 페이지에서 말하는 핵심 숫자예요.</p><div class="numgrid"><figure class="chart"><figcaption>피처 세트별 5겹 OOF AUC · 노트북 출력</figcaption><table class="nt"><tbody><tr class="base"><td>A 원본 (66개)</td><td class="nv">0.7395</td></tr><tr class=""><td>B + 수치 파생 (113개)</td><td class="nv">0.7397</td></tr><tr class=""><td>C + 상호작용 (74개)</td><td class="nv">0.7394</td></tr><tr class=""><td>D 기존 전체 파생 (121개)</td><td class="nv">0.7398</td></tr><tr class="hi"><td>E v2 전체 (133개)</td><td class="nv">0.7399</td></tr></tbody></table><p class="cnote">겹 간 표준편차는 0.0016~0.0017. 다섯 세트의 차이가 모두 이 흔들림 안에 있습니다.</p></figure><figure class="chart"><figcaption>7겹 최종 OOF AUC · 노트북 출력</figcaption><table class="nt"><tbody><tr class=""><td>CatBoost</td><td class="nv">0.7408</td></tr><tr class=""><td>LightGBM</td><td class="nv">0.7403</td></tr><tr class=""><td>XGBoost</td><td class="nv">0.7402</td></tr><tr class="base"><td>동일 가중 평균</td><td class="nv">0.7408</td></tr><tr class="hi"><td>고정 가중 0.30/0.10/0.60 (제출)</td><td class="nv">0.7409</td></tr><tr class="base"><td>로지스틱 스태킹</td><td class="nv">0.7408</td></tr></tbody></table></figure></div><div class="tw"><table class=""><thead><tr><th>겹</th><th>CatBoost</th><th>LightGBM</th><th>XGBoost</th></tr></thead><tbody><tr><td>1</td><td>0.7433</td><td>0.7422</td><td>0.7421</td></tr><tr><td>2</td><td>0.7352</td><td>0.7349</td><td>0.7348</td></tr><tr><td>3</td><td>0.7425</td><td>0.7414</td><td>0.7416</td></tr><tr><td>4</td><td>0.7439</td><td>0.7436</td><td>0.7436</td></tr><tr><td>5</td><td>0.7387</td><td>0.7384</td><td>0.7386</td></tr><tr><td>6</td><td>0.7387</td><td>0.7384</td><td>0.7381</td></tr><tr><td>7</td><td>0.7423</td><td>0.7421</td><td>0.7423</td></tr></tbody></table></div>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>순위 매기기 자체는 안정적 (7겹 모두 0.735~0.744)</li><li>평균 확률이 실제 성공률(25.8%)과 일치</li><li>겹마다 인코딩을 따로 해 점수 부풀림을 막은 설계</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>시술 전 예측</b> (가장 중요한 변수가 시술 중 정보)</li><li>파생변수·앙상블로 의미 있는 개선 (모두 흔들림 안)</li><li>"성공 확률이 높다"고 말할 수 있는 환자: 시험 예측의 최댓값이 0.76</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">대회 점수가 1위여도, 상담실에서 쓰려면 다른 질문부터 답해야 합니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>언제 예측하나</h4><p>시술 전 상담이면 나이·과거 이력만으로, 배아 이식 직후라면 이식 정보까지 넣은 모델로 나눠 만들어야 합니다. 시점을 섞으면 상담 때는 없는 정보로 점수를 낸 셈이 됩니다.</p></div><div class="card"><span class="lab">설명</span><h4>확률을 어떻게 전하나</h4><p>평균 예측은 실제 성공률과 맞았지만 개인 확률이 0.76을 넘지 않습니다. "성공/실패"가 아니라 "비슷한 조건의 성공 비율" 범위로 전하는 게 정직합니다.</p></div><div class="card"><span class="lab">규제·책임</span><h4>의료기기 해당 여부</h4><p>시술 결정에 쓰이는 예측이라면 의료기기 소프트웨어로 분류될 수 있습니다. 결정은 의료진이 하고 모델은 참고 정보로 남는 구조가 필요합니다.</p></div><div class="card"><span class="lab">데이터</span><h4>다른 병원</h4><p>병원마다 시술 프로토콜이 달라, 다른 병원 데이터로 다시 검증하기 전에는 이 점수를 일반화할 수 없습니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>이식 관련 변수를 뺀 "시술 전" 모델을 따로 평가</li><li>나이대별 보정 곡선으로 확률이 맞는지 확인</li><li>전체 스태킹까지 중첩 교차검증으로 재평가 (노트북의 다음 단계)</li></ol>
+<h3>참고</h3><ul class="refs"><li>팀 제출 노트북(두줄코딩조_제출파일.ipynb)과 발표 자료(난임_임신성공예측_해커톤_발표_v2): 팀 자료라 그래프와 숫자만 옮겼습니다.</li><li>DACON 해커톤 데이터: 대회 규정상 공개하지 않습니다.</li></ul>
+</div></section>
+
+<footer><div class="wrap">오즈코딩스쿨 AI 헬스케어 7기 2차 미니프로젝트 · 두줄코딩조 (엄태은 · 이채민 · 안주형 · 서민서), 2026-09-04 발표. 숫자는 제출 노트북 출력 기준입니다.<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>
