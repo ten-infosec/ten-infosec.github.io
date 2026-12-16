@@ -1,0 +1,58 @@
+{
+ "data": "PhysioNet/CinC Challenge 2019",
+ "patients": 40336,
+ "hours": 1552210,
+ "internal_A": {
+  "F0": {
+   "auroc": 0.8002,
+   "auroc_std": 0.0061,
+   "auprc": 0.1047
+  },
+  "F1": {
+   "auroc": 0.8051,
+   "auroc_std": 0.0034,
+   "auprc": 0.1005
+  },
+  "F2": {
+   "auroc": 0.8151,
+   "auroc_std": 0.0048,
+   "auprc": 0.1042
+  }
+ },
+ "H1_F1_minus_F0": [
+  0.0014,
+  0.0042,
+  0.0089
+ ],
+ "H2_F2_minus_F1": [
+  0.0053,
+  0.0091,
+  0.0158
+ ],
+ "best_set": "F2",
+ "external_B": {
+  "auroc_A_val": 0.8182,
+  "auroc_B": 0.7366,
+  "auroc_B_std": 0.0099,
+  "auprc_B": 0.0547,
+  "utility_A_val": 0.4141,
+  "utility_B": 0.2103
+ },
+ "H3_drop": 0.0817,
+ "patient_level_B": {
+  "septic": 1142,
+  "caught_in_window": 617,
+  "median_lead_h": 12.0,
+  "false_alarm_patients_pct": 27.2
+ },
+ "top_features": [
+  "ICULOS",
+  "HospAdmTime",
+  "Age",
+  "Temp_6hmax",
+  "Platelets",
+  "FiO2_since",
+  "Creatinine",
+  "Lactate_since"
+ ]
+}

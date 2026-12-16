@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>패혈증 6시간 전 조기 예측 · 엄태은 프로젝트</title>
+<meta name="description" content="지금까지 들어온 활력징후와 검사 수치만 보고, 몇 시간 안에 패혈증이 될 환자에게 매시간 경보를 낼 수 있을까? 그리고 다른 병원에서도 통할까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:auto;max-width:100%;max-height:640px;margin:0 auto;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px auto 0;max-width:720px;text-align:center}
+.nt{width:100%;border-collapse:collapse;font-size:14.5px}.nt td{padding:7px 4px;border-bottom:1px solid var(--line)}.nt td.nv{text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.nt tr.hi td{color:var(--acc);font-weight:700}.nt tr.base td{color:var(--sub)}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.numgrid figure{margin:0}
+h3.sub{font-size:18px;margin:34px 0 4px}p.subl{margin:0 0 6px;color:var(--sub);font-size:14.5px}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">중환자실 시계열 · PhysioNet 2019 · 환자 40,336명 · 155만 시간 기록</a></div></header>
+<div class="wrap hero">
+<p class="kick">중환자실 시계열 · PhysioNet 2019 · 환자 40,336명 · 155만 시간 기록</p>
+<h1>패혈증 6시간 전 조기 예측</h1>
+<p class="q">지금까지 들어온 활력징후·검사 수치만 보고 <b>몇 시간 안에 패혈증이 될 환자</b>에게 매시간 경보를 낼 수 있을까? 그리고 <b>처음 보는 병원에서도 통할까?</b></p>
+<div class="nums"><div><b>0.82</b><span>같은 병원(A) AUROC</span></div><div><b>0.74</b><span>처음 보는 병원(B) AUROC</span></div><div><b>−0.08</b><span>병원이 바뀌며 떨어진 폭</span></div><div><b>54%</b><span>병원 B 패혈증 환자 중 제때 경보를 받은 비율</span></div><div><b>27%</b><span>패혈증이 아닌데 경보를 한 번 이상 받은 환자</span></div></div>
+<div class="btns"><a class="dark" href="sepsis_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>패혈증은 몸 전체에 염증이 퍼지는 응급 상황이라 몇 시간 일찍 알아채는 것이 생존을 가릅니다. 중환자실 환자의 매시간 기록으로 "6시간 안에 패혈증이 될지"를 예측해 봤습니다. 병원 A로만 학습한 모델을 병원 B에 그대로 썼더니 점수가 0.82에서 0.74로 떨어졌습니다. 그래도 병원 B 패혈증 환자의 절반 이상(54%)은 제때 경보를 받았습니다. 대신 패혈증이 아닌 환자 4명 중 1명도 경보를 받아서, 병동에서는 "경보 피로"가 생길 수 있습니다.</p><p>가장 흥미로운 단서는 수치 자체가 아니라 <b>"언제 검사했나"</b>였습니다. 젖산이나 산소 농도를 마지막으로 잰 뒤 몇 시간이 지났는지가 상위 특징에 올랐습니다. 의료진이 이상하다고 느낄 때 검사를 더 자주 하기 때문으로 보이지만, 병원마다 검사 습관이 다르면 깨지는 단서이기도 합니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 중환자실·병동에서 <b>패혈증으로 악화될 환자를 6시간 먼저</b> 알려 줘서 혈액배양·항생제·수액을 빨리 시작하게 돕는다.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">누가 쓰나</h3><p>병동·중환자실 간호사와 신속대응팀. 모델이 진단하는 게 아니라 <b>"지금 다시 봐야 할 환자"</b> 목록을 매시간 올려 줍니다. 이 모델이 <a href="https://claude.ai/artifact/Eqdc2tJPj7yiehXDqiV23E" target="_blank" rel="noopener">Veille</a> 화면의 리플레이에 들어가 있습니다.</p></div>
+<div class="card"><h3 style="margin-top:0">왜 다른 병원을 따로 보나</h3><p>망막 프로젝트에서 다른 병원 사진으로 점수가 0.10 떨어졌습니다. 같은 일이 시계열 데이터에서도 생기는지, 병원 A로만 학습하고 병원 B 환자 2만 명에게 그대로 써 봤습니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>PhysioNet/Computing in Cardiology Challenge 2019 (Reyna et al., Crit Care Med 2020), ODbL</td></tr><tr><td>규모</td><td>중환자실 환자 40,336명 · 1,552,210시간 기록 · 병원 A 20,336명 / 병원 B 20,000명</td></tr><tr><td>정답(레이블)</td><td>SepsisLabel: 패혈증 발생 <b>6시간 전부터</b> 1 → 양성 시간 1.8%, 패혈증 환자 7.3%</td></tr><tr><td>입력</td><td>활력징후 8개(심박·체온·혈압·호흡·산소포화도 등), 검사 수치 26개, 나이·성별·입원 후 시간</td></tr><tr><td>나누기</td><td><b>환자 단위</b> 분할 · 시드 3개. 경보 기준값은 학습 환자 15%에서만 정해 시험 환자에게 그대로 적용</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>검사 수치의 95%가 비어 있습니다.</b> 잴 때만 값이 생기기 때문에, "값이 없다"는 것 자체가 정보가 됩니다(아래 측정 패턴).</li><li>정답이 <b>발생 6시간 전부터 1</b>로 미리 당겨져 있어, 한 시간 단위 AUROC는 "그 시간에 경보가 맞았나"를 봅니다. 환자 한 명 단위 성적은 따로 계산했습니다.</li><li>미국 병원 두 곳의 기록입니다. 한국 병원의 검사 주기·EMR 기록 방식과 다를 수 있습니다.</li><li>가장 중요한 특징이 <b>입실 후 시간(ICULOS, 17%)</b>이었습니다. 생리 신호가 아니라 시간에 기대는 부분이 커서, 병원 B 하락의 원인 후보입니다.</li></ul>
+
+<dl class="terms"><dt>AUROC</dt><dd>패혈증이 될 시간 1개와 아닌 시간 1개를 뽑았을 때, 모델이 앞의 것에 더 높은 점수를 줄 확률.</dd><dt>정규화 유틸리티</dt><dd>대회 공식 점수. 일찍 맞히면 가점, 늦거나 헛경보면 감점. 1이 완벽, 0은 아무 경보도 안 낸 것과 같음.</dd><dt>측정 패턴</dt><dd>지금까지 몇 번 쟀나, 마지막으로 잰 뒤 몇 시간 지났나.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">미래 값을 쓰지 않도록 "그 시간까지의 값"으로만 특징을 만들고, 특징을 세 단계로 늘려 가며 같은 조건에서 비교했습니다.</p>
+<ol class="flow"><li><b>F0 마지막 값</b><span>마지막 측정값 이어 쓰기 + 나이·성별·입원 후 시간 (40개)</span></li><li><b>F1 + 6시간 변화</b><span>활력징후 최근 6시간 평균·최소·최대·표준편차·변화량 (106개)</span></li><li><b>F2 + 측정 패턴</b><span>측정 횟수, 마지막 측정 후 지난 시간 (158개)</span></li><li><b>LightGBM</b><span>환자 단위 분할, 시드 3개</span></li><li><b>병원 B 외부 평가</b><span>A로만 학습 → B 환자 20,000명</span></li><li><b>환자 단위 환산</b><span>발생 12시간 전~3시간 후 사이 경보를 받았나</span></li></ol>
+
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>H1. 최근 6시간 변화를 넣으면 나아지나?</td><td>+0.01 이상, 3시드 모두</td><td>+0.001 / +0.004 / +0.009</td><td><span class="v hold">보류</span></td></tr><tr><td>H2. 측정 패턴이 단서가 되나?</td><td>+0.005 이상, 3시드 모두</td><td>+0.005 / +0.009 / +0.016</td><td><span class="v ok">지지</span></td></tr><tr><td>H3. 다른 병원에서 떨어지나?</td><td>−0.03 이상 하락</td><td>0.818 → 0.737 (−0.082)</td><td><span class="v ok">지지</span></td></tr></tbody></table></div>
+<h3 class="sub">분석 그래프</h3><figure class="img"><a href="fig_sepsis.png" target="_blank" rel="noopener"><img src="fig_sepsis.png" alt="왼쪽: 병원 A 내부 검증 AUROC(시드 3개). 측정 패턴을 넣은 F2가 가장 높습니다. 오른쪽: 같은 F2 모델을 처음 보는 병원 B에 그대로 썼을 때. 0.818에서 0.737로 떨어졌습니다." loading="lazy"></a><figcaption>왼쪽: 병원 A 내부 검증 AUROC(시드 3개). 측정 패턴을 넣은 F2가 가장 높습니다. 오른쪽: 같은 F2 모델을 처음 보는 병원 B에 그대로 썼을 때. 0.818에서 0.737로 떨어졌습니다.</figcaption></figure><h3 class="sub">핵심 수치</h3><div class="numgrid"><figure class="chart"><figcaption>병원 A 내부 검증 AUROC (시드 3개 평균)</figcaption><table class="nt"><tbody><tr class="base"><td>F0 마지막 값 (40개)</td><td class="nv">0.800</td></tr><tr class=""><td>F1 + 6시간 변화 (106개)</td><td class="nv">0.805</td></tr><tr class="hi"><td>F2 + 측정 패턴 (158개)</td><td class="nv">0.815</td></tr></tbody></table><p class="cnote">표준편차 0.006 / 0.003 / 0.005. AUPRC는 세 단계 모두 0.10 안팎(양성 비율 1.8%의 약 6배).</p></figure><figure class="chart"><figcaption>같은 병원 vs 처음 보는 병원 (F2)</figcaption><table class="nt"><tbody><tr class="base"><td>병원 A 검증 AUROC</td><td class="nv">0.818</td></tr><tr class="hi"><td>병원 B 외부 AUROC</td><td class="nv">0.737</td></tr><tr class="base"><td>병원 A 검증 유틸리티</td><td class="nv">0.414</td></tr><tr class="hi"><td>병원 B 외부 유틸리티</td><td class="nv">0.210</td></tr></tbody></table><p class="cnote">AUROC는 0.08 떨어졌지만 대회 점수(유틸리티)는 절반으로 줄었습니다. 순위는 어느 정도 유지돼도 "언제 울리나"가 병원 B에서 크게 어긋났다는 뜻입니다.</p></figure></div><div class="tw"><table class=""><thead><tr><th>병원 B 환자 단위 결과</th><th>값</th></tr></thead><tbody><tr><td>패혈증 환자</td><td>1,142명</td></tr><tr><td>발생 12시간 전~3시간 후 사이 경보</td><td>617명 (54%)</td></tr><tr><td>그 창 안 첫 경보 시점 (중앙값)</td><td>발생 12시간 전</td></tr><tr><td>패혈증이 아닌데 한 번 이상 경보</td><td>27.2%</td></tr></tbody></table></div><div class="tw"><table class=""><thead><tr><th>중요도 순위</th><th>특징</th><th>뜻</th></tr></thead><tbody><tr><td>1</td><td>ICULOS</td><td>중환자실 입실 후 시간</td></tr><tr><td>2</td><td>HospAdmTime</td><td>병원 입원부터 중환자실까지 걸린 시간</td></tr><tr><td>3</td><td>Age</td><td>나이</td></tr><tr><td>4</td><td>Temp_6hmax</td><td>최근 6시간 최고 체온</td></tr><tr><td>5</td><td>Platelets</td><td>혈소판</td></tr><tr><td>6</td><td>FiO2_since</td><td>흡입 산소 농도를 마지막으로 잰 뒤 지난 시간</td></tr><tr><td>7</td><td>Creatinine</td><td>크레아티닌(신장 기능)</td></tr><tr><td>8</td><td>Lactate_since</td><td>젖산을 마지막으로 잰 뒤 지난 시간</td></tr></tbody></table></div>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>같은 병원 안에서 순위 매기기 (AUROC 0.82)</li><li>측정 패턴을 넣었을 때 3시드 모두 향상</li><li>병원 B에서도 패혈증 환자 절반 이상에게 제때 경보</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>다른 병원</b>: AUROC −0.08, 대회 점수는 절반</li><li><b>헛경보</b>: 패혈증이 아닌 환자 27%가 경보를 받음 → 경보 피로</li><li>입실 후 시간처럼 생리 신호가 아닌 단서에 기대는 부분</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">경보 모델은 맞히는 것만큼 "얼마나 자주 울리나"가 중요합니다. 실제 병동에 넣으려면 아래를 먼저 풀어야 합니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>경보 피로</h4><p>27%의 헛경보는 병동 하나에 하루 몇 건씩 울린다는 뜻입니다. "연속 2시간 이상 기준 초과일 때만 울리기" 같은 규칙과 함께, Veille처럼 <b>왜 울렸는지(어떤 수치가 변했는지)</b>를 같이 보여 줘야 간호사가 무시하지 않습니다.</p></div><div class="card"><span class="lab">데이터</span><h4>병원마다 다른 검사 습관</h4><p>측정 패턴이 강한 단서였던 만큼, 검사를 자주 하는 병원과 드물게 하는 병원에서 같은 점수가 다른 뜻이 됩니다. 새 병원에 넣기 전에 그 병원 데이터로 다시 맞추는 과정이 필요합니다.</p></div><div class="card"><span class="lab">인허가</span><h4>진료 결정을 돕는 소프트웨어</h4><p>패혈증 경보는 치료 시작을 앞당기는 데 쓰이므로 의료기기 소프트웨어로 분류될 가능성이 큽니다. Epic Sepsis Model이 외부 검증에서 성능이 크게 떨어졌던 사례처럼, 외부 병원 검증이 허가와 신뢰의 출발점입니다.</p></div><div class="card"><span class="lab">책임</span><h4>경보가 안 울린 환자</h4><p>패혈증 환자의 46%는 창 안에서 경보를 받지 못했습니다. 모델이 조용하다고 안심하면 안 되고, 기존 조기경보점수(NEWS·qSOFA)와 함께 쓰는 보조 도구로 두어야 합니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>ICULOS·HospAdmTime을 빼고 다시 학습해 병원 B 하락이 줄어드는지 확인 (원인 가르기)</li><li>병원 A+B를 함께 학습하고 남겨 둔 B 환자로 평가 (망막에서 효과가 컸던 방법)</li><li>"연속 2시간 이상 기준 초과일 때만 경보" 규칙으로 헛경보와 놓친 환자의 균형 다시 보기</li><li>일찍 맞힌 경보와 계속 울리던 경보를 나눠 첫 경보 시점 다시 계산</li></ol>
+<h3>참고</h3><ul class="refs"><li>Reyna MA et al. "Early Prediction of Sepsis From Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019." Critical Care Medicine 2020.</li><li>Wong A et al. "External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients." JAMA Internal Medicine 2021.</li><li>대회 공식 채점 코드: physionetchallenges/evaluation-2019 (evaluate_sepsis_score.py)</li></ul>
+</div></section>
+
+<footer><div class="wrap">데이터: PhysioNet/CinC Challenge 2019 (ODbL).<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>

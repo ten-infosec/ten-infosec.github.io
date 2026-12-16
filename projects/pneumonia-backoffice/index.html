@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>흉부 X-ray 폐렴 판독 백오피스 · 엄태은 프로젝트</title>
+<meta name="description" content="폐렴 분류 모델을 병원 의료진이 실제로 쓰는 관리 화면에 붙이면, 무엇을 더 만들어야 할까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:auto;max-width:100%;max-height:640px;margin:0 auto;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px auto 0;max-width:720px;text-align:center}
+.nt{width:100%;border-collapse:collapse;font-size:14.5px}.nt td{padding:7px 4px;border-bottom:1px solid var(--line)}.nt td.nv{text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.nt tr.hi td{color:var(--acc);font-weight:700}.nt tr.base td{color:var(--sub)}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.numgrid figure{margin:0}
+h3.sub{font-size:18px;margin:34px 0 4px}p.subl{margin:0 0 6px;color:var(--sub);font-size:14.5px}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">부트캠프 팀 웹 PBL · 팀장 · FastAPI · MySQL · Docker · ResNet18 · 4명 · PR 56개</a></div></header>
+<div class="wrap hero">
+<p class="kick">부트캠프 팀 웹 PBL · 팀장 · FastAPI · MySQL · Docker · ResNet18 · 4명 · PR 56개</p>
+<h1>흉부 X-ray 폐렴 판독 백오피스</h1>
+<p class="q">폐렴 분류 모델을 <b>의료진용 관리 화면</b>에 붙였습니다. 환자·진료기록 관리, X-ray 업로드, AI 예측과 Grad-CAM 히트맵까지 하나의 웹 서비스로 만들고, 사용자가 몰릴 때 생기는 문제를 설계로 풀었습니다.</p>
+<div class="nums"><div><b>4명</b><span>팀 (팀장)</span></div><div><b>56개</b><span>팀 PR (#1~#56)</span></div><div><b>84 / 139</b><span>전체 커밋 중 제 커밋</span></div><div><b>0.14초</b><span>CPU 예측 응답 (첫 요청 0.69초, 목표 3초)</span></div><div><b>20 / 20</b><span>화면 API 호출 수정 없이 동작</span></div></div>
+<div class="btns"></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>AI 모델은 노트북 안에서 정확도가 높아도, 병원에서 쓰려면 로그인·권한·환자 기록·이미지 저장 같은 "주변 기능"이 다 있어야 합니다. 4명이 9일 동안 의료진이 환자를 등록하고 X-ray를 올리면 폐렴 여부와 근거 히트맵이 나오는 관리 화면을 만들었습니다. 저는 팀장으로 모델 서빙, 공통 기반 코드, 도커, Git 관리와 코드 리뷰를 맡았습니다.</p><p>가장 크게 배운 건 "동시에 여러 명이 누르면 어떻게 되나"였습니다. 같은 버튼을 두 번 누르면 같은 예측이 두 번 돌고, 예측이 몰리면 로그인까지 느려졌습니다. 그래서 같은 결과는 재사용하고, 무거운 AI 계산은 웹 서버와 분리된 워커로 넘기는 구조를 설계했습니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 영상의학과 판독 전, 의료진이 <b>폐렴이 의심되는 X-ray를 먼저 확인</b>할 수 있게 AI 예측과 근거 위치를 진료기록 옆에 보여 준다.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">누가 쓰나</h3><p>병원 의료진(스태프 권한). 가입하면 "대기자"로 시작하고, 관리자가 승인해야 환자 정보를 볼 수 있습니다. 개발팀 계정은 환자를 등록할 수 없습니다(403).</p></div>
+<div class="card"><h3 style="margin-top:0">팀과 역할</h3><p>엄태은(팀장): AI 모델 서빙(worker), 공통 기반 코드, 도커, Git 관리·리뷰 · 장성은: DB 모델·마이그레이션, 회원·환자 API, 예측 API · 김민준: 마이페이지 명세, 예측 결과 목록 API · 여현지: 관리자 회원 관리, 환자 목록·상세·수정</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>서비스 구성</td><td>FastAPI(Pydantic v2, SQLAlchemy 2.0 async, Alembic) · MySQL 8.0 · PyTorch ResNet18 + Grad-CAM · Docker Compose · uv</td></tr><tr><td>DB 테이블</td><td>users · patients · medical_records · xray_images · ai_analysis_results (ERD 5개 모델)</td></tr><tr><td>인증</td><td>JWT 액세스 토큰 30분 + HttpOnly 리프레시 토큰 7일, argon2 비밀번호 해싱</td></tr><tr><td>AI 모델</td><td>폐렴 분류 ResNet18(final_resnet18.pth). 서버 시작 시 한 번만 메모리에 올리고 학습 때와 같은 전처리 적용</td></tr><tr><td>요구사항</td><td>예측 응답 3초 이내, 모델 Recall 0.90 이상, 요구사항 ID(REQ-USER-001 등)를 API 명세마다 연결</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>환자 X-ray는 저장소에 올리지 않았습니다.</b> media 폴더와 .env(DB 비밀번호, SECRET_KEY)는 .gitignore로 막고, 화면 캡처는 테스트 계정·공개 샘플 X-ray만 썼습니다.</li><li>모델은 공개 소아 흉부 X-ray로 학습했습니다. 성인 X-ray나 다른 병원 장비 사진에서는 성능을 확인하지 않았습니다.</li><li>예측이 웹 서버 안에서 돌아서, 요청이 몰리면 다른 API까지 느려지는 구조입니다. 워커 분리는 설계까지 진행했습니다.</li></ul>
+
+<dl class="terms"><dt>Grad-CAM</dt><dd>모델이 "폐렴"이라고 판단할 때 사진의 어느 부분을 많이 봤는지 색으로 표시한 지도.</dd><dt>3계층 구조</dt><dd>라우터(요청·응답) → 서비스(업무 규칙) → 저장소(DB 읽기·쓰기)로 역할을 나눈 코드 구조.</dd><dt>Check-then-Act 경쟁 상태</dt><dd>"결과가 있나 확인 → 없으면 계산 → 저장"이 한 덩어리가 아니라, 동시에 두 요청이 들어오면 둘 다 계산해 버리는 문제.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">9일 동안 웹 서비스를 만드는 과정을 단계로 나누고, 명세를 먼저 확정한 뒤 기능별로 동시에 개발했습니다.</p>
+<ol class="flow"><li><b>팀 규칙 · 브랜치 전략</b><span>코어 타임, 1인 1PR 이상, Git Flow 간소화 (feature → develop → main)</span></li><li><b>API 명세</b><span>프론트 템플릿이 실제로 부르는 주소·필드에 맞춰 작성</span></li><li><b>공통 기반 먼저</b><span>설정·DB 세션·인증 의존성·예외 처리·파일 저장을 먼저 병합</span></li><li><b>기능 병렬 개발</b><span>User → 환자·진료기록 → AI 예측 (PR #1~#56)</span></li><li><b>도커</b><span>Dockerfile + Compose, MySQL healthcheck 후 FastAPI 시작</span></li><li><b>QA · 아키텍처</b><span>화면 20개 호출 직접 확인, Redis 워커 분리 설계</span></li></ol>
+
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>같은 기록·같은 모델 결과는 다시 계산하지 않는다</td><td>DB에 결과가 있으면 바로 200</td><td>재사용 → 중복 계산·중복 행 방지</td><td><span class="v ok">채택</span></td></tr><tr><td>3계층 구조로 역할을 나눈다</td><td>라우터·서비스·저장소 분리</td><td>권한 확인은 의존성(CurrentStaff 등)으로 통일</td><td><span class="v ok">채택</span></td></tr><tr><td>예측 응답 3초 이내</td><td>로컬 CPU 측정</td><td>첫 예측 0.69초 · 이후 0.14초</td><td><span class="v ok">채택</span></td></tr><tr><td>명세를 먼저 확정하면 연결 수정이 줄어든다</td><td>화면 연결 때 수정 0건</td><td>20개 호출 모두 수정 없이 동작</td><td><span class="v ok">채택</span></td></tr><tr><td>AI 추론을 별도 워커로 분리 (Redis 작업 큐)</td><td>구현·부하 테스트</td><td>설계까지 완료, 구현은 다음 단계</td><td><span class="v hold">보류</span></td></tr></tbody></table></div>
+<h3 class="sub">분석 그래프</h3><figure class="img"><a href="bo_predict.png" target="_blank" rel="noopener"><img src="bo_predict.png" alt="진료기록 상세와 AI 예측 결과. X-ray를 올린 기록에서 &quot;AI 예측 결과보기&quot;를 누르면 폐렴 여부, 확신도(Confidence), 사용한 모델 버전이 표로 쌓입니다. 같은 기록·같은 모델이면 저장된 결과를 다시 보여 줍니다." loading="lazy"></a><figcaption>진료기록 상세와 AI 예측 결과. X-ray를 올린 기록에서 "AI 예측 결과보기"를 누르면 폐렴 여부, 확신도(Confidence), 사용한 모델 버전이 표로 쌓입니다. 같은 기록·같은 모델이면 저장된 결과를 다시 보여 줍니다.</figcaption></figure><figure class="img"><a href="bo_architecture.png" target="_blank" rel="noopener"><img src="bo_architecture.png" alt="Redis 기반 워커 분리 설계(9일차). FastAPI는 요청 접수·DB 저장만 하고, 예측은 작업 큐(List)에 넣어 AI 워커가 꺼내 처리합니다. SET NX 잠금 키로 같은 요청을 한 번만 처리하고, 처리 중 목록으로 워커가 죽어도 작업을 되살리며, 결과는 Pub/Sub으로 돌려받습니다." loading="lazy"></a><figcaption>Redis 기반 워커 분리 설계(9일차). FastAPI는 요청 접수·DB 저장만 하고, 예측은 작업 큐(List)에 넣어 AI 워커가 꺼내 처리합니다. SET NX 잠금 키로 같은 요청을 한 번만 처리하고, 처리 중 목록으로 워커가 죽어도 작업을 되살리며, 결과는 Pub/Sub으로 돌려받습니다.</figcaption></figure><figure class="img"><a href="bo_erd.png" target="_blank" rel="noopener"><img src="bo_erd.png" alt="DB 설계(ERD). 사용자 · 환자 · 진료기록 · X-ray 이미지 · AI 분석 결과 5개 테이블. 분석 결과는 진료기록과 모델 버전 단위로 저장해 재사용합니다." loading="lazy"></a><figcaption>DB 설계(ERD). 사용자 · 환자 · 진료기록 · X-ray 이미지 · AI 분석 결과 5개 테이블. 분석 결과는 진료기록과 모델 버전 단위로 저장해 재사용합니다.</figcaption></figure><figure class="img"><a href="bo_patients.png" target="_blank" rel="noopener"><img src="bo_patients.png" alt="환자 목록과 검색(이름·성별·나이). 스태프 권한으로 로그인해야 보입니다." loading="lazy"></a><figcaption>환자 목록과 검색(이름·성별·나이). 스태프 권한으로 로그인해야 보입니다.</figcaption></figure><figure class="img"><a href="bo_record.png" target="_blank" rel="noopener"><img src="bo_record.png" alt="진료기록 등록. X-ray를 올리면 미리보기가 나오고, 저장하면 환자 상세의 진료기록 목록에 쌓입니다." loading="lazy"></a><figcaption>진료기록 등록. X-ray를 올리면 미리보기가 나오고, 저장하면 환자 상세의 진료기록 목록에 쌓입니다.</figcaption></figure><figure class="img"><a href="bo_role.png" target="_blank" rel="noopener"><img src="bo_role.png" alt="관리자 회원 관리. 가입한 사람은 &quot;대기자&quot;로 시작하고, 관리자가 스태프로 승인합니다." loading="lazy"></a><figcaption>관리자 회원 관리. 가입한 사람은 "대기자"로 시작하고, 관리자가 스태프로 승인합니다.</figcaption></figure><figure class="img"><a href="bo_403.png" target="_blank" rel="noopener"><img src="bo_403.png" alt="권한 테스트. 개발팀 계정으로 환자를 등록하면 403으로 막힙니다." loading="lazy"></a><figcaption>권한 테스트. 개발팀 계정으로 환자를 등록하면 403으로 막힙니다.</figcaption></figure><figure class="img"><a href="bo_docker.png" target="_blank" rel="noopener"><img src="bo_docker.png" alt="Docker로 띄운 서버의 /healthcheck 응답. MySQL이 준비된 뒤 FastAPI가 시작되고, 시작할 때 테이블을 만듭니다." loading="lazy"></a><figcaption>Docker로 띄운 서버의 /healthcheck 응답. MySQL이 준비된 뒤 FastAPI가 시작되고, 시작할 때 테이블을 만듭니다.</figcaption></figure><h3 class="sub">핵심 수치</h3><div class="tw"><table class=""><thead><tr><th>지금 구조의 문제 (6일차)</th><th>원인</th><th>결과</th></tr></thead><tbody><tr><td>예측 요청이 한 줄로 밀림</td><td>Grad-CAM 훅 때문에 predict()가 Lock으로 한 번에 하나씩 실행</td><td>동시에 10명이 누르면 10번째는 앞의 9건을 기다림</td></tr><tr><td>다른 API까지 느려짐</td><td>AI 추론이 웹 서버와 같은 프로세스·CPU를 나눠 씀</td><td>예측이 몰리면 로그인·환자 목록도 늦어짐</td></tr><tr><td>서버를 늘리기 어려움</td><td>웹 서버 프로세스마다 모델을 따로 메모리에 올림</td><td>workers 4면 모델 메모리도 4배</td></tr><tr><td>같은 요청이 두 번 처리됨</td><td>확인→계산→저장이 한 덩어리가 아님 (Check-then-Act)</td><td>두 번 클릭하면 결과 행이 2개</td></tr><tr><td>장애가 번짐</td><td>모델 오류·메모리 부족이 웹 서버 안에서 발생</td><td>AI 문제로 웹 서버 전체가 죽을 수 있음</td></tr></tbody></table></div><div class="tw"><table class=""><thead><tr><th>도커로 띄우며 만난 문제</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>빌드 중 Docker 엔진이 멈춤</td><td>PyTorch 등 큰 패키지를 동시에 풀며 메모리 부족</td><td>하나씩 설치 + 바이트코드 미리 컴파일 제외 → 이미지 3.2GB → 1.6GB</td></tr><tr><td>MySQL에 너무 일찍 접속</td><td>초기화용 임시 서버 상태에서 healthcheck 통과</td><td>healthcheck를 TCP ping으로 바꾸고 restart: on-failure</td></tr><tr><td>Access denied</td><td>터미널에 남은 예전 .env 값으로 DB 계정 생성</td><td>환경 변수 삭제 후 DB 볼륨 재생성</td></tr><tr><td>비밀번호 알림 버그 (#52)</td><td>현재 비밀번호가 틀려도 규칙 위반 문장이 뜸</td><td>Network 탭으로 422/400 구분 확인 후 수정</td></tr></tbody></table></div>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>명세 → 공통 기반 → 기능 병렬 개발 순서로 충돌 없이 PR 56개 병합</li><li>같은 기록·모델 결과 재사용으로 중복 계산 방지</li><li>CPU에서도 예측 0.14초 (목표 3초)</li><li>대기자 → 스태프 승인, 개발팀 403 같은 권한 분리</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>동시 요청</b>: 예측이 몰리면 다른 API까지 느려짐 (워커 분리는 설계 단계)</li><li>성인·다른 병원 X-ray에서의 모델 성능은 확인하지 않음</li><li>배포(AWS)와 배포 후 QA는 계획 단계</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">실제 병원 시스템에 붙이려면 화면이 아니라 연동·보안·책임부터 풀어야 합니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>PACS · EMR 연동</h4><p>지금은 X-ray를 직접 올리는 방식입니다. 병원에서는 영상 저장 시스템(PACS)에서 자동으로 받아 오고, 결과를 EMR 진료기록에 돌려줘야 의료진이 두 번 입력하지 않습니다.</p></div><div class="card"><span class="lab">보안</span><h4>환자 정보 보호</h4><p>환자 영상과 개인정보는 암호화 저장, 접근 기록(감사 로그), 병원 내부망 배포가 필요합니다. 비밀 키와 환자 파일을 저장소에 올리지 않는 규칙은 이번에 처음부터 지켰습니다.</p></div><div class="card"><span class="lab">인허가</span><h4>AI 판독 보조는 의료기기</h4><p>폐렴 의심을 표시하는 소프트웨어는 의료기기(진단 보조)에 해당할 가능성이 큽니다. 모델 버전을 결과마다 저장한 이유도, 어떤 모델이 낸 결과인지 추적할 수 있어야 하기 때문입니다.</p></div><div class="card"><span class="lab">운영</span><h4>사용자가 늘어날 때</h4><p>워커 분리 설계대로 AI 워커를 따로 늘리고, 웹 서버 이미지에서는 PyTorch를 빼서 가볍게 만드는 것이 다음 단계입니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>Redis 작업 큐 + AI 워커 분리를 구현하고 동시 요청 부하 테스트</li><li>AWS EC2 + Docker Compose + Nginx 배포, 배포 서버에서 기능별 체크리스트로 QA</li><li>성인 흉부 X-ray(NIH)로 모델 외부 검증 후 모델 버전 교체 흐름 만들기</li><li>PR 템플릿에 "base 브랜치 확인"과 테스트 결과 첨부 규칙 추가</li></ol>
+<h3>참고</h3><ul class="refs"><li>팀 저장소: github.com/ten-infosec/Oz_codingSchool (README · docs/1~9일차 설계 문서 · PR #1~#56)</li><li>모델: 소아 흉부 X-ray 폐렴 분류 ResNet18 (Kermany et al. 2018, CC BY 4.0)</li></ul>
+</div></section>
+
+<footer><div class="wrap">오즈코딩스쿨 AI 헬스케어 7기 웹 PBL · 팀장 엄태은 · 장성은 · 김민준 · 여현지.<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>
