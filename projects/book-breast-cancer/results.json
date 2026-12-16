@@ -358,5 +358,245 @@
     "worst_area": 551.362
    }
   }
+ },
+ "calib": {
+  "brier_before": 0.0359,
+  "brier_after": 0.0355,
+  "ece_before": 0.0192,
+  "ece_after": 0.0227,
+  "auc_after": 0.9853
+ },
+ "calib_band": [
+  [
+   "0.0–0.1",
+   "보정 전",
+   317,
+   0.016
+  ],
+  [
+   "0.0–0.1",
+   "보정 후",
+   316,
+   0.016
+  ],
+  [
+   "0.1–0.2",
+   "보정 전",
+   20,
+   0.15
+  ],
+  [
+   "0.1–0.2",
+   "보정 후",
+   20,
+   0.2
+  ],
+  [
+   "0.2–0.4",
+   "보정 전",
+   21,
+   0.333
+  ],
+  [
+   "0.2–0.4",
+   "보정 후",
+   19,
+   0.158
+  ],
+  [
+   "0.4–0.6",
+   "보정 전",
+   12,
+   0.5
+  ],
+  [
+   "0.4–0.6",
+   "보정 후",
+   12,
+   0.583
+  ],
+  [
+   "0.6–0.8",
+   "보정 전",
+   21,
+   0.619
+  ],
+  [
+   "0.6–0.8",
+   "보정 후",
+   16,
+   0.562
+  ],
+  [
+   "0.8–0.9",
+   "보정 전",
+   14,
+   1.0
+  ],
+  [
+   "0.8–0.9",
+   "보정 후",
+   14,
+   0.857
+  ],
+  [
+   "0.9–1.0",
+   "보정 전",
+   164,
+   1.0
+  ],
+  [
+   "0.9–1.0",
+   "보정 후",
+   172,
+   1.0
+  ]
+ ],
+ "small": {
+  "n_small": 395,
+  "benign_in_small": 344,
+  "malig_in_small": 51,
+  "share_benign_small": 0.964,
+  "share_malig_small": 0.241,
+  "missed_total": 17,
+  "missed_small": 11
+ },
+ "small_auc": [
+  [
+   "worst_concave_points",
+   0.967,
+   0.951,
+   -0.016
+  ],
+  [
+   "mean_concave_points",
+   0.964,
+   0.938,
+   -0.027
+  ],
+  [
+   "worst_perimeter",
+   0.975,
+   0.925,
+   -0.051
+  ],
+  [
+   "worst_concavity",
+   0.921,
+   0.909,
+   -0.012
+  ],
+  [
+   "worst_radius",
+   0.97,
+   0.907,
+   -0.064
+  ],
+  [
+   "mean_concavity",
+   0.938,
+   0.907,
+   -0.031
+  ],
+  [
+   "worst_area",
+   0.97,
+   0.904,
+   -0.066
+  ],
+  [
+   "worst_compactness",
+   0.862,
+   0.87,
+   0.007
+  ],
+  [
+   "worst_smoothness",
+   0.754,
+   0.854,
+   0.1
+  ],
+  [
+   "mean_compactness",
+   0.864,
+   0.847,
+   -0.017
+  ],
+  [
+   "worst_texture",
+   0.785,
+   0.83,
+   0.045
+  ],
+  [
+   "mean_perimeter",
+   0.947,
+   0.823,
+   -0.124
+  ],
+  [
+   "worst_symmetry",
+   0.737,
+   0.822,
+   0.085
+  ],
+  [
+   "worst_fractal_dimension",
+   0.686,
+   0.808,
+   0.122
+  ]
+ ],
+ "small_model": {
+  "상위 9개 (책 방식)": {
+   "auc": 0.959,
+   "recall": 0.904,
+   "fp": 28.1
+  },
+  "전체 30개": {
+   "auc": 0.978,
+   "recall": 0.884,
+   "fp": 15.3
+  },
+  "크기 3종 제외 전체": {
+   "auc": 0.959,
+   "recall": 0.873,
+   "fp": 24.0
+  }
+ },
+ "seg": {
+  "nuclei": 263
+ },
+ "seg_record": {
+  "mean_radius": 9.5718,
+  "mean_texture": 18.8022,
+  "mean_perimeter": 71.5973,
+  "mean_area": 343.9848,
+  "mean_smoothness": 0.016,
+  "mean_compactness": 17.3711,
+  "mean_concavity": 0.1119,
+  "mean_concave_points": 0.9011,
+  "mean_symmetry": 0.0804,
+  "mean_fractal_dimension": 0.8883,
+  "se_radius": 0.3289,
+  "se_texture": 0.3543,
+  "se_perimeter": 2.9541,
+  "se_area": 32.9503,
+  "se_smoothness": 0.0003,
+  "se_compactness": 0.2694,
+  "se_concavity": 0.0035,
+  "se_concave_points": 0.2768,
+  "se_symmetry": 0.0027,
+  "se_fractal_dimension": 0.0065,
+  "worst_radius": 37.5875,
+  "worst_texture": 22.615,
+  "worst_perimeter": 310.6085,
+  "worst_area": 4039.0,
+  "worst_smoothness": 0.0175,
+  "worst_compactness": 23.2407,
+  "worst_concavity": 0.1171,
+  "worst_concave_points": 31.6667,
+  "worst_symmetry": 0.0899,
+  "worst_fractal_dimension": 0.8873
  }
 }
