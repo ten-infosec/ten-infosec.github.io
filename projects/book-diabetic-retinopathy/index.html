@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>Kaggle APTOS 2019 Blindness Detection (인도 Aravind 안과병원)</td></tr><tr><td>규모</td><td>학습 3,662장 → 학습 2,930 / 검증 732</td></tr><tr><td>정답</td><td>안과 의사가 매긴 0~4단계</td></tr><tr><td>검증 732장 단계별</td><td>0 정상 337 · 1 경증 77 · 2 중등도 221 · 3 중증 38 · 4 증식성 59</td></tr><tr><td>환경</td><td>Kaggle GPU T4 ×2, TensorFlow 2.21 / Keras 3, 30 epoch (책은 50·100)</td></tr></tbody></table></div>
 <h3>이 데이터가 틀릴 수 있는 곳</h3>
 <ul><li><b>단계가 크게 불균형</b>합니다 (정상 337장 vs 중증 38장). 그대로 학습하면 다수인 정상 쪽으로 쏠립니다.</li><li>인도 한 병원·여러 카메라 사진이라 화질 편차가 큽니다. 한국 검진 사진과 카메라·인종이 다릅니다.</li><li>정답은 의사 한 명의 판정이라 인접 단계(1↔2, 3↔4) 경계가 흔들립니다.</li><li>검증을 한 번 나눈 732장으로만 봤고, 시험 세트(정답 비공개)로는 채점하지 않았습니다.</li></ul>
+
 <dl class="terms"><dt>재현율</dt><dd>실제 그 단계인 사진 중 모델이 맞게 고른 비율.</dd><dt>가중치 앙상블</dt><dd>모델마다 검증 정확도에 비례한 무게를 주고 확률을 평균하는 방식 (책의 수식).</dd><dt>전이 학습</dt><dd>ImageNet으로 미리 학습된 InceptionV3·VGG16을 가져와 안저 사진으로 다시 학습하는 것.</dd></dl>
 </div></section>
 
@@ -113,6 +114,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h2>방법</h2>
 <p class="lead">책의 다섯 단계를 그대로 따르되, Keras 3에서 멈추던 코드를 고치고 결과 해석 블록을 추가했습니다.</p>
 <ol class="flow"><li><b>전처리</b><span>Ben Graham 기법: 흐리게 한 사진을 빼서 조명 차이를 줄이고 혈관·병변 강조</span></li><li><b>증강</b><span>회전·뒤집기·확대</span></li><li><b>모델 3개</b><span>작은 CNN · InceptionV3 · VGG16</span></li><li><b>앙상블</b><span>단순 평균 vs 정확도 가중 평균</span></li><li><b>성적표</b><span>혼동행렬 · 단계별 정밀도·재현율</span></li></ol>
+
 
 </div></section>
 

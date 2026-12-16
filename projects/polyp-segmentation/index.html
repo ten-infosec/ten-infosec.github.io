@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>Kvasir-SEG (Jha et al., 2020), 노르웨이 병원 내시경 사진과 의사가 그린 용종 경계</td></tr><tr><td>나누기</td><td>공식 나눔 그대로: 학습 880장 / 시험 120장</td></tr><tr><td>용종 크기</td><td>사진에서 차지하는 면적 중앙값 11.4%, 시험 중 5% 미만인 작은 용종 29장</td></tr><tr><td>입력</td><td>CPU 2코어라 128×128로 줄이고 12 epoch만 학습</td></tr></tbody></table></div>
 <h3>이 데이터가 틀릴 수 있는 곳</h3>
 <ul><li><b>모든 사진에 용종이 있습니다.</b> 실제 내시경 영상은 대부분 용종이 없는 장면이라, "없는데 있다고 칠하는" 오류는 이 데이터로 잴 수 없습니다.</li><li>한 기관의 장비 사진입니다. 다른 회사 내시경은 색감·밝기가 달라 성능이 떨어질 수 있습니다.</li><li>사진 왼쪽 아래의 검은 상자·초록 상자(장비 화면 표시)는 흉부 X-ray의 "검은 띠"처럼 지름길이 될 수 있습니다 (아직 확인 안 함).</li><li>128px로 줄여서 아주 작은 용종의 경계는 뭉개집니다.</li></ul>
+
 <dl class="terms"><dt>Dice</dt><dd>예측한 영역과 정답 영역이 겹치는 정도. 1이면 완벽, 0이면 전혀 안 겹침.</dd><dt>U-Net</dt><dd>사진을 줄여 가며 특징을 뽑고(인코더) 다시 키우며 픽셀마다 칠하는(디코더) 분할 모델.</dd><dt>TTA</dt><dd>시험 때 원본·좌우 뒤집기·상하 뒤집기 3장을 예측해 평균하는 방법.</dd></dl>
 </div></section>
 
@@ -113,6 +114,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h2>방법</h2>
 <p class="lead">인코더를 미리 학습된 것으로 쓸지, 처음부터 학습할지 × TTA 유무를 시드 3개씩 비교했습니다.</p>
 <ol class="flow"><li><b>U-Net</b><span>인코더 ResNet18</span></li><li><b>사전학습 vs 처음부터</b><span>ImageNet 가중치 유무</span></li><li><b>학습</b><span>128px, 12 epoch, 교차 엔트로피 + Dice 손실, 뒤집기·밝기 증강</span></li><li><b>TTA</b><span>원본·좌우·상하 3장 평균</span></li><li><b>시드 3개</b><span>42, 7, 2026 → 총 6번 학습</span></li></ol>
+
 
 </div></section>
 

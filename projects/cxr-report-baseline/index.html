@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>IU X-ray (Indiana University Chest X-ray Collection, Demner-Fushman et al. 2016)</td></tr><tr><td>나누기</td><td>R2Gen 논문과 같은 나눔: 학습 2,069 / 시험 590 검사</td></tr><tr><td>입력</td><td>검사마다 정면·측면 사진 2장, 판독문(findings). 개인정보는 XXXX로 가려짐</td></tr><tr><td>특징</td><td>ImageNet ResNet18(학습 안 함), 정면·측면 특징 평균</td></tr><tr><td>소견 F1</td><td>판독문에서 심비대·흉수·기흉·폐 음영·폐부종·무기폐·결절/종괴·골절 8종이 "있다"고 쓰였는지 규칙(부정어 처리)으로 뽑아 macro F1</td></tr></tbody></table></div>
 <h3>이 데이터가 틀릴 수 있는 곳</h3>
 <ul><li><b>시험 판독문의 81%가 정상</b>입니다. 정상 문장을 외우기만 해도 단어 겹침 점수가 오릅니다.</li><li>미국 한 대학병원 데이터라 판독문 문체·용어가 그 병원 방식입니다. 한국 병원 판독문은 형식이 다릅니다.</li><li>기흉·골절은 시험에서 1% 안팎이라, 소견별 F1이 몇 건에 따라 크게 흔들립니다.</li><li>소견 추출은 단순 규칙이라 CheXpert 라벨러보다 거칩니다. 소견 F1도 근사치입니다.</li></ul>
+
 <dl class="terms"><dt>BLEU-4</dt><dd>정답 문장과 연속 4단어 묶음이 얼마나 겹치는지 보는 번역 평가 점수. 판독문 생성 논문의 기본 지표.</dd><dt>ROUGE-L</dt><dd>정답 문장과 가장 긴 공통 단어 순서의 길이로 보는 점수.</dd></dl>
 </div></section>
 
@@ -113,6 +114,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h2>방법</h2>
 <p class="lead">판독문을 "만드는" 대신, 네 가지 방식으로 "가져와서" 채점 방식 자체를 시험했습니다.</p>
 <ol class="flow"><li><b>고정 문장</b><span>가장 대표적인 정상 판독문 1개를 모든 환자에게</span></li><li><b>무작위 판독문</b><span>학습 판독문 하나를 무작위로 (바닥 기준)</span></li><li><b>검색 top-1</b><span>가장 닮은 학습 검사의 판독문 그대로</span></li><li><b>검색 top-5 대표</b><span>닮은 5개 중 가운데 판독문</span></li><li><b>두 가지로 채점</b><span>BLEU·ROUGE vs 소견 F1</span></li></ol>
+
 
 </div></section>
 

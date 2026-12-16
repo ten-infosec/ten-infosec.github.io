@@ -107,6 +107,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>UCI Diabetes 130-US Hospitals 1999–2008 (Strack et al., 2014), CC BY 4.0</td></tr><tr><td>규모</td><td>입원 99,343건 · 환자 69,990명 (퇴원 후 사망·호스피스 제외)</td></tr><tr><td>정답(레이블)</td><td>30일 안에 재입원 = 1 → <b>11.4%</b></td></tr><tr><td>입력</td><td>나이·입원 기간·검사·투약 수·진단 코드 묶음·지난 1년 입원·응급실 방문 횟수·퇴원 장소 등</td></tr><tr><td>나누기</td><td><b>환자 단위</b> 5겹 × 시드 3개 = 15번 평가 (같은 환자의 다른 입원이 학습·시험에 섞이지 않게)</td></tr></tbody></table></div>
 <h3>이 데이터가 틀릴 수 있는 곳</h3>
 <ul><li><b>미국 130개 병원, 1999~2008년 기록</b>입니다. 한국 병원의 진료 체계·당뇨 치료 방식과 다르고 20년 가까이 지났습니다.</li><li><b>다른 병원으로 재입원한 경우는 정답에서 빠졌을 수 있습니다.</b> 탈로스 특강에서 말한 "병원 데이터만으로는 정답이 틀린다"는 문제와 같습니다. 그럼 모델은 일부 재입원 환자를 "정상"으로 배웁니다.</li><li>퇴원 뒤 생활(약을 먹는지, 돌봐 줄 사람이 있는지, 외래에 오는지)은 기록에 없습니다. AUROC가 0.68에서 멈춘 가장 큰 이유로 봅니다.</li><li>당뇨 환자만 들어 있어서, 다른 질환 환자에게 그대로 쓸 수 없습니다.</li></ul>
+
 <dl class="terms"><dt>AUROC</dt><dd>재입원한 환자 1명과 안 한 환자 1명을 뽑았을 때, 모델이 재입원 환자에게 더 높은 점수를 줄 확률. 0.5는 동전 던지기, 1.0은 완벽.</dd><dt>AUPRC</dt><dd>드문 사건을 찾을 때 쓰는 점수. 아무렇게나 찍으면 재입원 비율(0.114)과 같아집니다.</dd></dl>
 </div></section>
 
@@ -114,6 +115,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h2>방법</h2>
 <p class="lead">표 데이터에 강한 트리 모델(LightGBM)과 가장 기본인 로지스틱 회귀를 같은 조건에서 15번씩 비교했습니다.</p>
 <ol class="flow"><li><b>퇴원 기록</b><span>입원 1건 = 한 줄. 진단 코드는 질환군 9개로 묶음</span></li><li><b>환자 단위로 나누기</b><span>같은 환자는 한쪽에만</span></li><li><b>두 모델 학습</b><span>로지스틱 회귀 · LightGBM (클래스 가중치)</span></li><li><b>15번 평가</b><span>시드 3개 × 5겹</span></li><li><b>운영 기준으로 환산</b><span>위험 상위 10%에게 연락한다면?</span></li></ol>
+
 
 </div></section>
 

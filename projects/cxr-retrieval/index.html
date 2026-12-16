@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>Kermany 소아 흉부 X-ray, Mendeley Data v2 (CC BY 4.0), 중국 광저우 한 병원의 1~5세 아이들</td></tr><tr><td>검색 대상 (갤러리)</td><td>학습 5,216장</td></tr><tr><td>질문 사진 (쿼리)</td><td>시험 624장</td></tr><tr><td>정답</td><td>파일 이름의 진단: 정상 / 세균성 폐렴 / 바이러스성 폐렴 3종</td></tr><tr><td>입력</td><td>160×160 흑백, ResNet18 특징 512개, 코사인 유사도로 정렬</td></tr></tbody></table></div>
 <h3>이 데이터가 틀릴 수 있는 곳</h3>
 <ul><li><b>한 병원의 1~5세 아이들</b> 사진입니다. 다른 병원 장비, 성인 X-ray에서는 "닮음"이 그대로 통하지 않을 수 있습니다.</li><li>세균성/바이러스성 정답은 파일 이름에서 가져왔습니다. 두 종류는 사진만으로 구분하기가 임상적으로도 어렵다고 알려져 있어 정답 자체에 잡음이 있습니다.</li><li>학습·시험의 환자 번호가 264명 겹쳐 누수를 의심했습니다. 아래 H3처럼 확인해 보니 번호 체계가 따로였고 같은 환자가 아니었습니다.</li><li>폐렴 분류 연구에서 찾은 "검은 띠" 같은 사진 테두리 차이가 검색 결과에도 영향을 줄 수 있습니다 (아직 확인 안 함).</li></ul>
+
 <dl class="terms"><dt>P@5</dt><dd>상위 5장 중 질문 사진과 진단이 같은 비율.</dd><dt>mAP</dt><dd>같은 진단 사진이 전체 순위에서 얼마나 위쪽에 몰려 있는지 보는 점수.</dd><dt>미세조정</dt><dd>일반 사진으로 배운 모델을 X-ray 분류로 조금 더 학습시키는 것.</dd></dl>
 </div></section>
 
@@ -113,6 +114,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h2>방법</h2>
 <p class="lead">"닮음"을 정하는 특징을 세 가지로 바꿔 가며 같은 검색을 했습니다.</p>
 <ol class="flow"><li><b>특징 뽑기</b><span>사진 → ResNet18 → 숫자 512개</span></li><li><b>ImageNet 그대로</b><span>의료 학습 없음</span></li><li><b>미세조정 2종</b><span>정상/폐렴으로 2 epoch (시드 2개)</span></li><li><b>미세조정 3종</b><span>정상/세균/바이러스로 2 epoch (시드 2개)</span></li><li><b>검색·채점</b><span>코사인 유사도 상위 5장 → P@5, mAP</span></li></ol>
+
 
 </div></section>
 

@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>NIH ChestX-ray14 (Wang et al., 2017), Hugging Face <code>timm/nih-chest-xray-14</code>, 공식 학습/시험 나눔</td></tr><tr><td>이번에 쓴 양</td><td>학습 쪽 10,816장 (환자 3,281명) · 공식 시험 5,120장 (환자 301명), 두 쪽에 겹치는 환자 0명</td></tr><tr><td>정답</td><td>판독문에서 자동으로 뽑은 14개 소견 (사람이 사진을 보고 다시 매긴 것이 아님)</td></tr><tr><td>입력</td><td>224×224 흑백 → ImageNet DenseNet121(학습 안 함) 특징 1,024개</td></tr><tr><td>환자 정보</td><td>나이, 성별, 촬영 자세(PA 서서 / AP 누워서)</td></tr></tbody></table></div>
 <h3>이 데이터가 틀릴 수 있는 곳</h3>
 <ul><li><b>정답이 판독문에서 자동 추출</b>된 것이라 소견마다 틀린 정답이 섞여 있다고 알려져 있습니다. 특히 폐렴·침윤·경화는 서로 경계가 흐립니다.</li><li><b>학습 쪽과 시험 쪽의 유병률이 크게 다릅니다.</b> 심비대는 학습 1.8% vs 시험 8.3%, 흉수는 7.4% vs 15.1%. 공식 시험 세트에 추적 촬영이 많은 중증 환자가 몰려 있는 것으로 보입니다.</li><li>이번엔 전체 11만 장 중 약 14%만 썼고, 공식 시험 세트도 앞쪽 일부(301명)만 썼습니다.</li><li>미국 한 병원(NIH 임상센터)의 데이터입니다. 한국 병원 장비·환자에게 그대로 통한다는 보장이 없습니다.</li></ul>
+
 <dl class="terms"><dt>선형 탐침</dt><dd>사진 특징은 그대로 두고, 그 위에 소견마다 로지스틱 회귀 하나만 학습하는 가장 단순한 기준선.</dd><dt>PA / AP</dt><dd>PA는 서서 뒤에서 앞으로 찍은 표준 자세, AP는 누워서 찍은 자세. AP는 보통 거동이 어려운 중환자입니다.</dd></dl>
 </div></section>
 
@@ -113,6 +114,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h2>방법</h2>
 <p class="lead">CPU 2코어에서 돌릴 수 있게, 사진 특징은 한 번만 뽑아 두고 그 위에 소견별 로지스틱 회귀를 학습했습니다.</p>
 <ol class="flow"><li><b>사진 → 특징</b><span>DenseNet121 (ImageNet) 1,024개, 약 25분</span></li><li><b>소견별 분류기</b><span>로지스틱 회귀 14개, 클래스 가중치</span></li><li><b>H1: 나누는 방식</b><span>학습 쪽 안에서 사진 단위 vs 환자 단위 5겹</span></li><li><b>공식 시험 채점</b><span>소견별 AUROC</span></li><li><b>조건별로 쪼개기</b><span>성별 · 나이 · 촬영 자세 · 보정 곡선 · 임계값</span></li></ol>
+
 
 </div></section>
 
