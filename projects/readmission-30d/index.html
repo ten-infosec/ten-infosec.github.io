@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h1>퇴원 후 30일 안 재입원 예측</h1>
 <p class="q">퇴원하는 순간의 기록만으로, <b>30일 안에 다시 입원할 환자</b>를 미리 골라 퇴원 후 연락을 먼저 챙길 수 있을까?</p>
 <div class="nums"><div><b>0.677</b><span>AUROC (LightGBM, 15번 평균)</span></div><div><b>24.6%</b><span>위험 상위 10%만 챙겨도 잡는 재입원</span></div><div><b>28.1%</b><span>연락한 환자 중 실제 재입원 (평균 11.4%의 2.5배)</span></div><div><b>15/15</b><span>LightGBM이 로지스틱 회귀를 이긴 횟수</span></div></div>
-<div class="btns"><a class="dark" href="readmission_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
+<div class="btns"><a class="dark" href="https://ten-infosec.github.io/videos/readmission-30d-demo.mp4" target=_blank rel=noopener>▶ 시연영상</a><a class="" href="readmission_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
 </div>
 <div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>퇴원한 당뇨 환자 9명 중 1명은 한 달 안에 다시 입원합니다. 병원이 모든 환자에게 전화할 수는 없으니, 퇴원 서류에 있는 정보만 보고 "다시 올 가능성이 높은 사람" 순서로 줄을 세워 봤습니다. 위에서 10%만 챙겨도 실제로 다시 입원하는 사람 4명 중 1명을 미리 만날 수 있었습니다. 완벽하진 않지만, 누구부터 챙길지 순서를 정하는 데는 쓸 만했습니다.</p></div></div>
 <nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>

@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h1>수면 단계 자동 분류</h1>
 <p class="q">뇌파 30초를 보고 <b>깨어 있음 · 얕은 잠(N1, N2) · 깊은 잠(N3) · 렘수면</b>을 맞혀, 수면 검사 판독 시간을 줄일 수 있을까?</p>
 <div class="nums"><div><b>0.763</b><span>macro-F1 (앞뒤 1분 포함)</span></div><div><b>0.757</b><span>전문가와 일치도 κ</span></div><div><b>0.44</b><span>얕은 잠 N1 재현율 (가장 어려움)</span></div><div><b>20명</b><span>모두 "처음 보는 사람" 기준 평가</span></div></div>
-<div class="btns"><a class="dark" href="sleep_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
+<div class="btns"><a class="dark" href="https://ten-infosec.github.io/videos/sleep-staging-demo.mp4" target=_blank rel=noopener>▶ 시연영상</a><a class="" href="sleep_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
 </div>
 <div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>수면 검사는 하룻밤 뇌파를 30초씩 잘라 사람이 하나하나 "지금은 깊은 잠" 하고 표시합니다. 8시간이면 960칸입니다. 이 표시를 컴퓨터가 먼저 해 두면 사람은 헷갈리는 칸만 다시 보면 됩니다. 처음 보는 사람의 뇌파로 시험했더니 대부분 잘 맞혔지만, 잠들락 말락 하는 단계(N1)는 절반도 못 맞혔습니다. 사람 전문가끼리도 가장 많이 엇갈리는 단계입니다.</p><p>추가 실험으로 왜 N1이 어려운지 들여다봤습니다. 다음 30초에도 N1에 머무는 확률이 0.65로 다른 단계(0.84~0.95)보다 훨씬 낮았습니다. 스쳐 지나가는 단계라 앞뒤를 같이 봐야 하고, 실제로 앞뒤를 넓힐수록 점수가 0.718에서 0.778까지 올랐습니다. 사람마다 성적은 0.51에서 0.86까지 크게 달랐습니다.</p></div></div>
 <nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>

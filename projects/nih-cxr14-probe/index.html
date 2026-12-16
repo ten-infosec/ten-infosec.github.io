@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h1>흉부 X-ray 14개 소견 동시 판독 · 기준선</h1>
 <p class="q">사진 한 장에서 <b>14개 소견을 한꺼번에</b> 예측하는 모델의 기준선을 CPU로 먼저 만들고, <b>같은 환자가 학습·검증에 섞이면 점수가 얼마나 부풀려지는지</b> 쟀습니다.</p>
 <div class="nums"><div><b>0.66</b><span>14개 소견 평균 AUROC (공식 시험 5,120장)</span></div><div><b>+0.029</b><span>같은 환자가 섞일 때 부풀려진 점수 (5겹 모두)</span></div><div><b>0.50</b><span>폐렴 AUROC: 동전 던지기 수준</span></div><div><b>0.31</b><span>흉수를 90% 잡으려면 남는 특이도</span></div></div>
-<div class="btns"><a class="dark" href="extract.py">분석 코드 (특징 추출)</a><a class="" href="analyze.py">분석 코드 (평가)</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
+<div class="btns"><a class="dark" href="https://ten-infosec.github.io/videos/nih-cxr14-probe-demo.mp4" target=_blank rel=noopener>▶ 시연영상</a><a class="" href="extract.py">분석 코드 (특징 추출)</a><a class="" href="analyze.py">분석 코드 (평가)</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
 </div>
 <div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>흉부 X-ray 한 장에는 폐렴, 흉수, 심장 비대 같은 소견이 여러 개 함께 있을 수 있습니다. 14개 소견을 한 번에 찾는 모델의 출발점을 만들었는데, GPU 없이 작게 돌린 탓에 평균 점수는 0.66으로 낮았습니다. 그보다 중요한 발견은 같은 환자의 다른 날 사진이 연습 문제와 시험 문제에 섞이면 점수가 저절로 0.03쯤 올라간다는 것이었습니다. 이 데이터는 한 사람이 여러 번 찍은 사진이 많아서, 환자 단위로 나누지 않으면 실력이 부풀려 보입니다.</p></div></div>
 <nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>

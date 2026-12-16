@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h1>흉부 X-ray 판독문 자동 생성 (기준선)</h1>
 <p class="q">사진을 넣으면 판독문을 써 줄 수 있을까? 그 전에, <b>논문들이 쓰는 BLEU 점수가 정말 맞는 판독을 뜻하는지</b>부터 확인했습니다.</p>
 <div class="nums"><div><b>0.156 / 0</b><span>"모두에게 같은 정상 문장" BLEU-4 / 소견 F1</span></div><div><b>0.111 / 0.151</b><span>닮은 사진의 판독문 BLEU-4 / 소견 F1</span></div><div><b>81%</b><span>시험 판독문 중 정상</span></div><div><b>0.44</b><span>가장 잘 맞힌 소견: 폐부종 F1</span></div></div>
-<div class="btns"><a class="dark" href="report_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
+<div class="btns"><a class="dark" href="https://ten-infosec.github.io/videos/cxr-report-baseline-demo.mp4" target=_blank rel=noopener>▶ 시연영상</a><a class="" href="report_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
 </div>
 <div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>X-ray를 보고 판독문을 써 주는 AI를 만들기 전에, 그 AI를 채점하는 방법부터 시험했습니다. 논문들은 "정답 판독문과 단어가 얼마나 겹치나"로 점수를 매기는데, 모든 환자에게 똑같은 "정상입니다" 문장을 내니 그 점수가 1등이었습니다. 이상 소견은 하나도 맞히지 못했는데도요. 시험 판독문의 81%가 정상이라 생긴 일입니다. 그래서 단어 겹침 대신 "소견을 맞혔나"를 따로 재기로 했습니다.</p></div></div>
 <nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>

@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h1>유방암 양성·악성 분류</h1>
 <p class="q">세침흡인 검사에서 잰 <b>세포핵 숫자 30개</b>로 유방 종양이 양성인지 악성인지 맞힐 수 있을까? 정확도 하나로 끝내지 않고 <b>놓친 악성 환자</b>, <b>나누기 운</b>, <b>판정 기준</b>까지 따라가 봤습니다.</p>
 <div class="nums"><div><b>0.965</b><span>앙상블 정확도 (7:3 한 번 나누기)</span></div><div><b>0.954</b><span>같은 모델의 5겹 × 시드 10개 평균 정확도</span></div><div><b>5명</b><span>시험 악성 63명 중 앙상블이 놓친 환자</span></div><div><b>0.987</b><span>소프트 보팅 AUC (5겹 OOF)</span></div><div><b>5명</b><span>판정 기준을 0.1로 낮췄을 때 569명 중 놓친 악성 (0.5에서는 17명)</span></div></div>
-<div class="btns"><a class="dark" href="https://github.com/ten-infosec/ten-infosec.github.io/blob/main/projects/book-breast-cancer/breast_cancer_full.ipynb" download target=_blank rel=noopener>전체 노트북 (GitHub)</a></div>
+<div class="btns"><a class="dark" href="https://ten-infosec.github.io/videos/book-breast-cancer-demo.mp4" target=_blank rel=noopener>▶ 시연영상</a><a class="" href="https://github.com/ten-infosec/ten-infosec.github.io/blob/main/projects/book-breast-cancer/breast_cancer_full.ipynb" download target=_blank rel=noopener>전체 노트북 (GitHub)</a></div>
 </div>
 <div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>유방에 혹이 있으면 가는 바늘로 세포를 뽑아 현미경으로 봅니다. 세포핵의 크기·모양·오목함을 숫자로 잰 데이터로 "암인지 아닌지"를 맞히는 모델을 만들었습니다. 모델 네 개의 다수결은 96.5%를 맞혔지만, 시험 악성 환자 63명 중 5명을 양성으로 놓쳤습니다. 그중 세 명은 네 모델 의견이 2:2로 갈린 동점이었고, 컴퓨터는 동점이면 자동으로 "양성"을 골랐습니다. "2표 이상이면 악성"으로 바꾸자 놓친 환자가 2명으로 줄었습니다.</p>
 <p>더 따져 보니 96.5%는 시험 문제를 한 번 고른 운도 섞인 숫자였습니다. 569명 모두를 돌아가며 시험에 쓰는 교차검증을 10번 반복하자 정확도는 94~96%였고, 악성 재현율은 모델에 따라 87~93%로 갈렸습니다. 확률을 주는 모델로 바꿔 판정 기준을 0.5에서 0.1로 낮추면 놓친 악성이 17명에서 5명으로 줄지만, 헛경보는 9명에서 45명으로 늘었습니다. 놓친 악성과 헛경보는 같은 자리에서 맞바꾸는 관계였습니다.</p></div></div>

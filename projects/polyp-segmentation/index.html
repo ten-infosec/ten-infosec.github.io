@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h1>대장 내시경 용종 경계 찾기</h1>
 <p class="q">내시경 사진에서 <b>용종(대장 벽에 튀어나온 혹)이 있는 픽셀</b>을 정확히 칠해, 검사 중 놓치는 용종을 줄일 수 있을까?</p>
 <div class="nums"><div><b>0.841</b><span>Dice (사전학습 + TTA)</span></div><div><b>+0.10</b><span>사전학습 인코더 효과 (3시드 모두)</span></div><div><b>0.84 vs 0.84</b><span>작은 용종 vs 큰 용종 Dice</span></div><div><b>0.02</b><span>가장 크게 틀린 사진의 Dice</span></div></div>
-<div class="btns"><a class="dark" href="polyp_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
+<div class="btns"><a class="dark" href="https://ten-infosec.github.io/videos/polyp-segmentation-demo.mp4" target=_blank rel=noopener>▶ 시연영상</a><a class="" href="polyp_day1.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a></div>
 </div>
 <div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>대장 내시경을 할 때 의사가 화면을 보며 용종을 찾는데, 작거나 납작한 건 놓치기도 합니다. 컴퓨터가 사진에서 용종 부분을 색칠해 주면 놓칠 일이 줄어듭니다. 사진 1,000장으로 연습시켰더니 평균적으로 84% 정도 겹치게 칠했습니다. 작은 용종이 더 어려울 줄 알았는데 아니었고, 진짜 어려운 건 주변 점막과 비슷하게 생긴 용종이었습니다.</p></div></div>
 <nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
