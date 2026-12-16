@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>흉부 X-ray 폐렴 판독 백오피스 · 엄태은 프로젝트</title>
+<meta name="description" content="폐렴 분류 모델을 병원 의료진이 실제로 쓰는 관리 화면에 붙이면, 무엇을 더 만들어야 할까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:auto;max-width:100%;max-height:640px;margin:0 auto;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px auto 0;max-width:720px;text-align:center}
+.nt{width:100%;border-collapse:collapse;font-size:14.5px}.nt td{padding:7px 4px;border-bottom:1px solid var(--line)}.nt td.nv{text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.nt tr.hi td{color:var(--acc);font-weight:700}.nt tr.base td{color:var(--sub)}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.numgrid figure{margin:0}
+h3.sub{font-size:18px;margin:34px 0 4px}p.subl{margin:0 0 6px;color:var(--sub);font-size:14.5px}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"><style>
+:root{--v-bg:#f7f7f4;--v-fg:#2f3033;--v-mut:#64666b;--v-line:#e2e2de;--v-acc:#c62828;--v-stage:#151618;--v-sfg:#e8e6e1;--v-smut:#9a9a96;
+--v-mono:"IBM Plex Mono",ui-monospace,monospace;--v-sans:"Spoqa Han Sans Neo","Noto Sans KR",system-ui,sans-serif}
+.v-hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;max-width:1320px;margin:0 auto;padding:96px 48px 64px;font-family:var(--v-sans)}
+.v-kick{font-family:var(--v-mono);font-size:12px;letter-spacing:.12em;color:var(--v-mut);text-transform:uppercase;margin:0 0 18px}
+.v-hero h1{font-size:clamp(34px,4.2vw,58px);line-height:1.18;letter-spacing:-.02em;margin:0 0 22px;color:var(--v-fg);font-weight:700}
+.v-lead{font-size:17px;line-height:1.75;color:var(--v-mut);max-width:34em;margin:0 0 30px}
+.v-nums{display:flex;gap:34px;flex-wrap:wrap;border-top:1px solid var(--v-line);padding-top:20px;margin-bottom:26px}
+.v-nums b{display:block;font-family:var(--v-mono);font-size:clamp(26px,2.6vw,38px);color:var(--v-acc);font-weight:500;line-height:1.1}
+.v-nums span{display:block;font-size:12.5px;color:var(--v-mut);margin-top:6px;max-width:14em;line-height:1.45}
+.v-btns{display:flex;gap:10px;flex-wrap:wrap}.v-btns a{font-size:14px;padding:11px 18px;border-radius:999px;text-decoration:none;border:1px solid #d9d9d4;color:var(--v-fg)}
+.v-btns a.d{background:#2f3033;color:#f7f7f4;border-color:#2f3033}.v-btns a.v{border-color:var(--v-acc);color:var(--v-acc)}
+.v-visual{position:relative;border-radius:18px;overflow:hidden;background:var(--v-stage);aspect-ratio:4/3.1;box-shadow:0 30px 80px -30px #0005}
+.v-scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:var(--v-mono);font-size:11px;color:var(--v-mut);letter-spacing:.14em;animation:vb 2.2s infinite}
+@keyframes vb{0%,100%{opacity:.35;transform:translate(-50%,0)}50%{opacity:1;transform:translate(-50%,6px)}}
+.v-stage{background:var(--v-stage);color:var(--v-sfg);font-family:var(--v-sans);position:relative}
+.v-story{display:grid;grid-template-columns:minmax(300px,.78fr) minmax(0,1.35fr);max-width:1400px;margin:0 auto;padding:0 48px;gap:56px}
+.v-step{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:8vh 0;opacity:.28;transition:opacity .5s}
+.v-step.on{opacity:1}
+.v-step .no{font-family:var(--v-mono);font-size:12px;color:var(--v-smut);letter-spacing:.14em;margin-bottom:14px}
+.v-step h2{font-size:clamp(24px,2.3vw,34px);line-height:1.3;margin:0 0 18px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.v-step p{font-size:16px;line-height:1.85;color:#c9c7c2;margin:0 0 12px}.v-step p b{color:#fff}
+.v-step .big{font-family:var(--v-mono);font-size:44px;color:#ef5350;margin:10px 0 4px;line-height:1}.v-step .bigl{font-size:13px;color:var(--v-smut)}
+.v-viz{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.v-fig{position:absolute;inset:7vh 0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.97) translateY(14px);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.v-fig.on{opacity:1;transform:none;pointer-events:auto}
+.v-fig .card{background:#fbfbf8;border-radius:14px;padding:18px;max-height:84vh;max-width:100%;box-shadow:0 30px 90px -20px #000a;display:flex;flex-direction:column}
+.v-fig img{max-width:100%;max-height:74vh;object-fit:contain;display:block;margin:0 auto;cursor:zoom-in}
+.v-fig .cap{font-size:12.5px;color:#64666b;margin-top:10px;line-height:1.55}
+.v-prog{position:fixed;left:24px;bottom:22px;display:flex;gap:6px;align-items:center;z-index:30;opacity:0;transition:opacity .4s;font-family:var(--v-mono);font-size:11px;color:var(--v-smut)}
+.v-prog.show{opacity:1}.v-prog i{display:block;width:18px;height:3px;border-radius:2px;background:#ffffff30}.v-prog i.on{background:#ef5350;width:30px}
+.v-sum{max-width:1240px;margin:0 auto;padding:110px 48px 70px;font-family:var(--v-sans)}
+.v-sum h2{font-size:clamp(26px,2.6vw,38px);margin:0 0 30px;letter-spacing:-.01em}
+.v-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.v-two>div{border-radius:16px;padding:26px 28px;border:1px solid var(--v-line);background:#fff}
+.v-two h3{margin:0 0 14px;font-size:15px}.v-two .ok h3{color:#2e7d32}.v-two .ng h3{color:var(--v-acc)}
+.v-two li{margin:0 0 10px;line-height:1.65;font-size:15px;color:#45474b}
+.v-next{margin-top:18px;border-radius:16px;padding:24px 28px;background:#efefea}.v-next h3{margin:0 0 12px;font-size:15px}.v-next li{margin:0 0 8px;font-size:15px;line-height:1.6}
+.v-more{max-width:1240px;margin:0 auto;padding:40px 48px 10px;font-family:var(--v-sans);border-top:1px solid var(--v-line)}
+.v-more h2{font-size:22px;margin:0 0 6px}.v-more p{color:var(--v-mut);margin:0}
+.v-zoom{position:fixed;inset:0;background:#000d;z-index:99;display:none;align-items:center;justify-content:center;cursor:zoom-out}.v-zoom img{max-width:94vw;max-height:92vh;background:#fff;border-radius:8px}
+.v-mfig{display:none}
+@media(max-width:900px){.v-hero{grid-template-columns:1fr;padding:84px 20px 40px;gap:30px;min-height:auto}.v-story{grid-template-columns:1fr;padding:0 20px}.v-viz{display:none}
+.v-step{min-height:auto;opacity:1;padding:56px 0}.v-mfig{display:block;margin-top:18px;background:#fbfbf8;border-radius:12px;padding:10px}.v-mfig img{width:100%}.v-mfig .cap{font-size:12px;color:#64666b;margin-top:6px}
+.v-two{grid-template-columns:1fr}.v-sum,.v-more{padding-left:20px;padding-right:20px}.v-prog{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bo-win{position:absolute;inset:7% 6% 17%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px #0008;display:flex;flex-direction:column}
+.bo-bar{height:30px;background:#eceae6;display:flex;align-items:center;gap:6px;padding:0 12px;flex:none}.bo-bar i{width:10px;height:10px;border-radius:50%;background:#d0cec9}
+.bo-url{margin-left:14px;font:12px var(--v-mono);color:#555;background:#fff;border-radius:6px;padding:3px 10px;transition:opacity .3s}
+.bo-body{position:relative;flex:1;background:#f4f4f2}.bo-body img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.02);transition:opacity .7s,transform 3.4s ease-out}
+.bo-body img.on{opacity:1;transform:scale(1)}
+.bo-steps{position:absolute;left:6%;right:6%;bottom:5%;display:flex;gap:8px;justify-content:space-between}
+.bo-steps span{flex:1;text-align:center;font:12.5px var(--v-sans);color:#9a9a96;padding:8px 4px;border-top:2px solid #ffffff22;transition:.4s}.bo-steps span.on{color:#fff;border-color:#ef5350}</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">부트캠프 팀 웹 PBL · 팀장 · FastAPI · MySQL · Docker · ResNet18 · 4명 · PR 56개</a></div></header>
+<section class="v-hero"><div><p class="v-kick">팀 웹 PBL · 팀장 · 4명 · 9일</p><h1>모델은 노트북 안에 있었다.<br>병원 화면으로 꺼냈다</h1><p class="v-lead">폐렴 분류 모델을 의료진이 쓰는 관리 화면에 붙였습니다. 환자 등록부터 X-ray 업로드, AI 판독, 권한까지 하나의 웹 서비스로 만들고, 사용자가 몰릴 때 생기는 문제를 설계로 풀었습니다.</p>
+<div class="v-nums"><div><b>0.14초</b><span>CPU 예측 응답 (목표 3초)</span></div><div><b>56개</b><span>팀 PR 병합</span></div><div><b>20 / 20</b><span>화면 API 수정 없이 동작</span></div></div><div class="v-btns"><a class="v" href="https://ten-infosec.github.io/videos/pneumonia-backoffice-demo.mp4" target="_blank" rel="noopener">▶ 시연영상</a><a class="" href="https://github.com/ten-infosec/Oz_codingSchool" target="_blank" rel="noopener">GitHub</a></div></div>
+<div class="v-visual" aria-label="관리 화면 흐름: 환자 목록, X-ray 업로드, AI 판독 결과, 권한 차단"><div class="bo-win"><div class="bo-bar"><i></i><i></i><i></i><span class="bo-url">127.0.0.1:8000/patients</span></div>
+<div class="bo-body"><img src="bo_patients.png" class="on" alt="환자 목록"><img src="bo_record.png" alt="진료 기록 등록과 X-ray 업로드"><img src="bo_predict.png" alt="AI 예측 결과"><img src="bo_403.png" alt="권한 없는 계정 차단"></div></div>
+<div class="bo-steps"><span class="on">① 환자 목록</span><span>② X-ray 업로드</span><span>③ AI 판독</span><span>④ 권한 확인</span></div></div><div class="v-scroll">SCROLL ↓</div></section><section class="v-stage"><div class="v-story"><div><article class="v-step" data-i="0" data-t="문제"><div class="no">01 / 07 · 문제</div><h2>정확한 모델만으로는<br>병원에서 쓸 수 없다</h2><p>노트북에서 폐렴 정확도가 높아도, 병원에서 쓰려면 <b>로그인 · 권한 · 환자 기록 · 이미지 저장</b> 같은 주변 기능이 모두 있어야 합니다.</p><p>4명이 9일 동안 의료진이 환자를 등록하고 X-ray를 올리면 폐렴 여부와 근거가 나오는 관리 화면을 만들었습니다. 저는 팀장으로 모델 서빙, 공통 기반 코드, 도커, Git 관리와 리뷰를 맡았습니다.</p><div class="v-mfig"><img src="bo_patients.png" alt="환자 목록 화면" loading="lazy"><div class="cap">환자 목록 · 이름·성별·나이로 검색, 스태프 권한으로 로그인해야 보입니다.</div></div></article><article class="v-step" data-i="1" data-t="업로드"><div class="no">02 / 07 · 업로드</div><h2>진료 기록에<br>X-ray를 붙인다</h2><p>차트 번호와 증상을 적고 X-ray를 올리면 미리보기가 뜹니다. 사진은 진료 기록 단위로 저장되고, 이 기록에서 AI 판독을 요청합니다.</p><p>파일은 저장소 밖(media 폴더)에 두고, 환자 사진은 GitHub에 올리지 않도록 <b>.gitignore</b>로 막았습니다.</p><div class="v-mfig"><img src="bo_record.png" alt="진료 기록 등록 화면" loading="lazy"><div class="cap">진료 기록 등록 · X-ray를 올리면 바로 미리보기가 나오고, 저장하면 환자 상세의 기록 목록에 쌓입니다.</div></div></article><article class="v-step" data-i="2" data-t="AI 판독"><div class="no">03 / 07 · AI 판독</div><h2>같은 기록·같은 모델이면<br>다시 계산하지 않는다</h2><div class="big">0.14초</div><div class="bigl">CPU 예측 응답 · 첫 요청 0.69초 · 목표 3초</div><p>"AI 예측 결과보기"를 누르면 폐렴 여부, 확신도, 사용한 모델 버전이 표로 쌓입니다.</p><p>같은 버튼을 두 번 누르면 같은 예측이 두 번 돌던 문제를, 결과를 <b>진료 기록 × 모델 버전</b> 단위로 저장해 재사용하는 방식으로 막았습니다. 모델은 서버가 켜질 때 한 번만 메모리에 올립니다.</p><div class="v-mfig"><img src="bo_predict.png" alt="AI 예측 결과 표" loading="lazy"><div class="cap">진료 기록 상세와 AI 예측 결과 · 폐렴 여부, 확신도, 모델 버전이 표로 쌓입니다.</div></div></article><article class="v-step" data-i="3" data-t="권한"><div class="no">04 / 07 · 권한</div><h2>누가 무엇을 볼 수 있나</h2><p>가입한 사람은 <b>대기자</b>로 시작하고, 관리자가 승인해야 스태프가 됩니다. 개발팀 계정은 환자 정보를 만들 수 없습니다.</p><p>버튼을 화면에서 숨기는 것만이 아니라 API에서도 같은 권한을 확인합니다. 그래서 주소를 직접 입력해도 403으로 막힙니다.</p><div class="v-mfig"><img src="bo_403.png" alt="권한 없는 계정이 403으로 막히는 화면" loading="lazy"><div class="cap">권한 테스트 · 개발팀 계정으로 환자를 등록하면 서버가 403으로 막습니다.</div></div></article><article class="v-step" data-i="4" data-t="DB 설계"><div class="no">05 / 07 · DB 설계</div><h2>다섯 개의 표로<br>병원 흐름을 담았다</h2><p>사용자, 환자, 진료 기록, X-ray 이미지, AI 분석 결과 다섯 개 테이블로 나눴습니다.</p><p>분석 결과를 진료 기록과 모델 버전에 묶어 두었기 때문에, 모델을 바꿔도 예전 판독이 섞이지 않고 버전별로 비교할 수 있습니다.</p><div class="v-mfig"><img src="bo_erd.png" alt="데이터베이스 ERD" loading="lazy"><div class="cap">ERD · 사용자 · 환자 · 진료기록 · X-ray 이미지 · AI 분석 결과 5개 테이블.</div></div></article><article class="v-step" data-i="5" data-t="몰릴 때"><div class="no">06 / 07 · 몰릴 때</div><h2>사용자가 몰리면<br>로그인까지 느려졌다</h2><p>예측 요청이 몰리면 무거운 AI 계산이 웹 서버를 붙잡아 다른 API까지 느려졌습니다.</p><p>FastAPI는 요청 접수와 저장만 하고, 예측은 <b>Redis 작업 큐</b>에 넣어 별도의 AI 워커가 처리하는 구조를 설계했습니다. 같은 요청은 잠금 키로 한 번만 처리합니다. 구현과 부하 테스트는 다음 단계입니다.</p><div class="v-mfig"><img src="bo_architecture.png" alt="Redis 작업 큐와 AI 워커 분리 설계도" loading="lazy"><div class="cap">Redis 기반 워커 분리 설계 · FastAPI는 접수만, 예측은 작업 큐를 거쳐 AI 워커가 처리합니다.</div></div></article><article class="v-step" data-i="6" data-t="배포 기반"><div class="no">07 / 07 · 배포 기반</div><h2>한 줄로 같은 환경을 띄운다</h2><div class="big">56개</div><div class="bigl">팀 PR · 명세 → 공통 기반 → 기능 병렬 순서로 충돌 없이 병합</div><p>Docker Compose로 MySQL과 FastAPI를 함께 띄우고, 데이터베이스가 준비된 뒤 서버가 시작되게 했습니다.</p><p>팀원 네 명이 같은 환경에서 개발할 수 있도록 명세를 먼저 확정하고, 공통 기반 코드를 깐 뒤 기능을 동시에 개발했습니다.</p><div class="v-mfig"><img src="bo_docker.png" alt="Docker 헬스체크 응답" loading="lazy"><div class="cap">Docker로 띄운 서버의 /healthcheck 응답 · MySQL이 준비된 뒤 FastAPI가 시작됩니다.</div></div></article></div><div class="v-viz"><figure class="v-fig" data-i="0"><div class="card"><img src="bo_patients.png" alt="환자 목록 화면"><div class="cap">환자 목록 · 이름·성별·나이로 검색, 스태프 권한으로 로그인해야 보입니다.</div></div></figure><figure class="v-fig" data-i="1"><div class="card"><img src="bo_record.png" alt="진료 기록 등록 화면"><div class="cap">진료 기록 등록 · X-ray를 올리면 바로 미리보기가 나오고, 저장하면 환자 상세의 기록 목록에 쌓입니다.</div></div></figure><figure class="v-fig" data-i="2"><div class="card"><img src="bo_predict.png" alt="AI 예측 결과 표"><div class="cap">진료 기록 상세와 AI 예측 결과 · 폐렴 여부, 확신도, 모델 버전이 표로 쌓입니다.</div></div></figure><figure class="v-fig" data-i="3"><div class="card"><img src="bo_403.png" alt="권한 없는 계정이 403으로 막히는 화면"><div class="cap">권한 테스트 · 개발팀 계정으로 환자를 등록하면 서버가 403으로 막습니다.</div></div></figure><figure class="v-fig" data-i="4"><div class="card"><img src="bo_erd.png" alt="데이터베이스 ERD"><div class="cap">ERD · 사용자 · 환자 · 진료기록 · X-ray 이미지 · AI 분석 결과 5개 테이블.</div></div></figure><figure class="v-fig" data-i="5"><div class="card"><img src="bo_architecture.png" alt="Redis 작업 큐와 AI 워커 분리 설계도"><div class="cap">Redis 기반 워커 분리 설계 · FastAPI는 접수만, 예측은 작업 큐를 거쳐 AI 워커가 처리합니다.</div></div></figure><figure class="v-fig" data-i="6"><div class="card"><img src="bo_docker.png" alt="Docker 헬스체크 응답"><div class="cap">Docker로 띄운 서버의 /healthcheck 응답 · MySQL이 준비된 뒤 FastAPI가 시작됩니다.</div></div></figure></div></div></section>
+<div class="v-prog"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><em></em></div><section class="v-sum"><h2>정리하면</h2><div class="v-two"><div class="ok"><h3>잘 되는 조건</h3><ul><li>명세 → 공통 기반 → 기능 병렬 개발로 PR 56개를 충돌 없이 병합</li><li>같은 기록·모델 결과 재사용으로 중복 계산 방지</li><li>CPU에서도 예측 0.14초 (목표 3초)</li><li>대기자 → 스태프 승인, 개발팀 403 같은 권한 분리</li></ul></div><div class="ng"><h3>어려운 조건</h3><ul><li><b>동시 요청</b>: 예측이 몰리면 다른 API까지 느려짐 (워커 분리는 설계 단계)</li><li>성인·다른 병원 X-ray에서의 모델 성능은 확인하지 않음</li><li>배포(AWS)와 배포 후 QA는 계획 단계</li></ul></div></div>
+<div class="v-next"><h3>다음 실험</h3><ol><li>Redis 작업 큐 + AI 워커 분리를 구현하고 동시 요청 부하 테스트</li><li>AWS EC2 + Docker Compose + Nginx 배포, 배포 서버에서 기능별 체크리스트로 QA</li><li>성인 흉부 X-ray(NIH)로 모델 외부 검증 후 모델 버전 교체 흐름 만들기</li></ol></div></section>
+<section class="v-more"><h2>자세히 보기</h2><p>질문 정의, 데이터와 한계, 미리 정한 판정 기준, 모든 그래프와 표, 참고문헌</p></section><nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 영상의학과 판독 전, 의료진이 <b>폐렴이 의심되는 X-ray를 먼저 확인</b>할 수 있게 AI 예측과 근거 위치를 진료기록 옆에 보여 준다.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">누가 쓰나</h3><p>병원 의료진(스태프 권한). 가입하면 "대기자"로 시작하고, 관리자가 승인해야 환자 정보를 볼 수 있습니다. 개발팀 계정은 환자를 등록할 수 없습니다(403).</p></div>
+<div class="card"><h3 style="margin-top:0">팀과 역할</h3><p>엄태은(팀장): AI 모델 서빙(worker), 공통 기반 코드, 도커, Git 관리·리뷰 · 장성은: DB 모델·마이그레이션, 회원·환자 API, 예측 API · 김민준: 마이페이지 명세, 예측 결과 목록 API · 여현지: 관리자 회원 관리, 환자 목록·상세·수정</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>서비스 구성</td><td>FastAPI(Pydantic v2, SQLAlchemy 2.0 async, Alembic) · MySQL 8.0 · PyTorch ResNet18 + Grad-CAM · Docker Compose · uv</td></tr><tr><td>DB 테이블</td><td>users · patients · medical_records · xray_images · ai_analysis_results (ERD 5개 모델)</td></tr><tr><td>인증</td><td>JWT 액세스 토큰 30분 + HttpOnly 리프레시 토큰 7일, argon2 비밀번호 해싱</td></tr><tr><td>AI 모델</td><td>폐렴 분류 ResNet18(final_resnet18.pth). 서버 시작 시 한 번만 메모리에 올리고 학습 때와 같은 전처리 적용</td></tr><tr><td>요구사항</td><td>예측 응답 3초 이내, 모델 Recall 0.90 이상, 요구사항 ID(REQ-USER-001 등)를 API 명세마다 연결</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>환자 X-ray는 저장소에 올리지 않았습니다.</b> media 폴더와 .env(DB 비밀번호, SECRET_KEY)는 .gitignore로 막고, 화면 캡처는 테스트 계정·공개 샘플 X-ray만 썼습니다.</li><li>모델은 공개 소아 흉부 X-ray로 학습했습니다. 성인 X-ray나 다른 병원 장비 사진에서는 성능을 확인하지 않았습니다.</li><li>예측이 웹 서버 안에서 돌아서, 요청이 몰리면 다른 API까지 느려지는 구조입니다. 워커 분리는 설계까지 진행했습니다.</li></ul>
+
+<dl class="terms"><dt>Grad-CAM</dt><dd>모델이 "폐렴"이라고 판단할 때 사진의 어느 부분을 많이 봤는지 색으로 표시한 지도.</dd><dt>3계층 구조</dt><dd>라우터(요청·응답) → 서비스(업무 규칙) → 저장소(DB 읽기·쓰기)로 역할을 나눈 코드 구조.</dd><dt>Check-then-Act 경쟁 상태</dt><dd>"결과가 있나 확인 → 없으면 계산 → 저장"이 한 덩어리가 아니라, 동시에 두 요청이 들어오면 둘 다 계산해 버리는 문제.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">9일 동안 웹 서비스를 만드는 과정을 단계로 나누고, 명세를 먼저 확정한 뒤 기능별로 동시에 개발했습니다.</p>
+<ol class="flow"><li><b>팀 규칙 · 브랜치 전략</b><span>코어 타임, 1인 1PR 이상, Git Flow 간소화 (feature → develop → main)</span></li><li><b>API 명세</b><span>프론트 템플릿이 실제로 부르는 주소·필드에 맞춰 작성</span></li><li><b>공통 기반 먼저</b><span>설정·DB 세션·인증 의존성·예외 처리·파일 저장을 먼저 병합</span></li><li><b>기능 병렬 개발</b><span>User → 환자·진료기록 → AI 예측 (PR #1~#56)</span></li><li><b>도커</b><span>Dockerfile + Compose, MySQL healthcheck 후 FastAPI 시작</span></li><li><b>QA · 아키텍처</b><span>화면 20개 호출 직접 확인, Redis 워커 분리 설계</span></li></ol>
+
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>같은 기록·같은 모델 결과는 다시 계산하지 않는다</td><td>DB에 결과가 있으면 바로 200</td><td>재사용 → 중복 계산·중복 행 방지</td><td><span class="v ok">채택</span></td></tr><tr><td>3계층 구조로 역할을 나눈다</td><td>라우터·서비스·저장소 분리</td><td>권한 확인은 의존성(CurrentStaff 등)으로 통일</td><td><span class="v ok">채택</span></td></tr><tr><td>예측 응답 3초 이내</td><td>로컬 CPU 측정</td><td>첫 예측 0.69초 · 이후 0.14초</td><td><span class="v ok">채택</span></td></tr><tr><td>명세를 먼저 확정하면 연결 수정이 줄어든다</td><td>화면 연결 때 수정 0건</td><td>20개 호출 모두 수정 없이 동작</td><td><span class="v ok">채택</span></td></tr><tr><td>AI 추론을 별도 워커로 분리 (Redis 작업 큐)</td><td>구현·부하 테스트</td><td>설계까지 완료, 구현은 다음 단계</td><td><span class="v hold">보류</span></td></tr></tbody></table></div>
+<h3 class="sub">분석 그래프</h3><figure class="img"><a href="bo_predict.png" target="_blank" rel="noopener"><img src="bo_predict.png" alt="진료기록 상세와 AI 예측 결과. X-ray를 올린 기록에서 &quot;AI 예측 결과보기&quot;를 누르면 폐렴 여부, 확신도(Confidence), 사용한 모델 버전이 표로 쌓입니다. 같은 기록·같은 모델이면 저장된 결과를 다시 보여 줍니다." loading="lazy"></a><figcaption>진료기록 상세와 AI 예측 결과. X-ray를 올린 기록에서 "AI 예측 결과보기"를 누르면 폐렴 여부, 확신도(Confidence), 사용한 모델 버전이 표로 쌓입니다. 같은 기록·같은 모델이면 저장된 결과를 다시 보여 줍니다.</figcaption></figure><figure class="img"><a href="bo_architecture.png" target="_blank" rel="noopener"><img src="bo_architecture.png" alt="Redis 기반 워커 분리 설계(9일차). FastAPI는 요청 접수·DB 저장만 하고, 예측은 작업 큐(List)에 넣어 AI 워커가 꺼내 처리합니다. SET NX 잠금 키로 같은 요청을 한 번만 처리하고, 처리 중 목록으로 워커가 죽어도 작업을 되살리며, 결과는 Pub/Sub으로 돌려받습니다." loading="lazy"></a><figcaption>Redis 기반 워커 분리 설계(9일차). FastAPI는 요청 접수·DB 저장만 하고, 예측은 작업 큐(List)에 넣어 AI 워커가 꺼내 처리합니다. SET NX 잠금 키로 같은 요청을 한 번만 처리하고, 처리 중 목록으로 워커가 죽어도 작업을 되살리며, 결과는 Pub/Sub으로 돌려받습니다.</figcaption></figure><figure class="img"><a href="bo_erd.png" target="_blank" rel="noopener"><img src="bo_erd.png" alt="DB 설계(ERD). 사용자 · 환자 · 진료기록 · X-ray 이미지 · AI 분석 결과 5개 테이블. 분석 결과는 진료기록과 모델 버전 단위로 저장해 재사용합니다." loading="lazy"></a><figcaption>DB 설계(ERD). 사용자 · 환자 · 진료기록 · X-ray 이미지 · AI 분석 결과 5개 테이블. 분석 결과는 진료기록과 모델 버전 단위로 저장해 재사용합니다.</figcaption></figure><figure class="img"><a href="bo_patients.png" target="_blank" rel="noopener"><img src="bo_patients.png" alt="환자 목록과 검색(이름·성별·나이). 스태프 권한으로 로그인해야 보입니다." loading="lazy"></a><figcaption>환자 목록과 검색(이름·성별·나이). 스태프 권한으로 로그인해야 보입니다.</figcaption></figure><figure class="img"><a href="bo_record.png" target="_blank" rel="noopener"><img src="bo_record.png" alt="진료기록 등록. X-ray를 올리면 미리보기가 나오고, 저장하면 환자 상세의 진료기록 목록에 쌓입니다." loading="lazy"></a><figcaption>진료기록 등록. X-ray를 올리면 미리보기가 나오고, 저장하면 환자 상세의 진료기록 목록에 쌓입니다.</figcaption></figure><figure class="img"><a href="bo_role.png" target="_blank" rel="noopener"><img src="bo_role.png" alt="관리자 회원 관리. 가입한 사람은 &quot;대기자&quot;로 시작하고, 관리자가 스태프로 승인합니다." loading="lazy"></a><figcaption>관리자 회원 관리. 가입한 사람은 "대기자"로 시작하고, 관리자가 스태프로 승인합니다.</figcaption></figure><figure class="img"><a href="bo_403.png" target="_blank" rel="noopener"><img src="bo_403.png" alt="권한 테스트. 개발팀 계정으로 환자를 등록하면 403으로 막힙니다." loading="lazy"></a><figcaption>권한 테스트. 개발팀 계정으로 환자를 등록하면 403으로 막힙니다.</figcaption></figure><figure class="img"><a href="bo_docker.png" target="_blank" rel="noopener"><img src="bo_docker.png" alt="Docker로 띄운 서버의 /healthcheck 응답. MySQL이 준비된 뒤 FastAPI가 시작되고, 시작할 때 테이블을 만듭니다." loading="lazy"></a><figcaption>Docker로 띄운 서버의 /healthcheck 응답. MySQL이 준비된 뒤 FastAPI가 시작되고, 시작할 때 테이블을 만듭니다.</figcaption></figure><h3 class="sub">핵심 수치</h3><div class="tw"><table class=""><thead><tr><th>지금 구조의 문제 (6일차)</th><th>원인</th><th>결과</th></tr></thead><tbody><tr><td>예측 요청이 한 줄로 밀림</td><td>Grad-CAM 훅 때문에 predict()가 Lock으로 한 번에 하나씩 실행</td><td>동시에 10명이 누르면 10번째는 앞의 9건을 기다림</td></tr><tr><td>다른 API까지 느려짐</td><td>AI 추론이 웹 서버와 같은 프로세스·CPU를 나눠 씀</td><td>예측이 몰리면 로그인·환자 목록도 늦어짐</td></tr><tr><td>서버를 늘리기 어려움</td><td>웹 서버 프로세스마다 모델을 따로 메모리에 올림</td><td>workers 4면 모델 메모리도 4배</td></tr><tr><td>같은 요청이 두 번 처리됨</td><td>확인→계산→저장이 한 덩어리가 아님 (Check-then-Act)</td><td>두 번 클릭하면 결과 행이 2개</td></tr><tr><td>장애가 번짐</td><td>모델 오류·메모리 부족이 웹 서버 안에서 발생</td><td>AI 문제로 웹 서버 전체가 죽을 수 있음</td></tr></tbody></table></div><div class="tw"><table class=""><thead><tr><th>도커로 띄우며 만난 문제</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>빌드 중 Docker 엔진이 멈춤</td><td>PyTorch 등 큰 패키지를 동시에 풀며 메모리 부족</td><td>하나씩 설치 + 바이트코드 미리 컴파일 제외 → 이미지 3.2GB → 1.6GB</td></tr><tr><td>MySQL에 너무 일찍 접속</td><td>초기화용 임시 서버 상태에서 healthcheck 통과</td><td>healthcheck를 TCP ping으로 바꾸고 restart: on-failure</td></tr><tr><td>Access denied</td><td>터미널에 남은 예전 .env 값으로 DB 계정 생성</td><td>환경 변수 삭제 후 DB 볼륨 재생성</td></tr><tr><td>비밀번호 알림 버그 (#52)</td><td>현재 비밀번호가 틀려도 규칙 위반 문장이 뜸</td><td>Network 탭으로 422/400 구분 확인 후 수정</td></tr></tbody></table></div>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>명세 → 공통 기반 → 기능 병렬 개발 순서로 충돌 없이 PR 56개 병합</li><li>같은 기록·모델 결과 재사용으로 중복 계산 방지</li><li>CPU에서도 예측 0.14초 (목표 3초)</li><li>대기자 → 스태프 승인, 개발팀 403 같은 권한 분리</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>동시 요청</b>: 예측이 몰리면 다른 API까지 느려짐 (워커 분리는 설계 단계)</li><li>성인·다른 병원 X-ray에서의 모델 성능은 확인하지 않음</li><li>배포(AWS)와 배포 후 QA는 계획 단계</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">실제 병원 시스템에 붙이려면 화면이 아니라 연동·보안·책임부터 풀어야 합니다.</p>
+<div class="apply"><div class="card"><span class="lab">워크플로</span><h4>PACS · EMR 연동</h4><p>지금은 X-ray를 직접 올리는 방식입니다. 병원에서는 영상 저장 시스템(PACS)에서 자동으로 받아 오고, 결과를 EMR 진료기록에 돌려줘야 의료진이 두 번 입력하지 않습니다.</p></div><div class="card"><span class="lab">보안</span><h4>환자 정보 보호</h4><p>환자 영상과 개인정보는 암호화 저장, 접근 기록(감사 로그), 병원 내부망 배포가 필요합니다. 비밀 키와 환자 파일을 저장소에 올리지 않는 규칙은 이번에 처음부터 지켰습니다.</p></div><div class="card"><span class="lab">인허가</span><h4>AI 판독 보조는 의료기기</h4><p>폐렴 의심을 표시하는 소프트웨어는 의료기기(진단 보조)에 해당할 가능성이 큽니다. 모델 버전을 결과마다 저장한 이유도, 어떤 모델이 낸 결과인지 추적할 수 있어야 하기 때문입니다.</p></div><div class="card"><span class="lab">운영</span><h4>사용자가 늘어날 때</h4><p>워커 분리 설계대로 AI 워커를 따로 늘리고, 웹 서버 이미지에서는 PyTorch를 빼서 가볍게 만드는 것이 다음 단계입니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>Redis 작업 큐 + AI 워커 분리를 구현하고 동시 요청 부하 테스트</li><li>AWS EC2 + Docker Compose + Nginx 배포, 배포 서버에서 기능별 체크리스트로 QA</li><li>성인 흉부 X-ray(NIH)로 모델 외부 검증 후 모델 버전 교체 흐름 만들기</li><li>PR 템플릿에 "base 브랜치 확인"과 테스트 결과 첨부 규칙 추가</li></ol>
+<h3>참고</h3><ul class="refs"><li>팀 저장소: github.com/ten-infosec/Oz_codingSchool (README · docs/1~9일차 설계 문서 · PR #1~#56)</li><li>모델: 소아 흉부 X-ray 폐렴 분류 ResNet18 (Kermany et al. 2018, CC BY 4.0)</li></ul>
+</div></section>
+
+<footer><div class="wrap">오즈코딩스쿨 AI 헬스케어 7기 웹 PBL · 팀장 엄태은 · 장성은 · 김민준 · 여현지.<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+<div class="v-zoom"><img alt=""></div><script>
+(()=>{const steps=[...document.querySelectorAll('.v-step')],figs=[...document.querySelectorAll('.v-fig')],dots=[...document.querySelectorAll('.v-prog i')],prog=document.querySelector('.v-prog'),lab=document.querySelector('.v-prog em');
+const set=i=>{steps.forEach((s,k)=>s.classList.toggle('on',k===i));figs.forEach((f,k)=>f.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i));if(lab)lab.textContent=steps[i]?.dataset.t||''};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)set(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});steps.forEach(s=>io.observe(s));set(0);
+const st=document.querySelector('.v-stage');new IntersectionObserver(es=>es.forEach(e=>prog.classList.toggle('show',e.isIntersecting)),{threshold:0}).observe(st);
+// count-up
+document.querySelectorAll('.v-nums b').forEach(b=>{const t=b.textContent,m=t.match(/^([^\d−\-+]*)([−\-+]?)(\d+(?:[.,]\d+)?)(.*)$/);if(!m)return;const dec=(m[3].split('.')[1]||'').length,end=parseFloat(m[3].replace(',',''));let s=null;
+const go=ts=>{s=s||ts;const k=Math.min(1,(ts-s)/1400),e=1-Math.pow(1-k,3);b.textContent=m[1]+m[2]+(end*e).toFixed(dec)+m[4];if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)});
+// zoom
+const z=document.querySelector('.v-zoom'),zi=z.querySelector('img');document.querySelectorAll('.v-fig img,.v-mfig img').forEach(i=>i.addEventListener('click',()=>{zi.src=i.src;z.style.display='flex'}));z.addEventListener('click',()=>z.style.display='none');
+})();
+</script><script>(()=>{const im=[...document.querySelectorAll('.bo-body img')],st=[...document.querySelectorAll('.bo-steps span')],u=document.querySelector('.bo-url');
+const urls=['127.0.0.1:8000/patients','127.0.0.1:8000/patients/3/medical-records/create','127.0.0.1:8000/medical-records/1','127.0.0.1:8000/patients/create'];let k=0;
+setInterval(()=>{k=(k+1)%im.length;im.forEach((x,i)=>x.classList.toggle('on',i===k));st.forEach((x,i)=>x.classList.toggle('on',i===k));u.textContent=urls[k]},3200)})();</script></body></html>
