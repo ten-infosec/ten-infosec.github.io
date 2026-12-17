@@ -15,36 +15,60 @@ a{color:#333}a:hover{color:#B3261E}
 <div style="background: #F5F5F2; color: #333333; font-family: 'Noto Sans KR', sans-serif; min-height: 100vh">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
 
-<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; border-bottom: 1px solid #D9D9D4">
-<a href="#top" style="text-decoration: none; font-weight: 700; font-size: 17px">엄태은</a>
-<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px">
-<a href="#research" style="text-decoration: none">프로젝트</a>
-<a href="#products" style="text-decoration: none">서비스</a>
-
-<a href="#contact" style="text-decoration: none">연락</a>
-<a href="https://claude.ai/artifact/BfuyqmqAMtw8brCdkHZmmG" style="text-decoration: none; color: #B3261E">3D 전시관 →</a>
-</nav>
-</header>
-
-<section id="top" style="padding: 96px 0 80px; display: flex; flex-direction: column; gap: 28px">
-<h1 style="margin: 0; font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 60px; line-height: 1.25; letter-spacing: -0.02em">엄태은</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.75; color: #555550; max-width: 680px">오즈코딩스쿨 AI 헬스케어 7기에서 공부하고 있습니다. 흉부 X-ray와 망막 사진으로 분류 모델을 만들었고, 요즘은 그 모델을 병원 화면에 붙이는 작업을 하고 있어요.</p>
-<a href="#research" style="align-self: flex-start; text-decoration: none; font-size: 15px; padding: 12px 22px; border: 1px solid #333333; border-radius: 999px">프로젝트 보기</a>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; border-top: 1px solid #333333">
-<div style="padding: 24px 24px 0 0; display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 32px; font-weight: 500">0.747 → 0.941</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6B6B66">흉부 X-ray 폐렴 분류 정확도 (DACON)</p>
-</div>
-<div style="padding: 24px 24px 0; border-left: 1px solid #D9D9D4; display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 32px; font-weight: 500">3명 → 24명</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6B6B66">다시 학습한 모델이 놓친 폐렴 환자 수. 정확도는 올랐는데 이 숫자는 늘었습니다</p>
-</div>
-<div style="padding: 24px 0 0 24px; border-left: 1px solid #D9D9D4; display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 32px; font-weight: 500">0.66 → 0.72</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #6B6B66">망막 모델을 다른 병원(IDRiD) 사진으로 평가한 점수</p>
-</div>
-</div>
+<style>
+.bx-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.bx-nav nav{display:flex;gap:28px;font-size:15px}.bx-nav a{text-decoration:none}
+.bx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(170px,calc((100vh - 120px)/3)));gap:14px;padding:4px 0 56px}
+.t{position:relative;border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:#333;opacity:0;transform:translateY(18px);animation:bxin .7s cubic-bezier(.2,.7,.2,1) forwards}
+.t:nth-child(2){animation-delay:.08s}.t:nth-child(3){animation-delay:.16s}.t:nth-child(4){animation-delay:.24s}.t:nth-child(5){animation-delay:.32s}.t:nth-child(6){animation-delay:.4s}.t:nth-child(7){animation-delay:.48s}.t:nth-child(8){animation-delay:.56s}
+@keyframes bxin{to{opacity:1;transform:none}}
+.intro{grid-column:span 2;grid-row:span 2;padding:34px 36px;display:flex;flex-direction:column;justify-content:space-between}
+.intro .who{display:flex;gap:20px;align-items:center}
+.intro .who img{width:84px;height:118px;border-radius:12px;object-fit:cover}
+.intro .kick{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;color:#B3261E}
+.intro h1{margin:0;font-family:'Gowun Batang',serif;font-size:clamp(34px,3.3vw,48px);line-height:1.28;letter-spacing:-.02em}
+.intro p{margin:0;color:#666;font-size:15px;line-height:1.7}
+.intro .btns{display:flex;gap:10px;flex-wrap:wrap}
+.intro .btns a{text-decoration:none;font-size:15px;padding:11px 20px;border-radius:999px;border:1px solid #333}
+.intro .btns a.pri{background:#333;color:#fff}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.img:hover img{transform:scale(1.05)}
+.t:hover{box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.dark{background:#111}.dark img{object-fit:contain}.tall img{object-fit:contain;transform:scale(1.5)}.img.tall:hover img{transform:scale(1.56)}
+.tall{grid-row:span 2}
+.shade{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(transparent,rgba(10,10,10,.82))}
+.lab{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;font-size:14px;line-height:1.45}
+.lab b{display:block;font-size:26px;font-weight:500;margin-bottom:2px}
+.lab .kind{display:inline-block;font-size:11px;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.16);margin-bottom:8px}
+.light img{object-position:top left}
+.kb img{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.5)}to{transform:scale(1.6) translate(-1.5%,-1%)}}
+.count{background:#111;color:#eee;padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.count .row{display:flex;gap:26px}.count b{font-family:'IBM Plex Mono',monospace;font-size:44px;font-weight:500;display:block}
+.count small{font-size:13px;color:#aaa}
+@media (max-width:900px){.bx{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(210px,auto);gap:10px}.intro{grid-column:span 2;grid-row:auto;padding:24px;gap:22px}.intro h1{font-size:30px}.bx-nav nav{gap:16px;font-size:14px}.bx-nav nav a:last-child{display:none}.lab b{font-size:21px}.lab{font-size:13px;left:14px;right:14px;bottom:12px}.count b{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.t,.kb img{animation:none;opacity:1;transform:none}}
+</style>
+<header class="bx-nav"><a href="#top" style="font-weight:700;font-size:17px">엄태은</a>
+<nav><a href="#research">프로젝트</a><a href="#products">서비스</a><a href="#contact">연락</a><a href="https://claude.ai/artifact/BfuyqmqAMtw8brCdkHZmmG" style="color:#B3261E">3D 전시관 →</a></nav></header>
+<section id="top" class="bx">
+<div class="t intro"><div class="who"><img src="assets/home/me.jpg" alt="엄태은 사진"><div><div class="kick">HEALTHCARE AI</div><div style="font-size:21px;font-weight:700;margin:4px 0 2px">엄태은</div><p style="font-size:14px">오즈코딩스쿨 AI 헬스케어 7기</p></div></div>
+<h1>의료 데이터로<br>병원 화면을 만듭니다</h1>
+<p>흉부 X-ray·망막·내시경 사진으로 모델을 만들고, 어디서 틀리는지까지 확인한 뒤 의료진과 환자가 쓰는 화면에 붙입니다.</p>
+<div class="btns"><a class="pri" href="#research">프로젝트 보기</a><a href="#contact">연락하기</a></div></div>
+<a class="t img dark tall kb" href="https://ten-infosec.github.io/xray-gradcam-story/web/"><img src="assets/home/d0dff53be6.jpg" alt="소아 흉부 X-ray 폐렴 분류 · 정확도" ><span class="shade"></span><span class="lab"><b class="mono" data-count="0.941">0.941</b>소아 흉부 X-ray 폐렴 분류 · 정확도</span></a>
+<a class="t img dark" href="https://ten-infosec.github.io/projects/retina-dr/"><img src="assets/home/fdb7d37e9a.jpg" alt="당뇨망막병증 등급 · QWK" ><span class="shade"></span><span class="lab"><b class="mono" data-count="0.901">0.901</b>당뇨망막병증 등급 · QWK</span></a>
+<a class="t img " href="https://ten-infosec.github.io/projects/polyp-segmentation/"><img src="assets/home/668a7a9b3c.jpg" alt="대장 내시경 용종 경계 · Dice" ><span class="shade"></span><span class="lab"><b class="mono" data-count="0.84">0.84</b>대장 내시경 용종 경계 · Dice</span></a>
+<a class="t img light" href="#products"><img src="assets/home/be8e058f93.jpg" alt="병동 환자 악화 조기 경보" ><span class="shade"></span><span class="lab"><span class="kind">서비스</span><b class="mono" data-count="Veille">Veille</b>병동 환자 악화 조기 경보</span></a>
+<a class="t img light" href="#products"><img src="assets/home/4c2d3704bf.jpg" alt="외국인 건강 상담·병원 찾기" ><span class="shade"></span><span class="lab"><span class="kind">서비스</span><b class="mono" data-count="Parcours">Parcours</b>외국인 건강 상담·병원 찾기</span></a>
+<a class="t img light" href="#products"><img src="assets/home/4288e03347.jpg" alt="진료실 대화 → 차트 초안" ><span class="shade"></span><span class="lab"><span class="kind">서비스</span><b class="mono" data-count="Écoute">Écoute</b>진료실 대화 → 차트 초안</span></a>
+<div class="t count"><small>결과 페이지와 시연영상까지</small><div class="row"><div><b data-count="15">15</b><small>프로젝트</small></div><div><b data-count="3">3</b><small>서비스 시안</small></div></div></div>
 </section>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('[data-count]').forEach(function(el){var t=el.dataset.count,v=parseFloat(t);if(isNaN(v))return;var d=(t.split('.')[1]||'').length,s=performance.now(),D=1300;
+function f(n){var p=Math.min(1,(n-s)/D),e=1-Math.pow(1-p,3);el.textContent=(v*e).toFixed(d);if(p<1)requestAnimationFrame(f)}el.textContent=(0).toFixed(d);setTimeout(function(){s=performance.now();requestAnimationFrame(f)},350)});})();
+</script>
 
 <section id="research" style="padding: 72px 0; border-top: 1px solid #D9D9D4; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
