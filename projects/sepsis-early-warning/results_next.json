@@ -116,43 +116,41 @@
   ]
  },
  "in19": {
-  "n_inputs": 18,
-  "n_features": 77,
-  "auroc_A": 0.7819,
-  "auroc_B": 0.7313,
-  "util_B": 0.1747,
+  "n_inputs": 16,
+  "n_features": 69,
+  "auroc_A": 0.7934,
+  "auroc_B": 0.7398,
+  "util_B": 0.1746,
   "base_features": 158,
   "alarm": [
-   0.609,
-   0.37
+   0.708,
+   0.475
   ]
  },
  "in19_imp": {
-  "O2Sat": 3.1,
-  "Chloride": 3.6,
-  "Age": 3.7,
-  "Potassium": 3.8,
-  "DBP": 4.5,
-  "HCO3": 4.6,
-  "HR": 4.7,
-  "BUN": 4.8,
-  "Glucose": 5.1,
-  "Hgb": 5.4,
-  "Resp": 5.6,
-  "Platelets": 5.9,
-  "WBC": 6.9,
+  "O2Sat": 3.3,
+  "Age": 4.2,
+  "HCO3": 4.7,
+  "pH": 4.8,
+  "Potassium": 5.1,
+  "DBP": 5.5,
+  "HR": 5.9,
+  "Lactate": 6.6,
+  "Resp": 6.9,
+  "WBC": 7.0,
   "SBP": 7.2,
-  "Lactate": 7.3,
-  "Temp": 9.3,
-  "Creatinine": 14.6
+  "Platelets": 7.5,
+  "Creatinine": 8.1,
+  "Temp": 9.9,
+  "Hct": 13.2
  },
  "gru": {
-  "auroc_A": 0.8288,
-  "auroc_B": 0.79,
-  "util_B": 0.2904,
-  "train_sec": 56
+  "auroc_A": 0.8204,
+  "auroc_B": 0.7913,
+  "util_B": 0.2615,
+  "train_sec": 62
  },
  "gru_lgb_mean": {
-  "auroc_B": 0.7904
+  "auroc_B": 0.7917
  }
 }
