@@ -1,0 +1,174 @@
+{
+ "scores": [
+  {
+   "method": "고정 문장 (Day 1)",
+   "BLEU1": 0.431,
+   "BLEU4": 0.1564,
+   "ROUGE_L": 0.3105,
+   "finding_F1": 0.0
+  },
+  {
+   "method": "검색 top-1 · ImageNet (Day 1)",
+   "BLEU1": 0.3781,
+   "BLEU4": 0.1105,
+   "ROUGE_L": 0.2576,
+   "finding_F1": 0.1511
+  },
+  {
+   "method": "검색 top-1 · 흉부 X-ray 특징",
+   "BLEU1": 0.3632,
+   "BLEU4": 0.1005,
+   "ROUGE_L": 0.2524,
+   "finding_F1": 0.0925
+  },
+  {
+   "method": "분류기 → 문장 조립",
+   "BLEU1": 0.3924,
+   "BLEU4": 0.1354,
+   "ROUGE_L": 0.2901,
+   "finding_F1": 0.1516
+  },
+  {
+   "method": "정답 소견으로 조립 (상한)",
+   "BLEU1": 0.4258,
+   "BLEU4": 0.1534,
+   "ROUGE_L": 0.3083,
+   "finding_F1": 1.0
+  }
+ ],
+ "per_finding_f1": {
+  "고정 문장 (Day 1)": {
+   "cardiomegaly": 0.0,
+   "effusion": 0.0,
+   "pneumothorax": 0.0,
+   "opacity": 0.0,
+   "edema": 0.0,
+   "atelectasis": 0.0,
+   "nodule_mass": 0.0,
+   "fracture": 0.0
+  },
+  "검색 top-1 · ImageNet (Day 1)": {
+   "cardiomegaly": 0.167,
+   "effusion": 0.182,
+   "pneumothorax": 0.0,
+   "opacity": 0.162,
+   "edema": 0.444,
+   "atelectasis": 0.2,
+   "nodule_mass": 0.054,
+   "fracture": 0.0
+  },
+  "검색 top-1 · 흉부 X-ray 특징": {
+   "cardiomegaly": 0.182,
+   "effusion": 0.0,
+   "pneumothorax": 0.0,
+   "opacity": 0.209,
+   "edema": 0.222,
+   "atelectasis": 0.127,
+   "nodule_mass": 0.0,
+   "fracture": 0.0
+  },
+  "분류기 → 문장 조립": {
+   "cardiomegaly": 0.263,
+   "effusion": 0.273,
+   "pneumothorax": 0.0,
+   "opacity": 0.328,
+   "edema": 0.0,
+   "atelectasis": 0.293,
+   "nodule_mass": 0.056,
+   "fracture": 0.0
+  },
+  "정답 소견으로 조립 (상한)": {
+   "cardiomegaly": 1.0,
+   "effusion": 1.0,
+   "pneumothorax": 1.0,
+   "opacity": 1.0,
+   "edema": 1.0,
+   "atelectasis": 1.0,
+   "nodule_mass": 1.0,
+   "fracture": 1.0
+  }
+ },
+ "classifier": [
+  {
+   "finding": "심비대",
+   "시험 양성": 18,
+   "AUROC": 0.878,
+   "예측 양성": 20,
+   "F1": 0.263
+  },
+  {
+   "finding": "흉수",
+   "시험 양성": 17,
+   "AUROC": 0.892,
+   "예측 양성": 5,
+   "F1": 0.273
+  },
+  {
+   "finding": "기흉",
+   "시험 양성": 5,
+   "AUROC": 0.576,
+   "예측 양성": 0,
+   "F1": 0.0
+  },
+  {
+   "finding": "폐 음영",
+   "시험 양성": 64,
+   "AUROC": 0.701,
+   "예측 양성": 64,
+   "F1": 0.328
+  },
+  {
+   "finding": "폐부종",
+   "시험 양성": 6,
+   "AUROC": 0.783,
+   "예측 양성": 0,
+   "F1": 0.0
+  },
+  {
+   "finding": "무기폐",
+   "시험 양성": 34,
+   "AUROC": 0.756,
+   "예측 양성": 48,
+   "F1": 0.293
+  },
+  {
+   "finding": "결절/종괴",
+   "시험 양성": 9,
+   "AUROC": 0.534,
+   "예측 양성": 133,
+   "F1": 0.056
+  },
+  {
+   "finding": "골절",
+   "시험 양성": 6,
+   "AUROC": 0.414,
+   "예측 양성": 65,
+   "F1": 0.0
+  }
+ ],
+ "thresholds": {
+  "cardiomegaly": 0.7567894458770752,
+  "effusion": 0.7759741976857185,
+  "pneumothorax": 1.01,
+  "opacity": 0.6507261633872985,
+  "edema": 1.01,
+  "atelectasis": 0.6397944137454032,
+  "nodule_mass": 0.5152104079723359,
+  "fracture": 0.5627989649772643
+ },
+ "bank": {
+  "cardiomegaly": "Mild cardiomegaly.",
+  "effusion": "There is a small left pleural effusion.",
+  "pneumothorax": "There is a large hydropneumothorax within the left chest.",
+  "opacity": "Lungs are expanded and clear airspace disease.",
+  "edema": "Cannot exclude early pulmonary edema.",
+  "atelectasis": "Lung volumes are low with central bronchovascular crowding and patchy basilar atelectasis..",
+  "nodule_mass": "Bony overlap in the lung apices could obscure a small pulmonary nodule.",
+  "fracture": "Old right rib fractures."
+ },
+ "H4": -0.0586,
+ "H5": [
+  0.0005,
+  0.0249
+ ]
+}
