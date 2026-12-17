@@ -89,7 +89,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font
 <h1>중환자실 사망 위험 예측</h1>
 <p class="q">중환자실 입실 후 쌓이는 <b>활력징후·혈액검사·의식 상태</b>만으로 병원 내 사망 위험을 매겨, 의료진이 <b>누구를 먼저 다시 볼지</b> 정하도록 도울 수 있을까?</p>
 <div class="nums"><div><b>0.862</b><span>세트 C AUROC (상용 병동 모델과 같은 18가지 입력, 48시간)</span></div><div><b>0.658</b><span>같은 환자에서 SAPS-I (입실 첫날)</span></div><div><b>0.800</b><span>입실 12시간 기록만으로</span></div><div><b>62%</b><span>위험 상위 20%가 담는 사망 환자</span></div></div>
-<div class="btns"><a class="dark" href="mor_icu.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a><a class="" href="mor_scores_setC.json">Veille용 6시간 간격 점수 (세트 C)</a></div>
+<div class="btns"><a class="dark" href="https://ten-infosec.github.io/videos/icu-mortality-demo.mp4" target=_blank rel=noopener>▶ 시연영상</a><a class="" href="mor_icu.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a><a class="" href="mor_scores_setC.json">Veille용 6시간 간격 점수 (세트 C)</a></div>
 </div>
 <div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>중환자실 환자 7명 중 1명은 병원에서 사망합니다. 입실 뒤 쌓이는 혈압·맥박·체온·의식 상태와 혈액검사 18가지만 보고 위험 순서로 줄을 세웠더니, 처음 보는 환자 3,769명에서 AUROC 0.86로 병원에서 쓰는 중증도 점수 SAPS-I(0.66)보다 훨씬 정확했습니다. 위험이 높은 상위 20%만 다시 살펴도 실제 사망 환자 62%를 담습니다. 입실 12시간 기록만으로도 0.80였고, 기록이 쌓일수록 좋아졌습니다. 이 모델의 6시간 간격 점수를 Veille 화면의 사망 점수 리플레이에 쓸 수 있게 따로 저장했습니다.</p></div></div>
 <nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
