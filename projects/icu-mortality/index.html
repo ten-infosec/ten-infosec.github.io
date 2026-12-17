@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중환자실 사망 위험 예측 · 엄태은 프로젝트</title>
+<meta name="description" content="중환자실에 들어온 뒤의 활력징후·검사만으로, 병원에서 사망할 위험을 얼마나 일찍 알 수 있을까?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--card:#FFFFFF;--ink:#333333;--sub:#6B6B66;--line:#D9D9D4;--acc:#B3261E;--soft:#EFEFEB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header.top a{text-decoration:none;font-size:14px;color:var(--sub)}
+.hero{padding:clamp(40px,7vw,88px) 0 40px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 14px}
+h1{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);line-height:1.25;margin:0 0 18px;letter-spacing:-.01em}
+.q{font-size:clamp(18px,2.2vw,21px);line-height:1.7;margin:0;max-width:760px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.nums div{padding:18px 18px 0 0}
+.nums b{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.nums span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.btns a{text-decoration:none;font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.btns a.dark{background:var(--ink);color:#F5F5F2;border-color:var(--ink)}
+.mom{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:20px 24px;margin:8px 0 0}
+.mom b{display:block;font-size:13px;color:var(--acc);letter-spacing:.02em;margin-bottom:4px}
+nav.toc{position:sticky;top:0;z-index:4;background:rgba(245,245,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:48px}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--soft)}
+section.sec{padding:56px 0 8px}
+section.sec>.wrap>h2{font-family:'Gowun Batang',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.3}
+.stage{display:inline-block;font-size:12.5px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px;background:var(--card)}
+.lead{color:var(--sub);margin:4px 0 20px;max-width:760px}
+h3{font-size:19px;margin:32px 0 8px}
+p{margin:.55em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{font-size:13.5px;color:var(--sub);font-weight:500;background:var(--soft)}
+td:first-child{font-weight:500}
+.v{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.v.ok{background:#E3EEE6;color:#2E5E3A}.v.no{background:#F6E3E1;color:#8E1F18}.v.hold{background:#F3EEDF;color:#7A5A12}
+figure{margin:18px 0}
+figure.chart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.br{display:grid;grid-template-columns:minmax(120px,32%) 1fr 64px;gap:10px;align-items:center;font-size:14.5px}
+.bl{text-align:right;line-height:1.35}
+.bt{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);border-left:1px solid var(--line)}
+.bt i{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink);border-radius:0 3px 3px 0}
+.br.hi .bt i{background:var(--acc)}.br.base .bt i{background:#C9C9C4}
+.br.hi .bl{font-weight:700}
+.bv{font-family:'IBM Plex Mono',monospace;font-size:13.5px}
+.br.ax .bt{height:auto;background:none;border:0;display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);font-family:'IBM Plex Mono',monospace}
+@media (max-width:640px){.br{grid-template-columns:1fr 56px;gap:2px 8px}.bl{grid-column:1/-1;text-align:left;font-size:13.5px}.br.ax .bl{display:none}}
+figcaption{font-size:14px;color:var(--sub);margin-bottom:8px}
+figure.img img{width:auto;max-width:100%;max-height:640px;margin:0 auto;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+figure.img figcaption{margin:8px auto 0;max-width:720px;text-align:center}
+.nt{width:100%;border-collapse:collapse;font-size:14.5px}.nt td{padding:7px 4px;border-bottom:1px solid var(--line)}.nt td.nv{text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.nt tr.hi td{color:var(--acc);font-weight:700}.nt tr.base td{color:var(--sub)}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.numgrid figure{margin:0}
+h3.sub{font-size:18px;margin:34px 0 4px}p.subl{margin:0 0 6px;color:var(--sub);font-size:14.5px}
+.cnote{font-size:13.5px;color:var(--sub);margin:6px 0 4px}
+ol.flow{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;counter-reset:f}
+ol.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:f;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;top:12px;right:14px;font-family:'IBM Plex Mono',monospace;color:var(--sub);font-size:13px}
+ol.flow b{display:block;font-size:15px;margin-bottom:4px}
+ol.flow span{font-size:14px;color:var(--sub);line-height:1.6;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .card h4{margin:0 0 6px;font-size:15.5px}
+.two .card ul{margin:0;padding-left:1.1em}.two .card li{margin:.3em 0}
+.good h4{color:#2E5E3A}.bad h4{color:var(--acc)}
+dl.terms{background:var(--soft);border-radius:10px;padding:12px 18px;font-size:14.5px;margin:14px 0}
+dl.terms dt{font-weight:700;margin-top:6px}dl.terms dt:first-child{margin-top:0}
+dl.terms dd{margin:0;color:#444}
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+.apply .card{margin:0}
+.apply .card h4{margin:0 0 6px;font-size:16px}
+.apply .lab{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+ul.refs{font-size:14px;color:var(--sub);padding-left:1.1em}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 48px;font-size:13.5px;color:var(--sub)}
+@media (max-width:640px){table{font-size:13.5px}th,td{padding:8px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">← 엄태은 포트폴리오</a><a href="#q">중환자실 시계열 · PhysioNet/CinC Challenge 2012 · 입실 12,000건 · Veille 사망 점수</a></div></header>
+<div class="wrap hero">
+<p class="kick">중환자실 시계열 · PhysioNet/CinC Challenge 2012 · 입실 12,000건 · Veille 사망 점수</p>
+<h1>중환자실 사망 위험 예측</h1>
+<p class="q">중환자실 입실 후 쌓이는 <b>활력징후·혈액검사·의식 상태</b>만으로 병원 내 사망 위험을 매겨, 의료진이 <b>누구를 먼저 다시 볼지</b> 정하도록 도울 수 있을까?</p>
+<div class="nums"><div><b>0.862</b><span>세트 C AUROC (상용 병동 모델과 같은 18가지 입력, 48시간)</span></div><div><b>0.658</b><span>같은 환자에서 SAPS-I (입실 첫날)</span></div><div><b>0.800</b><span>입실 12시간 기록만으로</span></div><div><b>62%</b><span>위험 상위 20%가 담는 사망 환자</span></div></div>
+<div class="btns"><a class="dark" href="mor_icu.ipynb" download>노트북 내려받기</a><a class="" href="results.json">결과 원본 (JSON)</a><a class="" href="mor_scores_setC.json">Veille용 6시간 간격 점수 (세트 C)</a></div>
+</div>
+<div class="wrap"><div class="mom"><b>1분 설명 · 비전공자용</b><p>중환자실 환자 7명 중 1명은 병원에서 사망합니다. 입실 뒤 쌓이는 혈압·맥박·체온·의식 상태와 혈액검사 18가지만 보고 위험 순서로 줄을 세웠더니, 처음 보는 환자 3,769명에서 AUROC 0.86로 병원에서 쓰는 중증도 점수 SAPS-I(0.66)보다 훨씬 정확했습니다. 위험이 높은 상위 20%만 다시 살펴도 실제 사망 환자 62%를 담습니다. 입실 12시간 기록만으로도 0.80였고, 기록이 쌓일수록 좋아졌습니다. 이 모델의 6시간 간격 점수를 Veille 화면의 사망 점수 리플레이에 쓸 수 있게 따로 저장했습니다.</p></div></div>
+<nav class="toc"><div class="wrap"><a href="#q">1. 임상 질문</a><a href="#data">2. 데이터와 한계</a><a href="#method">방법</a><a href="#valid">3. 검증</a><a href="#apply">4. 실제 적용 한계</a><a href="#next">다음 실험</a></div></nav>
+
+<section class="sec" id="q"><div class="wrap">
+<span class="stage">외부 고객 시야</span><h2>1. 이 모델이 풀려는 임상 질문</h2>
+<p><b>한 문장 질문:</b> 중환자실 의료진이 회진 순서와 집중 관찰 대상을 정할 때, <b>기록만으로 계산한 사망 위험 점수</b>를 참고로 보여 준다.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">누가 쓰나</h3><p>중환자실 전담 의사와 간호사, 신속대응팀. 점수는 진단이 아니라 "다시 볼 사람" 목록을 만드는 데 씁니다.</p></div>
+<div class="card"><h3 style="margin-top:0">Veille의 어디에 들어가나</h3><p>Veille의 사망(MOR) 점수 칸. 지금까지는 예시 공식이었고, 이 모델로 바꾸면 실제 데이터로 학습한 점수가 됩니다. 다만 정답이 "6시간 안 사망"이 아니라 "병원 내 사망"이라 화면 설명도 그렇게 바꿔야 합니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<span class="stage">기술의 원리 시야</span><h2>2. 데이터 출처와 한계</h2>
+<div class="tw"><table class=""><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>출처</td><td>PhysioNet/CinC Challenge 2012 "Predicting Mortality of ICU Patients" (MIMIC-II 기반), ODC-By 1.0</td></tr><tr><td>규모</td><td>성인 중환자실 입실 12,000건 (48시간 이상 머문 환자) · 시계열 변수 33개</td></tr><tr><td>정답(레이블)</td><td>병원 내 사망 = 1 → <b>14.2%</b></td></tr><tr><td>입력</td><td>입실 후 t시간까지의 기록: 변수마다 마지막·처음·최소·최대·평균·측정 횟수·마지막 측정 후 시간 + 나이·성별·중환자실 종류</td></tr><tr><td>나누기</td><td>대회와 같이 세트 A 4,000건 학습 · 세트 C 4,000건 시험 (SAPS-I·SOFA가 있는 3,769건으로 비교)</td></tr></tbody></table></div>
+<h3>이 데이터가 틀릴 수 있는 곳</h3>
+<ul><li><b>사망 시각이 시간 단위로 없습니다.</b> 그래서 Veille가 원래 정한 "6시간 안 사망"이 아니라 "지금까지 기록으로 본 병원 내 사망 위험"을 예측합니다.</li><li>세 세트가 같은 병원(보스턴 BIDMC)에서 무작위로 나눈 것이라 <b>다른 병원 검증이 아닙니다.</b> 패혈증 실험처럼 병원이 바뀌면 점수가 떨어질 수 있습니다.</li><li>48시간 안에 퇴실·사망한 환자는 데이터에서 빠져 있어, 입실 직후 급격히 나빠지는 환자는 다루지 못합니다.</li><li>상용 병동 모델의 19가지 입력 중 CRP가 없고, 산소포화도는 동맥혈(SaO2, 환자 45%만 측정)로 대신했습니다. 호흡수도 28%만 기록돼 있습니다.</li></ul>
+
+<dl class="terms"><dt>AUROC</dt><dd>사망한 환자 1명과 생존한 환자 1명을 뽑았을 때 모델이 사망 환자에게 더 높은 점수를 줄 확률. 0.5는 동전 던지기, 1.0은 완벽.</dd><dt>SAPS-I · SOFA</dt><dd>중환자실에서 쓰는 기존 중증도 점수. 입실 첫날의 최악 수치로 계산합니다. 이 데이터에 함께 들어 있어 같은 환자로 비교했습니다.</dd><dt>보정</dt><dd>모델이 "30%"라고 말한 환자 중 실제로 30%가 사망하는지. 순서(AUROC)와 별개로 봐야 합니다.</dd></dl>
+</div></section>
+
+<section class="sec" id="method"><div class="wrap">
+<h2>방법</h2>
+<p class="lead">트리 모델(LightGBM, 시드 3개 평균)과 로지스틱 회귀를 같은 시험 환자에서 기존 중증도 점수와 비교하고, 기록 시간을 6시간부터 48시간까지 바꿔 가며 언제부터 쓸 만한지 쟀습니다.</p>
+<ol class="flow"><li><b>기록 정리</b><span>침습·비침습 혈압 합치기, 기록 안 됨(-1) 지우기</span></li><li><b>시간 창 특징</b><span>입실 후 t시간까지의 값만 사용 (미래 기록 금지)</span></li><li><b>입력 두 가지</b><span>전체 33개 변수 vs 상용 병동 모델과 같은 18가지</span></li><li><b>학습 · 시험</b><span>세트 A 학습 → 세트 C 시험</span></li><li><b>Veille용</b><span>6시간마다 다시 계산하는 하나의 모델</span></li></ol>
+
+
+</div></section>
+
+<section class="sec" id="valid"><div class="wrap">
+<span class="stage">기술 시야</span><h2>3. 검증: 어떤 조건에서 잘 되고, 어디서 실패하나</h2>
+<p class="lead">결과를 보기 전에 질문과 판정 기준을 먼저 적었습니다. 기각되거나 보류된 질문도 그대로 남겼습니다.</p>
+<div class="tw"><table class="hy"><thead><tr><th>미리 정한 질문</th><th>판정 기준</th><th>결과</th><th>판정</th></tr></thead><tbody><tr><td>H1. 학습한 모델이 SAPS-I·SOFA보다 나은가?</td><td>세트 C AUROC +0.05 이상</td><td>0.862 vs SAPS-I 0.658 · SOFA 0.641</td><td><span class="v ok">채택</span></td></tr><tr><td>H2. 상용 병동 모델과 같은 18가지 입력만으로 충분한가?</td><td>전체 입력 대비 −0.01 안</td><td>0.874 → 0.862 (-0.012)</td><td><span class="v no">기각</span></td></tr><tr><td>H3. 입실 12시간 기록만으로 48시간 모델의 95% 이상인가?</td><td>12시간 AUROC ÷ 48시간 AUROC ≥ 0.95</td><td>0.800 ÷ 0.860 = 0.93 (24시간은 0.96)</td><td><span class="v no">기각</span></td></tr><tr><td>H4. 확률을 그대로 말해도 되나?</td><td>보정 곡선 최대 차이 0.05 이하</td><td>최대 차이 0.086, 중간 구간 과소 예측</td><td><span class="v no">기각</span></td></tr></tbody></table></div>
+<h3 class="sub">분석 그래프</h3><figure class="img"><a href="m_overview.png" target="_blank" rel="noopener"><img src="m_overview.png" alt="왼쪽은 중환자실 종류별 병원 내 사망률입니다. 내과 중환자실이 19.8%로 가장 높고, 심장 수술 회복실은 4.9%로 가장 낮습니다. 같은 &#x27;중환자실&#x27;이라도 환자 구성이 크게 달라서, 모델에 중환자실 종류를 함께 넣었습니다. 오른쪽은 48시간 안에 각 변수를 한 번이라도 잰 환자 비율입니다(빨강 = 상용 병동 모델의 입력과 같은 항목). 혈압·맥박·체온·의식(GCS)·기본 혈액검사는 거의 모든 환자가 쟀지만, 젖산은 55%, 동맥혈 산소포화도(SaO2)는 45%, 호흡수는 28%만 기록돼 있습니다. 호흡수는 인공호흡기 환자에서 따로 기록되지 않는 경우가 많기 때문입니다." loading="lazy"></a><figcaption>왼쪽은 중환자실 종류별 병원 내 사망률입니다. 내과 중환자실이 19.8%로 가장 높고, 심장 수술 회복실은 4.9%로 가장 낮습니다. 같은 '중환자실'이라도 환자 구성이 크게 달라서, 모델에 중환자실 종류를 함께 넣었습니다. 오른쪽은 48시간 안에 각 변수를 한 번이라도 잰 환자 비율입니다(빨강 = 상용 병동 모델의 입력과 같은 항목). 혈압·맥박·체온·의식(GCS)·기본 혈액검사는 거의 모든 환자가 쟀지만, 젖산은 55%, 동맥혈 산소포화도(SaO2)는 45%, 호흡수는 28%만 기록돼 있습니다. 호흡수는 인공호흡기 환자에서 따로 기록되지 않는 경우가 많기 때문입니다.</figcaption></figure><figure class="img"><a href="m_main.png" target="_blank" rel="noopener"><img src="m_main.png" alt="입실 48시간까지의 기록으로 세트 C 환자 3,769명의 병원 내 사망을 줄 세운 결과입니다(막대 끝 = 부트스트랩 95% 신뢰구간). 전체 33개 변수를 쓴 LightGBM이 0.874, 상용 병동 모델과 같은 18가지만 쓴 LightGBM이 0.862, 같은 18가지의 로지스틱 회귀가 0.844였습니다. 기존 중증도 점수 SAPS-I는 0.658, SOFA는 0.641로 0.2 가까이 낮았습니다. 기존 점수는 첫날의 최악 수치 몇 개를 정해진 표로 더하지만, 모델은 48시간의 흐름(처음·마지막·변화·측정 횟수)을 함께 봅니다. 오른쪽 ROC 곡선에서도 두 LightGBM(빨강)이 거의 겹쳐 있고, 18가지만 써도 잃는 것은 크지 않습니다." loading="lazy"></a><figcaption>입실 48시간까지의 기록으로 세트 C 환자 3,769명의 병원 내 사망을 줄 세운 결과입니다(막대 끝 = 부트스트랩 95% 신뢰구간). 전체 33개 변수를 쓴 LightGBM이 0.874, 상용 병동 모델과 같은 18가지만 쓴 LightGBM이 0.862, 같은 18가지의 로지스틱 회귀가 0.844였습니다. 기존 중증도 점수 SAPS-I는 0.658, SOFA는 0.641로 0.2 가까이 낮았습니다. 기존 점수는 첫날의 최악 수치 몇 개를 정해진 표로 더하지만, 모델은 48시간의 흐름(처음·마지막·변화·측정 횟수)을 함께 봅니다. 오른쪽 ROC 곡선에서도 두 LightGBM(빨강)이 거의 겹쳐 있고, 18가지만 써도 잃는 것은 크지 않습니다.</figcaption></figure><figure class="img"><a href="m_early.png" target="_blank" rel="noopener"><img src="m_early.png" alt="입실 6·12·24·36·48시간까지의 기록만으로 각각 모델을 만들어 같은 세트 C에서 쟀습니다(띠 = 95% 신뢰구간). 6시간 0.776, 12시간 0.800, 24시간 0.825, 48시간 0.860로 기록이 쌓일수록 꾸준히 올랐습니다. 입실 6시간 기록만으로도 첫날 24시간으로 계산한 SAPS-I(점선)보다 0.1 이상 높습니다. 12시간은 48시간의 93%로 미리 정한 95%에는 못 미쳤고, 24시간(96%)부터 기준을 넘었습니다." loading="lazy"></a><figcaption>입실 6·12·24·36·48시간까지의 기록만으로 각각 모델을 만들어 같은 세트 C에서 쟀습니다(띠 = 95% 신뢰구간). 6시간 0.776, 12시간 0.800, 24시간 0.825, 48시간 0.860로 기록이 쌓일수록 꾸준히 올랐습니다. 입실 6시간 기록만으로도 첫날 24시간으로 계산한 SAPS-I(점선)보다 0.1 이상 높습니다. 12시간은 48시간의 93%로 미리 정한 95%에는 못 미쳤고, 24시간(96%)부터 기준을 넘었습니다.</figcaption></figure><figure class="img"><a href="m_calib.png" target="_blank" rel="noopener"><img src="m_calib.png" alt="왼쪽은 18가지 모델의 보정 곡선입니다(환자를 위험 순서로 10묶음, 가로 = 모델이 말한 평균 확률, 세로 = 실제 사망 비율). 낮은 쪽(0.4% → 실제 0.3%)과 가장 높은 쪽(0.59 → 실제 0.60)은 거의 맞지만, 중간에서 모델이 0.16이라고 할 때 실제는 0.24로 낮게 말했고 최대 차이는 0.086였습니다. 시험 세트의 사망률(14.6%)이 학습 세트보다 조금 높은 영향도 있습니다. 오른쪽은 위험 10분위별 실제 사망률입니다. 가장 낮은 40%는 사망이 거의 없고(0~4%), 가장 높은 10%는 60%가 사망했습니다. 상위 10%만 경보하면 사망 환자의 41%, 상위 20%면 62%, 상위 30%면 78%를 담습니다." loading="lazy"></a><figcaption>왼쪽은 18가지 모델의 보정 곡선입니다(환자를 위험 순서로 10묶음, 가로 = 모델이 말한 평균 확률, 세로 = 실제 사망 비율). 낮은 쪽(0.4% → 실제 0.3%)과 가장 높은 쪽(0.59 → 실제 0.60)은 거의 맞지만, 중간에서 모델이 0.16이라고 할 때 실제는 0.24로 낮게 말했고 최대 차이는 0.086였습니다. 시험 세트의 사망률(14.6%)이 학습 세트보다 조금 높은 영향도 있습니다. 오른쪽은 위험 10분위별 실제 사망률입니다. 가장 낮은 40%는 사망이 거의 없고(0~4%), 가장 높은 10%는 60%가 사망했습니다. 상위 10%만 경보하면 사망 환자의 41%, 상위 20%면 62%, 상위 30%면 78%를 담습니다.</figcaption></figure><figure class="img"><a href="m_rolling.png" target="_blank" rel="noopener"><img src="m_rolling.png" alt="Veille 화면처럼 같은 모델로 6시간마다 점수를 다시 매기기 위해, 6~48시간에서 끝나는 여러 시간 창을 한꺼번에 학습한 모델을 하나 만들었습니다. 왼쪽은 세트 C에서 병원에서 사망한 환자(빨강)와 생존한 환자(회색)의 점수 중앙값입니다(띠 = 사분위). 사망한 환자는 0.22에서 0.27로 오르고 생존한 환자는 0.08에서 0.04로 내려가, 시간이 지날수록 두 집단이 벌어집니다. 6시간에서 48시간 사이에 점수가 오른 비율도 사망 환자 61%, 생존 환자 26%였습니다. 다만 사분위 띠가 겹치는 구간이 넓어, 점수 하나만으로 개인의 결과를 단정할 수는 없습니다. 오른쪽은 환자 네 명의 실제 점수 흐름으로, 같은 사망 환자라도 처음부터 높은 사람(실선)과 중간에서 오르내리는 사람(점선)이 있습니다. 이 모델의 같은 시간 창 AUROC는 6시간 0.775 → 48시간 0.857로, 시간마다 따로 만든 모델과 거의 같습니다." loading="lazy"></a><figcaption>Veille 화면처럼 같은 모델로 6시간마다 점수를 다시 매기기 위해, 6~48시간에서 끝나는 여러 시간 창을 한꺼번에 학습한 모델을 하나 만들었습니다. 왼쪽은 세트 C에서 병원에서 사망한 환자(빨강)와 생존한 환자(회색)의 점수 중앙값입니다(띠 = 사분위). 사망한 환자는 0.22에서 0.27로 오르고 생존한 환자는 0.08에서 0.04로 내려가, 시간이 지날수록 두 집단이 벌어집니다. 6시간에서 48시간 사이에 점수가 오른 비율도 사망 환자 61%, 생존 환자 26%였습니다. 다만 사분위 띠가 겹치는 구간이 넓어, 점수 하나만으로 개인의 결과를 단정할 수는 없습니다. 오른쪽은 환자 네 명의 실제 점수 흐름으로, 같은 사망 환자라도 처음부터 높은 사람(실선)과 중간에서 오르내리는 사람(점선)이 있습니다. 이 모델의 같은 시간 창 AUROC는 6시간 0.775 → 48시간 0.857로, 시간마다 따로 만든 모델과 거의 같습니다.</figcaption></figure><figure class="img"><a href="m_importance.png" target="_blank" rel="noopener"><img src="m_importance.png" alt="18가지 입력에서 만든 특징의 기여도를 항목별로 더했습니다. 의식 상태(GCS)가 18%로 압도적으로 컸고, 체온(8%), pH(7%), 수축기 혈압(7%) 순이었습니다. 상용 병동 모델이 19가지 입력에 의식 상태를 꼭 넣는 이유와 같습니다. 패혈증 데이터(PhysioNet 2019)에는 의식 상태가 없었는데, 사망 예측에서는 가장 중요한 단서였습니다." loading="lazy"></a><figcaption>18가지 입력에서 만든 특징의 기여도를 항목별로 더했습니다. 의식 상태(GCS)가 18%로 압도적으로 컸고, 체온(8%), pH(7%), 수축기 혈압(7%) 순이었습니다. 상용 병동 모델이 19가지 입력에 의식 상태를 꼭 넣는 이유와 같습니다. 패혈증 데이터(PhysioNet 2019)에는 의식 상태가 없었는데, 사망 예측에서는 가장 중요한 단서였습니다.</figcaption></figure>
+<div class="two"><div class="card good"><h4>잘 되는 조건</h4><ul><li>중환자실 안에서 위험 순서 매기기 (기존 중증도 점수보다 AUROC 0.2 높음)</li><li>입실 6시간처럼 기록이 적을 때도 SAPS-I보다 나음</li><li>위험이 아주 낮은 환자를 골라내기 (하위 40%는 사망 0~4%)</li></ul></div><div class="card bad"><h4>실패하는 조건</h4><ul><li><b>확률값 그대로</b>: 중간 구간에서 낮게 말함, 그 병원 데이터로 다시 보정해야 함</li><li><b>다른 병원</b>: 같은 병원 안에서 나눈 결과라 외부 검증이 필요함</li><li>입실 48시간 안에 급격히 나빠지는 환자 (데이터에서 빠짐)</li><li>"6시간 안 사망"처럼 짧은 시간의 예측 (사망 시각이 없음)</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="apply"><div class="wrap">
+<span class="stage">내부 고객 + 외부 고객 시야</span><h2>4. 실제로 쓰려면 부딪힐 한계</h2>
+<p class="lead">AUROC 0.86은 "누구를 먼저 다시 볼지" 정하는 데는 쓸 만하지만, 실제 중환자실에 넣으려면 아래를 먼저 풀어야 합니다.</p>
+<div class="apply"><div class="card"><span class="lab">외부 검증</span><h4>다른 병원 데이터에서 다시 재야 합니다</h4><p>패혈증 실험에서 병원이 바뀌자 AUROC가 0.08 떨어졌습니다. eICU(미국 여러 병원)나 MIMIC-IV(PhysioNet 인증 필요)로 다시 재 보는 것이 다음 단계입니다.</p></div><div class="card"><span class="lab">정답 정의</span><h4>&quot;언제&quot; 사망하는지가 필요합니다</h4><p>Veille의 원래 정의인 "6시간 안 사망"을 학습하려면 사망 시각이 시간 단위로 있는 데이터(MIMIC-IV의 사망 시각)가 필요합니다.</p></div><div class="card"><span class="lab">확률 보정</span><h4>그 병원 데이터로 다시 맞춰야 합니다</h4><p>NIH 흉부 실험처럼, 학습한 병원과 쓰는 병원의 사망률이 다르면 확률이 한쪽으로 밀립니다. 점수는 순서로 쓰고, 확률은 그 병원 데이터로 다시 보정해서 보여 줘야 합니다.</p></div><div class="card"><span class="lab">책임</span><h4>점수는 참고, 판단은 의료진</h4><p>점수가 낮아 덜 본 환자가 나빠지면 누구 책임인지 정해야 합니다. 화면에 "참고용 위험 순서"라는 점과 근거(어떤 수치가 영향을 줬는지)를 함께 보여 줘야 합니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+<h2>다음 실험</h2>
+<ol><li>MIMIC-IV(인증 필요)의 사망 시각으로 "6시간 안 사망" 정답을 만들어 Veille 원래 정의대로 학습</li><li>eICU 여러 병원 데이터로 외부 검증하고 병원별로 다시 보정</li><li>Veille 리플레이에 이 모델의 6시간 간격 점수와 "왜 올랐는지"(기여도) 표시 붙이기</li></ol>
+<h3>참고</h3><ul class="refs"><li>Silva I et al. "Predicting In-Hospital Mortality of ICU Patients: The PhysioNet/Computing in Cardiology Challenge 2012." Computing in Cardiology 2012.</li><li>Goldberger A et al. "PhysioBank, PhysioToolkit, and PhysioNet." Circulation 2000.</li><li>식약처가 허가한 국내 AI 의료기기는 대부분 2등급이고, 안저 사진으로 당뇨망막병증 등을 분석하는 진단 보조 소프트웨어는 3등급으로 허가된 사례가 있습니다. <a href="https://medigatenews.com/news/2431153014" target="_blank" rel="noopener">메디게이트뉴스, 2022</a></li></ul>
+</div></section>
+
+<footer><div class="wrap">데이터: PhysioNet/CinC Challenge 2012 (Open Data Commons Attribution License v1.0).<br>학습·포트폴리오용 실험이며 진료에 쓸 수 없습니다. · <a href="/">엄태은 포트폴리오로 돌아가기</a></div></footer>
+</body></html>
