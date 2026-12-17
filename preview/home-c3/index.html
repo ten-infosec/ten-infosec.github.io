@@ -10,6 +10,41 @@
 <style>
 body{margin:0;background:#F5F5F2}
 a{color:#333}a:hover{color:#B3261E}
+
+@page{size:A4;margin:10mm}
+@media print{
+html,body{background:#fff!important}
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+body{font-size:12px}
+.wrap,main,body>div{max-width:none!important;width:auto!important;padding-left:0!important;padding-right:0!important}
+.bx-nav nav{display:none!important}
+.bx-nav{padding:0 0 3mm!important;position:static!important}
+.t{opacity:1!important;transform:none!important;animation:none!important;box-shadow:none!important}
+.t img{transform:none!important}
+.bx{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:3mm!important;padding:0 0 4mm!important}
+.bx .intro{grid-column:1/-1!important;grid-row:auto!important;height:auto!important;padding:7mm 8mm!important;border:1px solid #D9D9D4;break-inside:avoid}
+.bx .tall{grid-row:auto!important}
+.bx a.t,.bx .count{height:44mm!important}
+.bx .count{grid-column:span 3!important}
+.pf .who img{width:30mm!important;height:42mm!important}
+.pf .nm{font-size:30px!important}
+.lab b{font-size:20px!important}.lab{font-size:11px!important}
+.count b{font-size:34px!important}
+section{padding:7mm 0!important;gap:5mm!important}
+section#research{break-before:page}
+section#products article{break-inside:avoid}
+h2{break-after:avoid;font-size:26px!important}
+article,figure,table,tr,.t,.sk div{break-inside:avoid!important;page-break-inside:avoid!important}
+section#research>div[style*="grid-template-columns"]{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4mm!important}
+section#research article{zoom:.78}
+section#research article>div{padding:5mm!important;gap:3mm!important}
+section#research article img{aspect-ratio:16/9!important}
+section#products article{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+section#products article>div{padding:7mm!important}
+section#products article img{width:100%!important;height:100%!important;object-fit:contain!important;background:#F3F3EF}
+a[href]{text-decoration:none}
+footer{break-inside:avoid;padding:6mm 0!important}
+}
 </style>
 </head>
 <body>
