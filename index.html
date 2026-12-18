@@ -110,7 +110,7 @@ function f(n){var p=Math.min(1,(n-s)/D),e=1-Math.pow(1-p,3);el.textContent=(v*e)
 <section id="research" style="padding: 72px 0; border-top: 1px solid #D9D9D4; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
 <h2 style="margin: 0; font-family: 'Gowun Batang', serif; font-size: 36px">프로젝트</h2>
-<p style="margin: 0; font-size: 15px; color: #6B6B66; max-width: 620px">직접 학습·분석하고 검증한 프로젝트. 결과를 보기 전에 판정 기준을 적고, 기각되거나 보류된 가설도 그대로 남겼어요.</p>
+<p style="margin: 0; font-size: 15px; color: #6B6B66; max-width: 620px">직접 학습·분석하고 검증한 프로젝트. 결과를 보기 전에 판정 기준을 먼저 정하고, 기각·보류된 가설도 그대로 기록하였음.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; align-items: stretch">
 <article style="background: #FFFFFF; border: 1px solid #D9D9D4; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
@@ -392,7 +392,7 @@ function f(n){var p=Math.min(1,(n-s)/D),e=1-Math.pow(1-p,3);el.textContent=(v*e)
 <div style="padding: 44px 40px; display: flex; flex-direction: column; gap: 16px; justify-content: center">
 <span style="align-self: flex-start; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #F6E3E1; color: #8E1F18">초안 · 가상 병동 + 실제 환자 리플레이</span>
 <h3 style="margin: 0; font-family: 'Gowun Batang', serif; font-size: 30px; line-height: 1.35">Veille<br><span style="font-family: 'Noto Sans KR', sans-serif; font-size: 18px; font-weight: 500; color: #6B6B66">병동 환자 악화 경보 (병원용)</span></h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #555550">합성 환자 100명을 한국 병원 기준(KCD 상병·한국식 병동)으로 바꿔 넣은 병동 선별 화면입니다. 기준을 넘은 환자만 올라오고, 선별 근거와 알람 시각, 악화·패혈증·사망 점수, NEWS·MEWS, 활력징후를 한 줄에 봅니다. 병원 EMR과 잇는 연동 프로그램(Python·Docker·모니터링)도 실제 코드로 만들었고, 직접 학습한 패혈증 모델을 다른 병원 환자 20명에게 다시 틀어 보는 리플레이 화면이 있어요.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #555550">합성 환자 100명을 한국 병원 기준(KCD 상병·한국식 병동)으로 변환해 넣은 병동 선별 화면. 기준을 넘은 환자만 올라오며, 선별 근거·알람 시각·악화/패혈증/사망 점수·NEWS·MEWS·활력징후를 한 줄에 표시함. 병원 EMR 연동 프로그램(Python·Docker·모니터링)을 실제 코드로 구현하였고, 직접 학습한 패혈증 모델을 다른 병원 환자 20명에게 재생하는 리플레이 화면을 포함함.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <span style="font-size: 13px; padding: 5px 12px; border: 1px solid #D9D9D4; border-radius: 999px">선별 환자 100명</span>
 <span style="font-size: 13px; padding: 5px 12px; border: 1px solid #D9D9D4; border-radius: 999px">DET · SEP · MOR</span>
