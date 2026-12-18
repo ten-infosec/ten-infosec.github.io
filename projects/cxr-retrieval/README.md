@@ -68,7 +68,7 @@ _의료 영상 · 검색 · Kermany 소아 흉부 X-ray 5,856장_
 | [`results.json`](results.json) | 결과 숫자 원본 (페이지의 모든 숫자는 여기서 나옵니다) |
 | [`results_next.json`](results_next.json) | 결과 숫자 원본 |
 
-그림 6장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
+그림 7장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
 
 ## 다음 실험
 

@@ -73,7 +73,7 @@ AI 모델은 노트북 안에서 정확도가 높아도, 병원에서 쓰려면 
 | [`backoffice_next.ipynb`](backoffice_next.ipynb) | 실행 결과가 포함된 노트북 |
 | [`results_next.json`](results_next.json) | 결과 숫자 원본 |
 
-그림 11장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
+그림 12장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
 
 ## 다음 실험
 

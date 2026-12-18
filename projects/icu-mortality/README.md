@@ -63,7 +63,7 @@ _중환자실 시계열 · PhysioNet/CinC Challenge 2012 · 입실 12,000건 · 
 | [`mor_scores_setC.json`](mor_scores_setC.json) | 결과 숫자 원본 |
 | [`results.json`](results.json) | 결과 숫자 원본 (페이지의 모든 숫자는 여기서 나옵니다) |
 
-그림 6장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
+그림 7장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
 
 ## 다음 실험
 

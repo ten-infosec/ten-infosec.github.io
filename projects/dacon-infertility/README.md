@@ -84,7 +84,7 @@ _부트캠프 팀 해커톤 · DACON 난임 시술 기록 25만 건 · 두줄코
 | [`dacon_next.ipynb`](dacon_next.ipynb) | 실행 결과가 포함된 노트북 |
 | [`dacon_next_results.json`](dacon_next_results.json) | 결과 숫자 원본 |
 
-그림 21장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
+그림 22장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
 
 ## 다음 실험
 

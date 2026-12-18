@@ -80,7 +80,7 @@ _중환자실 시계열 · PhysioNet 2019 · 환자 40,336명 · 155만 시간 �
 | [`sepsis_day1.ipynb`](sepsis_day1.ipynb) | 실행 결과가 포함된 노트북 |
 | [`sepsis_next.ipynb`](sepsis_next.ipynb) | 실행 결과가 포함된 노트북 |
 
-그림 12장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
+그림 13장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
 
 ## 다음 실험
 

@@ -72,7 +72,7 @@ _부트캠프 팀 미니프로젝트 · 건강검진 데이터 7,000명 · 7조 
 | [`extra_height.py`](extra_height.py) | 발표 뒤 추가 분석: 키를 넣은 다중회귀 |
 | [`vital_knhanes_followup.py`](vital_knhanes_followup.py) | 분석 코드 |
 
-그림 19장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
+그림 20장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
 
 ## 다음 실험
 

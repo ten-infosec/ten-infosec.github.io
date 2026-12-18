@@ -74,7 +74,7 @@ _표 데이터 · Wisconsin 유방암 세포 569건 · 앙상블 · 교차검증
 | [`breast_cancer_full.ipynb`](breast_cancer_full.ipynb) | 실행 결과가 포함된 노트북 |
 | [`results.json`](results.json) | 결과 숫자 원본 (페이지의 모든 숫자는 여기서 나옵니다) |
 
-그림 16장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
+그림 17장은 결과 페이지에서 설명과 함께 볼 수 있습니다.
 
 ## 다음 실험
 
