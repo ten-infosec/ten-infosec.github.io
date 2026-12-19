@@ -118,7 +118,7 @@ function f(n){var p=Math.min(1,(n-s)/D),e=1-Math.pow(1-p,3);el.textContent=(v*e)
 <div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; flex-grow: 1">
 <span style="align-self: flex-start; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #EFEFEB; color: #555550">완료, 공개 데이터</span>
 <h3 style="margin: 0; font-size: 22px; line-height: 1.4">소아 흉부 X-ray 폐렴 분류</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.75; color: #555550">정확도 0.94 모델을 Grad-CAM으로 점검 → 폐 대신 사진 테두리를 보는 지름길 확인</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.75; color: #555550">DACON 과제에서 정확도 0.94가 나왔으나, 예상보다 높은 수치에 오히려 의문을 가짐. 점수보다 &lsquo;무엇을 보고 맞혔는지&rsquo;가 중요하다고 판단하여 Grad-CAM으로 근거를 점검한 결과, 모델이 폐가 아니라 사진 테두리의 검은 띠를 보고 판단하는 지름길 학습을 발견함. 원인을 추적하여 폐렴 사진이 가로로 길어 정사각형 맞춤용 검은 띠가 정상보다 약 2배 두꺼운(여백 비율 0.32 vs 0.18) 데이터 문제를 확인함. 공개 원본 데이터로 띠 없이 다시 학습하여 근거가 폐 위로 돌아오는 것을 확인하였고, 띠에 기댄 모델은 정확도가 올라도 놓친 폐렴이 3명 → 24명으로 늘어나는 위험을 수치로 기록하였음.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto">
 <a href="https://ten-infosec.github.io/xray-gradcam-story/web/" target="_blank" rel="noopener" style="text-decoration: none; font-size: 14px; padding: 10px 16px; border-radius: 999px; background: #333333; color: #F5F5F2">결과 페이지</a>
 <a href="https://ten-infosec.github.io/videos/chest-xray-demo.mp4" target="_blank" rel="noopener" style="text-decoration: none; font-size: 14px; padding: 10px 16px; border-radius: 999px; border: 1px solid #B3261E; color: #B3261E">▶ 시연영상</a>
