@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>일일 스크랩 · 엄태은</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>body{margin:0;background:#F5F5F2;color:#333;font-family:'Noto Sans KR',sans-serif}a{color:#333}a:hover{color:#B3261E}
+main{max-width:1180px;margin:0 auto;padding:48px 24px 80px;display:flex;flex-direction:column;gap:28px}
+.scrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.scrap article{background:#fff;border:1px solid #D9D9D4;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.scrap .sd{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6B6B66}
+.scrap h3{margin:0;font-size:18px;line-height:1.5}
+.scrap .src{font-size:13px;color:#6B6B66}
+.scrap ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7;color:#555550}
+.scrap .tg{display:flex;flex-wrap:wrap;gap:6px}.scrap .tg span{font-size:12px;padding:2px 8px;border-radius:999px;background:#EFEFEB;color:#555550}
+.scrap .mj{border-top:1px solid #EFEFEB;padding-top:10px;font-size:14px;line-height:1.7}
+.scrap .mj b{display:block;font-size:12px;color:#B3261E;margin-bottom:2px}
+@page{size:A4;margin:10mm}@media print{.scrap article{break-inside:avoid}}</style></head>
+<body><main>
+<a href="../#scrap" style="text-decoration:none;font-size:14px">← 포트폴리오로</a>
+<h1 style="margin:0;font-family:'Gowun Batang',serif;font-size:36px">일일 스크랩</h1>
+<p style="margin:0;font-size:15px;color:#6B6B66">매일 최신 헬스케어 AI 기사 1편을 3줄로 정리하고, 그 기술이 내 전공(정보보안·의료 AI)과 만나는 지점을 한 줄로 기록함.</p>
+<div class="scrap" id="scrapList"></div>
+</main>
+<script>
+(function(){
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  fetch('scrap.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    var el=document.getElementById('scrapList'); var it=(d.items||[]);
+    if(!it.length){el.innerHTML='<p style="margin:0;font-size:14px;color:#6B6B66">아직 스크랩이 없음.</p>';return}
+    el.innerHTML=it.map(function(x){
+      var mj=x.memo?'<div class="mj"><b>내 전공과 만나는 지점</b>'+esc(x.memo)+'</div>':'<div class="mj"><b>생각해 볼 질문</b>'+esc(x.question)+'</div>';
+      return '<article><span class="sd">'+esc(x.date)+'</span><h3>'+esc(x.title)+'</h3><a class="src" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.source)+' ↗</a><ul>'+(x.summary||[]).map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul><div class="tg">'+(x.tags||[]).map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div>'+mj+'</article>';
+    }).join('');
+  }).catch(function(){document.getElementById('scrapList').innerHTML='<p style="margin:0;font-size:14px;color:#6B6B66">스크랩을 불러오지 못함.</p>'});
+})();
+</script>
+</body></html>
