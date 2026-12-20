@@ -2,6 +2,24 @@
   "about": "매일 헬스케어 AI 기사 1편 · 3줄 요약 · 내 전공과 만나는 지점 한 줄",
   "items": [
     {
+      "date": "2026-12-21",
+      "title": "영상의학과 전문의, 환자가 MRI·X선을 AI 챗봇에 직접 판독시키는 흐름에 경고",
+      "source": "STAT (First Opinion)",
+      "url": "https://www.statnews.com/2026/12/18/imaging-results-ai-chatbots-xrays-mris-radiologists-urge-caution/",
+      "summary": [
+        "미국 신시내티의 영상의학과 전문의가 STAT 기고에서, 환자가 자기 MRI·X선 영상을 범용 AI 챗봇에 올려 판독받는 흐름에 우려를 제기함.",
+        "저자가 정상 고관절 X선을 ChatGPT에 넣자 처음에는 어깨로 읽었고, 2024년에는 Grok이 유방 MRI를 뇌 영상으로 답한 사례도 소개됨.",
+        "영상 판독 대기가 길어져 환자가 챗봇에 기대는 배경은 인정하되 AI는 전문의 감독 아래 쓸 때 가장 유용하다는 결론이며, 개인 의견 기고라 체계적 성능 검증 자료는 아님."
+      ],
+      "tags": [
+        "의료영상",
+        "LLM",
+        "Human-in-the-loop"
+      ],
+      "question": "흉부 X선 폐렴 Grad-CAM 모델에 고관절처럼 엉뚱한 부위 X선이 들어오면 어떤 결과를 내며, '흉부 X선이 맞는지' 먼저 거르는 단계를 파이프라인 어디에 둘 것인가? (흉부 X선 Grad-CAM)",
+      "memo": ""
+    },
+    {
       "date": "2026-12-20",
       "title": "미국의사협회(AMA), 주(州) 단위 의료 AI 규제 샌드박스의 6대 공통 원칙 제시",
       "source": "Healthcare IT News",
