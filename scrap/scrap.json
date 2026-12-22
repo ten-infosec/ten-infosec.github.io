@@ -2,6 +2,24 @@
   "about": "매일 헬스케어 AI 기사 1편 · 3줄 요약 · 내 전공과 만나는 지점 한 줄",
   "items": [
     {
+      "date": "2026-12-23",
+      "title": "에모리 헬스케어, 라이다 기반 AI 병실 센서로 입원 환자 낙상률 약 28% 감소 보고",
+      "source": "Becker's Hospital Review",
+      "url": "https://www.beckershospitalreview.com/healthcare-information-technology/ai/emory-healthcare-cuts-patient-falls-nearly-28-with-ai-room-sensors/",
+      "summary": [
+        "미국 애틀랜타의 에모리 헬스케어가 VirtuSense의 AI 병실 센서를 21개 병동에 도입한 뒤 전체 낙상률이 약 28%, 부상 동반 낙상이 약 31% 줄었다고 보고했음.",
+        "센서는 라이다(레이저 거리 측정)로 병실 내 움직임을 파악해 낙상 직전 패턴을 감지하면 최대 30초 전에 의료진에게 알리고 환자에게 음성으로 침대에 머물도록 안내함; 현재 5개 병원에 약 550대가 설치됐고 2027년 2월까지 1,000대로 늘릴 계획임.",
+        "수치는 병원 자체 매거진 자료를 인용한 것으로 비교 기간·대조군이 명확히 제시되지 않아 센서만의 효과로 단정하기 어렵고, 병실 상시 감지에 따른 개인정보 처리 방식도 기사에서 다뤄지지 않았음."
+      ],
+      "tags": [
+        "낙상 예측",
+        "병동 모니터링",
+        "Lidar"
+      ],
+      "question": "Veille 병동 조기경보 데모에 '낙상 위험 알림'을 추가한다면, 활력징후 기반 점수와 센서 이벤트를 어떻게 합치고 경보 피로(false alarm)와 병실 감지 데이터의 개인정보 보호는 각각 어떻게 설계할 것인가? (의료 AI × 정보보안)",
+      "memo": ""
+    },
+    {
       "date": "2026-12-22",
       "title": "미국 상원의원, HCA에 팔란티어 간호 스케줄링 도구 도입 중단 요구…HCA는 'AI 아님' 반박",
       "source": "Becker's Hospital Review",
