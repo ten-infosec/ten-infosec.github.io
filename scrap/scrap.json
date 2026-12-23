@@ -2,6 +2,24 @@
   "about": "매일 헬스케어 AI 기사 1편 · 3줄 요약 · 내 전공과 만나는 지점 한 줄",
   "items": [
     {
+      "date": "2026-12-24",
+      "title": "성균관대 연구팀, 인과 머신러닝으로 10년간 미숙아 패혈증 위험요인 변화 분석",
+      "source": "The Korea Times",
+      "url": "https://koreatimes.co.kr/southkorea/education/20261221/sungkyunkwan-university-led-team-identifies-sepsis-risk-for-premature-infants",
+      "summary": [
+        "성균관대·삼성서울병원·순천향대 부천병원 공동연구팀이 인과 머신러닝과 반사실(counterfactual) 분석으로 미숙아 패혈증 위험요인을 분석한 연구를 World Journal of Pediatrics에 발표했음.",
+        "질병관리청 한국신생아네트워크에 등록된 77개 신생아중환자실 미숙아 16,239명을 2013–2017년과 2018–2022년으로 나눠 비교한 결과, 패혈증 발생률은 17.3%에서 12.5%로 줄었고 정맥영양 기간이 가장 강한 위험요인으로 확인됨.",
+        "단순히 위험을 예측하는 데서 나아가 '처치를 바꾸면 위험이 얼마나 달라지는가'를 추정하려 한 점에서 맞춤형 예방에 의미가 있으나, 등록 자료 기반 후향적 분석이라 전향적 검증이 필요함."
+      ],
+      "tags": [
+        "패혈증",
+        "Causal ML",
+        "NICU"
+      ],
+      "question": "내 패혈증/ICU 예측 모델이나 Veille 조기경보 데모에 '이 변수를 바꾸면 위험이 얼마나 줄어드는가'라는 반사실 설명을 붙인다면, 상관관계와 인과를 구분하기 위해 어떤 데이터와 가정이 추가로 필요할까? (의료 AI · 패혈증 예측)",
+      "memo": ""
+    },
+    {
       "date": "2026-12-23",
       "title": "에모리 헬스케어, 라이다 기반 AI 병실 센서로 입원 환자 낙상률 약 28% 감소 보고",
       "source": "Becker's Hospital Review",
