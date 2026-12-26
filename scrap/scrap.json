@@ -2,6 +2,24 @@
   "about": "매일 헬스케어 AI 기사 1편 · 3줄 요약 · 내 전공과 만나는 지점 한 줄",
   "items": [
     {
+      "date": "2026-12-27",
+      "title": "랜섬웨어 조직, AI 에이전트로 미주리 시골 병원 환자 기록을 뒤져 유출하고 환자들에게 소송까지 부추김",
+      "source": "Becker's Hospital Review (NYT 보도 인용)",
+      "url": "https://www.beckershospitalreview.com/healthcare-information-technology/cybersecurity/hackers-used-ai-to-mine-missouri-hospital-data-urged-patients-to-sue-nyt/",
+      "summary": [
+        "랜섬웨어 조직 Anubis가 6월 미주리주 캐머런 지역 의료센터(Cameron Regional Medical Center)에 침입해 AI 에이전트로 내부 파일을 탐색하고 재무·직원·진료 기록을 탈취했다는 NYT 보도를 Becker's가 12월 23일 정리함.",
+        "병원이 80만 달러 몸값 지불을 거부하자 탈의 상태 환자 사진과 주민번호(SSN) 등을 다크웹에 공개했고, AI로 환자 이메일을 추려 병원 상대 소송 방법까지 발송했으며, 조직 측은 Claude·ChatGPT·DeepSeek 등 상용 AI 사용과 지난 1년간 630건 이상의 공격을 주장했음.",
+        "CrowdStrike 집계상 AI 활용 해킹 조직의 공격이 2024→2025년 89% 늘었다고 인용됐으나, AI 사용 주장은 공격자 진술에 기반하고 병원은 논평을 거부해 구체적 수법은 아직 검증되지 않았음."
+      ],
+      "tags": [
+        "의료 보안",
+        "랜섬웨어",
+        "AI 악용"
+      ],
+      "question": "폐렴 백오피스 서버나 Veille EMR 데모가 털린다면, 공격자 AI가 가장 먼저 골라낼 민감 데이터(X-ray 이미지·환자 연락처 등)는 무엇이고 이를 줄이려면 어떤 저장·접근 통제를 먼저 넣을 것인가? (정보보안·폐렴 백오피스)",
+      "memo": ""
+    },
+    {
       "date": "2026-12-26",
       "title": "튀르키예 ICU 전향 연구, NEWS2 경보 시스템과 머신러닝 모델의 패혈증 조기경보 성능 비교",
       "source": "MDPI Diagnostics",
