@@ -2,6 +2,24 @@
   "about": "매일 헬스케어 AI 기사 1편 · 3줄 요약 · 내 전공과 만나는 지점 한 줄",
   "items": [
     {
+      "date": "2026-12-30",
+      "title": "Healthcare IT News, 2026년 의료 사이버보안 결산…AI로 빨라진 공격과 폭증한 패치 부담 정리",
+      "source": "Healthcare IT News",
+      "url": "https://www.healthcareitnews.com/news/2026-cybersecurity-ai-puts-healthcares-defenses-test",
+      "summary": [
+        "Healthcare IT News가 2026년 의료 사이버보안을 결산하며, AI로 가속된 취약점 악용과 공급망 공격이 규제와 병원의 패치 속도를 앞질렀다고 정리함.",
+        "11월 중순까지 공개된 CVE가 10만 건을 넘어 전년(48,244건)의 두 배 이상이었고, Epic은 AI 모델로 자사 코드 취약점을 찾은 뒤 고객 병원에 평소보다 많은 EHR 보안 패치를 예고했음.",
+        "같은 AI가 방어(취약점 탐지)와 공격(에이전트형 침투 도구) 양쪽에 쓰여 패치 여력이 부족한 병원일수록 위험이 커진다는 점이 핵심이나, 연말 결산 기사라 개별 사건의 세부 근거는 원문 링크로 따로 확인해야 함."
+      ],
+      "tags": [
+        "의료보안",
+        "CVE",
+        "패치 관리"
+      ],
+      "question": "Veille 병동 조기경보 EMR 데모가 쓰는 라이브러리에 새 CVE가 매주 쏟아진다면, 어떤 기준으로 패치 우선순위를 정하고 의존성 자동 점검을 어디에 붙일 수 있을까? (정보보안 × Veille)",
+      "memo": ""
+    },
+    {
       "date": "2026-12-29",
       "title": "하버드 의대 연구팀, 환자가 반박하면 AI 챗봇이 안전한 의료 조언을 쉽게 철회한다고 Science에 보고",
       "source": "Harvard Medical School / Science (EurekAlert 보도자료)",
