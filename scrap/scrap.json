@@ -2,6 +2,24 @@
   "about": "매일 헬스케어 AI 기사 1편 · 3줄 요약 · 내 전공과 만나는 지점 한 줄",
   "items": [
     {
+      "date": "2027-01-01",
+      "title": "FDA, 정상 유방촬영 판독을 AI가 단독 확정하는 'WRClear' 심사 위해 1월 25일 자문위원회 소집",
+      "source": "U.S. FDA (Radiological Devices Panel 회의 공고)",
+      "url": "https://www.fda.gov/advisory-committees/advisory-committee-calendar/january-25-2027-radiological-devices-panel-medical-devices-advisory-committee-meeting-announcement",
+      "summary": [
+        "FDA가 Whiterabbit.ai의 유방촬영 AI 'WRClear' 시판 전 승인(PMA) 신청을 논의·표결할 영상의학기기 자문위원회를 2027년 1월 25일 하이브리드로 연다고 12월 29일 공고했음.",
+        "WRClear는 선별 유방촬영 중 '유방암 의심 없음' 사례를 스스로 골라 유방 밀도 등급을 포함한 판독 보고서를 생성·확정하고, 나머지 사례는 의사의 병변 검출·위치 표시·악성 가능성 추정을 보조하도록 설계됨.",
+        "정상 판독에서 영상의학과 의사를 빼는 자율 판독 AI가 미국에서 승인될지 가늠하는 첫 시험대라는 의미가 있으나, 임상 성능 자료는 회의 직전에야 공개될 예정이라 현재로선 안전성 판단 근거가 부족함."
+      ],
+      "tags": [
+        "FDA",
+        "자율 판독 AI",
+        "유방촬영"
+      ],
+      "question": "내 흉부 X선 폐렴 Grad-CAM 모델이 '정상' 사진을 의사 없이 확정한다면, 놓친 폐렴(위음성)을 몇 %까지 허용하고 어떤 감사 로그·위변조 방지 장치를 둬야 할지 정해볼 수 있을까? (흉부 X선 Grad-CAM × 정보보안)",
+      "memo": ""
+    },
+    {
       "date": "2026-12-31",
       "title": "미국 유타주, 규제 샌드박스로 AI 처방 갱신 등 의료 AI 시범사업 확대 예고…주 의사위원회는 안전성 우려",
       "source": "The Salt Lake Tribune",
