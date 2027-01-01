@@ -2,6 +2,24 @@
   "about": "매일 헬스케어 AI 기사 1편 · 3줄 요약 · 내 전공과 만나는 지점 한 줄",
   "items": [
     {
+      "date": "2027-01-02",
+      "title": "미국 병원들, 폭증하는 AI 기능에 위험도 분류·모델 고정 등 자체 거버넌스 강화…AI 개발사도 '속도 조절' 목소리",
+      "source": "Becker's Hospital Review",
+      "url": "https://www.beckershospitalreview.com/healthcare-information-technology/ai/openai-anthropic-microsoft-urge-caution-as-hospitals-scale-ai/",
+      "summary": [
+        "오픈AI·앤트로픽·마이크로소프트가 차세대 모델 훈련을 늦추거나 안전 규제를 요구하는 가운데, 미국 병원들도 늘어나는 AI 기능을 자체 거버넌스로 검증하고 있다는 정리 기사였음.",
+        "이노바 헬스는 월 1건 수준이던 AI 기능 심사가 2년 만에 월 12건 이상으로 늘어 10월 기준 92개를 운영하며 최대 500개 관리 체계를 준비 중이고, UW 헬스는 플랫폼 업그레이드 한 번으로 들어온 100개 넘는 AI 기능을 위험도별로 분류했음.",
+        "루리 아동병원처럼 모델·프롬프트·출력을 배포 전에 고정하고 배포 후 일관성을 점검하는 방식이 제시됐으나, AI 에이전트의 책임 소재와 인간 감독 절차는 아직 미성숙하다는 지적도 함께 나옴."
+      ],
+      "tags": [
+        "AI 거버넌스",
+        "병원 AI",
+        "AI 안전"
+      ],
+      "question": "Veille 조기경보 데모에 '모델·프롬프트·출력 고정'과 배포 후 모니터링을 적용한다면, 무엇을 버전으로 묶어 관리하고 어떤 변화를 재검증 기준으로 삼을 것인가? (의료 AI 거버넌스 × Veille)",
+      "memo": ""
+    },
+    {
       "date": "2027-01-01",
       "title": "FDA, 정상 유방촬영 판독을 AI가 단독 확정하는 'WRClear' 심사 위해 1월 25일 자문위원회 소집",
       "source": "U.S. FDA (Radiological Devices Panel 회의 공고)",
